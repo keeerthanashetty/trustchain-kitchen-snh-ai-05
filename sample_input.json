@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "detected_ingredients": [
+    { "name": "chicken breast", "quantity": "350", "unit": "g" },
+    { "name": "brown rice", "quantity": "200", "unit": "g" },
+    { "name": "broccoli", "quantity": "1", "unit": "head" },
+    { "name": "olive oil", "quantity": "1", "unit": "tbsp" },
+    { "name": "garlic", "quantity": "2", "unit": "cloves" }
+  ],
+  "proposed_recipe": {
+    "name": "Chicken, Brown Rice & Broccoli Bowl",
+    "description": "A balanced meal-prep bowl with lean protein and whole grains.",
+    "servings": 2,
+    "ingredients": [
+      { "name": "chicken breast", "quantity": "300", "unit": "g" },
+      { "name": "brown rice", "quantity": "150", "unit": "g" },
+      { "name": "broccoli", "quantity": "1", "unit": "head" },
+      { "name": "olive oil", "quantity": "1", "unit": "tbsp" },
+      {
+        "name": "sour cream",
+        "quantity": "2",
+        "unit": "tbsp",
+        "healthy_swap": "plain Greek yogurt"
+      }
+    ],
+    "nutrition_per_serving": {
+      "calories": 520,
+      "protein_g": 42,
+      "carbs_g": 58,
+      "fat_g": 14
+    }
+  },
+  "macro_targets": {
+    "calories_max": 650,
+    "protein_g_min": 30,
+    "carbs_g_max": 70,
+    "fat_g_max": 25
+  }
+}

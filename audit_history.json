@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "traces": [
+    {
+      "trace_id": "7e869cb3-3171-4657-9123-d232a8e02d8a",
+      "created_at": "2026-12-04T18:44:39+00:00",
+      "recipe_name": "Chicken, Brown Rice & Broccoli Bowl",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.87,
+      "calibrated_confidence": 0.87,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "sour cream",
+          "quantity": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "healthy_swaps": [
+        {
+          "for_item": "sour cream",
+          "name": "plain Greek yogurt",
+          "quantity": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "chicken breast matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "brown rice matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "broccoli matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "olive oil matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "sour cream is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "calories per serving is 520; target is at most 650."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "protein per serving is 42; target is at least 30."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "carbohydrates per serving is 58; target is at most 70."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "fat per serving is 14; target is at most 25."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Chicken, Brown Rice & Broccoli Bowl",
+          "description": "A balanced meal-prep bowl with lean protein and whole grains.",
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "chicken breast",
+              "quantity": "300",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "brown rice",
+              "quantity": "150",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "broccoli",
+              "quantity": "1",
+              "unit": "head",
+              "healthy_swap": null
+            },
+            {
+              "name": "olive oil",
+              "quantity": "1",
+              "unit": "tbsp",
+              "healthy_swap": null
+            },
+            {
+              "name": "sour cream",
+              "quantity": "2",
+              "unit": "tbsp",
+              "healthy_swap": "plain Greek yogurt"
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 520.0,
+            "protein_g": 42.0,
+            "carbs_g": 58.0,
+            "fat_g": 14.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": 650.0,
+          "protein_g_min": 30.0,
+          "carbs_g_max": 70.0,
+          "fat_g_max": 25.0
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    }
+  ],
+  "feedback": {},
+  "calibration": {
+    "feedback_count": 0,
+    "approval_rate": null,
+    "calibrated_confidence": null,
+    "last_updated": null
+  }
+}
