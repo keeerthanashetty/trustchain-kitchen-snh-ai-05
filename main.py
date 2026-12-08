@@ -80,6 +80,19 @@ class IdealInventoryRequest(BaseModel):
     items: list[GroceryItem] | None = None
 
 
+class InventoryUpdateRequest(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    items: list[GroceryItem]
+
+
+class StrictRecipeRequest(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    household_id: str = "default"
+    ingredients: list[GroceryItem] | None = None
+
+
 class CartRequest(BaseModel):
     model_config = ConfigDict(extra="allow")
 
@@ -294,6 +307,15 @@ def get_inventory(household_id: str) -> dict[str, Any]:
     with _DATA_LOCK:
         state = _read_state_unlocked()
         return {"household_id": household_id, "inventory": state["inventory"].get(household_id, [])}
+
+
+@app.put("/api/grocery/inventory/{household_id}")
+def update_inventory(household_id: str, request: InventoryUpdateRequest) -> dict[str, Any]:
+    with _DATA_LOCK:
+        state = _read_state_unlocked()
+        state["inventory"][household_id] = [item.model_dump() for item in request.items]
+        _write_state_unlocked(state)
+        return {"household_id": household_id, "inventory": state["inventory"][household_id]}
 
 
 @app.get("/api/grocery/ideal-inventory/{household_id}")
@@ -1346,6 +1368,411 @@ def get_recipe_recommendations(household_id: str) -> dict[str, Any]:
         reverse=True,
     )
     return {"household_id": household_id, "recommendations": recommendations}
+
+
+_STRICT_RECIPE_CATALOG: list[dict[str, Any]] = [
+    {
+        "name": "Garlic Stir-Fry Chicken & Broccoli",
+        "description": "Quick high-protein skillet using chicken breast, crisp broccoli, and garlic.",
+        "servings": 2,
+        "prep_minutes": 8,
+        "cook_minutes": 12,
+        "ingredients": [
+            {"name": "chicken breast", "quantity": "300", "unit": "g"},
+            {"name": "broccoli", "quantity": "1", "unit": "head"},
+            {"name": "olive oil", "quantity": "1", "unit": "tbsp"},
+            {"name": "garlic", "quantity": "2", "unit": "cloves"},
+        ],
+        "instructions": [
+            "Slice chicken breast into thin strips and chop broccoli into bite-sized florets.",
+            "Mince garlic cloves and heat olive oil in a wide skillet over medium-high heat.",
+            "Sear chicken for 5–6 minutes until golden, then add garlic and broccoli.",
+            "Stir-fry 4 minutes until broccoli is bright green and tender-crisp, then serve.",
+        ],
+        "nutrition_per_serving": {"calories": 410, "protein_g": 44, "carbs_g": 12, "fat_g": 19},
+    },
+    {
+        "name": "Chicken, Brown Rice & Broccoli Bowl",
+        "description": "Balanced meal-prep bowl built from chicken breast, brown rice, and broccoli.",
+        "servings": 2,
+        "prep_minutes": 10,
+        "cook_minutes": 20,
+        "ingredients": [
+            {"name": "chicken breast", "quantity": "300", "unit": "g"},
+            {"name": "brown rice", "quantity": "150", "unit": "g"},
+            {"name": "broccoli", "quantity": "1", "unit": "head"},
+            {"name": "olive oil", "quantity": "1", "unit": "tbsp"},
+        ],
+        "instructions": [
+            "Simmer brown rice until tender and fluffy.",
+            "Dice chicken breast and sear in olive oil for 6–7 minutes until cooked through.",
+            "Steam or sauté broccoli florets for 3–4 minutes until tender-crisp.",
+            "Assemble rice, chicken, and broccoli into bowls and serve warm.",
+        ],
+        "nutrition_per_serving": {"calories": 470, "protein_g": 45, "carbs_g": 48, "fat_g": 12},
+    },
+    {
+        "name": "Roasted Broccoli & Garlic Brown Rice",
+        "description": "Savory plant-forward bowl with caramelized broccoli, garlic, and brown rice.",
+        "servings": 2,
+        "prep_minutes": 8,
+        "cook_minutes": 20,
+        "ingredients": [
+            {"name": "broccoli", "quantity": "1", "unit": "head"},
+            {"name": "garlic", "quantity": "2", "unit": "cloves"},
+            {"name": "brown rice", "quantity": "150", "unit": "g"},
+            {"name": "olive oil", "quantity": "1", "unit": "tbsp"},
+        ],
+        "instructions": [
+            "Cook brown rice until fluffy.",
+            "Toss broccoli florets and minced garlic in olive oil and pan-roast until edges char.",
+            "Fold roasted garlic broccoli into the warm brown rice and serve.",
+        ],
+        "nutrition_per_serving": {"calories": 360, "protein_g": 11, "carbs_g": 54, "fat_g": 11},
+    },
+    {
+        "name": "Spinach & Egg Power Scramble",
+        "description": "Fast, nutrient-packed breakfast scramble using fresh eggs and spinach.",
+        "servings": 1,
+        "prep_minutes": 4,
+        "cook_minutes": 6,
+        "ingredients": [
+            {"name": "eggs", "quantity": "3", "unit": "whole"},
+            {"name": "spinach", "quantity": "80", "unit": "g"},
+            {"name": "olive oil", "quantity": "1", "unit": "tsp"},
+        ],
+        "instructions": [
+            "Whisk eggs in a bowl until smooth.",
+            "Warm olive oil in a non-stick skillet and wilt spinach for 1 minute.",
+            "Pour in eggs and fold gently over medium-low heat until softly set.",
+        ],
+        "nutrition_per_serving": {"calories": 270, "protein_g": 21, "carbs_g": 3, "fat_g": 19},
+    },
+    {
+        "name": "Spinach, Tomato & Cheese Omelette",
+        "description": "Fluffy café-style omelette folded with spinach, tomatoes, and melted cheese.",
+        "servings": 1,
+        "prep_minutes": 5,
+        "cook_minutes": 6,
+        "ingredients": [
+            {"name": "eggs", "quantity": "3", "unit": "whole"},
+            {"name": "spinach", "quantity": "60", "unit": "g"},
+            {"name": "tomatoes", "quantity": "1", "unit": "medium"},
+            {"name": "cheese", "quantity": "40", "unit": "g"},
+        ],
+        "instructions": [
+            "Dice tomatoes and roughly chop spinach; beat eggs in a bowl.",
+            "Pour eggs into a warm pan; scatter spinach, tomatoes, and cheese over one half.",
+            "Fold omelette once edges set and cook 1 more minute until cheese melts.",
+        ],
+        "nutrition_per_serving": {"calories": 350, "protein_g": 26, "carbs_g": 6, "fat_g": 24},
+    },
+    {
+        "name": "Classic Egg & Cheese Toast",
+        "description": "Crisp toasted bread topped with creamy scrambled eggs and melted cheese.",
+        "servings": 1,
+        "prep_minutes": 3,
+        "cook_minutes": 6,
+        "ingredients": [
+            {"name": "bread", "quantity": "2", "unit": "slices"},
+            {"name": "eggs", "quantity": "2", "unit": "whole"},
+            {"name": "cheese", "quantity": "30", "unit": "g"},
+        ],
+        "instructions": [
+            "Toast bread slices until golden and crisp.",
+            "Soft-scramble eggs in a pan and fold in cheese until melty.",
+            "Spoon cheesy eggs onto the warm toast and serve immediately.",
+        ],
+        "nutrition_per_serving": {"calories": 380, "protein_g": 22, "carbs_g": 28, "fat_g": 19},
+    },
+    {
+        "name": "Smashed Avocado & Tomato Toast",
+        "description": "Bright, fresh toast layered with mashed avocado and juicy tomatoes.",
+        "servings": 1,
+        "prep_minutes": 5,
+        "cook_minutes": 3,
+        "ingredients": [
+            {"name": "bread", "quantity": "2", "unit": "slices"},
+            {"name": "avocado", "quantity": "1", "unit": "whole"},
+            {"name": "tomatoes", "quantity": "1", "unit": "medium"},
+        ],
+        "instructions": [
+            "Toast bread slices until crisp.",
+            "Mash ripe avocado with a fork and spread generously over toast.",
+            "Top with sliced tomatoes and serve fresh.",
+        ],
+        "nutrition_per_serving": {"calories": 340, "protein_g": 9, "carbs_g": 36, "fat_g": 18},
+    },
+    {
+        "name": "Smashed Avocado & Egg Toast",
+        "description": "Creamy avocado toast crowned with pan-cooked eggs.",
+        "servings": 1,
+        "prep_minutes": 4,
+        "cook_minutes": 5,
+        "ingredients": [
+            {"name": "bread", "quantity": "2", "unit": "slices"},
+            {"name": "avocado", "quantity": "1", "unit": "whole"},
+            {"name": "eggs", "quantity": "2", "unit": "whole"},
+        ],
+        "instructions": [
+            "Toast bread slices and mash avocado onto each slice.",
+            "Fry or poach eggs until whites are set and yolks remain rich.",
+            "Place eggs over avocado toast and enjoy warm.",
+        ],
+        "nutrition_per_serving": {"calories": 440, "protein_g": 19, "carbs_g": 32, "fat_g": 27},
+    },
+    {
+        "name": "Creamy Milk & Banana Smoothie",
+        "description": "Chilled, naturally sweet 2-ingredient smoothie ready in 2 minutes.",
+        "servings": 1,
+        "prep_minutes": 2,
+        "cook_minutes": 0,
+        "ingredients": [
+            {"name": "milk", "quantity": "250", "unit": "ml"},
+            {"name": "banana", "quantity": "1", "unit": "whole"},
+        ],
+        "instructions": [
+            "Peel and slice banana into a blender.",
+            "Pour in chilled milk and blend 30 seconds until velvety smooth.",
+        ],
+        "nutrition_per_serving": {"calories": 230, "protein_g": 9, "carbs_g": 39, "fat_g": 5},
+    },
+    {
+        "name": "Greek Yogurt & Berry Parfait",
+        "description": "Cool, high-protein yogurt bowl layered with fresh berries.",
+        "servings": 1,
+        "prep_minutes": 3,
+        "cook_minutes": 0,
+        "ingredients": [
+            {"name": "greek yogurt", "quantity": "180", "unit": "g"},
+            {"name": "berries", "quantity": "100", "unit": "g"},
+        ],
+        "instructions": [
+            "Spoon chilled Greek yogurt into a serving bowl.",
+            "Top with fresh berries and serve immediately.",
+        ],
+        "nutrition_per_serving": {"calories": 190, "protein_g": 18, "carbs_g": 19, "fat_g": 4},
+    },
+    {
+        "name": "Garlic Sautéed Broccoli & Spinach",
+        "description": "Vibrant 10-minute green veggie side or light bowl.",
+        "servings": 2,
+        "prep_minutes": 5,
+        "cook_minutes": 7,
+        "ingredients": [
+            {"name": "broccoli", "quantity": "1", "unit": "head"},
+            {"name": "spinach", "quantity": "100", "unit": "g"},
+            {"name": "garlic", "quantity": "2", "unit": "cloves"},
+            {"name": "olive oil", "quantity": "1", "unit": "tbsp"},
+        ],
+        "instructions": [
+            "Heat olive oil in a skillet and sauté minced garlic for 30 seconds.",
+            "Add broccoli florets and cook 4–5 minutes until tender-crisp.",
+            "Toss in spinach for 1 minute until wilted and glossy.",
+        ],
+        "nutrition_per_serving": {"calories": 140, "protein_g": 5, "carbs_g": 11, "fat_g": 8},
+    },
+    {
+        "name": "Paneer & Spinach Skillet",
+        "description": "Golden seared paneer cubes tossed with wilted spinach and garlic.",
+        "servings": 2,
+        "prep_minutes": 6,
+        "cook_minutes": 10,
+        "ingredients": [
+            {"name": "paneer", "quantity": "200", "unit": "g"},
+            {"name": "spinach", "quantity": "120", "unit": "g"},
+            {"name": "garlic", "quantity": "2", "unit": "cloves"},
+            {"name": "olive oil", "quantity": "1", "unit": "tbsp"},
+        ],
+        "instructions": [
+            "Cube paneer and sear in olive oil until golden on the edges.",
+            "Add minced garlic and fresh spinach, tossing 2 minutes until wilted.",
+        ],
+        "nutrition_per_serving": {"calories": 330, "protein_g": 20, "carbs_g": 6, "fat_g": 25},
+    },
+    {
+        "name": "Crispy Tofu & Broccoli Stir-Fry",
+        "description": "Plant-based protein skillet with crispy tofu, broccoli, and garlic.",
+        "servings": 2,
+        "prep_minutes": 8,
+        "cook_minutes": 12,
+        "ingredients": [
+            {"name": "tofu", "quantity": "220", "unit": "g"},
+            {"name": "broccoli", "quantity": "1", "unit": "head"},
+            {"name": "garlic", "quantity": "2", "unit": "cloves"},
+            {"name": "olive oil", "quantity": "1", "unit": "tbsp"},
+        ],
+        "instructions": [
+            "Cube tofu and pan-sear in olive oil until crisp and golden.",
+            "Add minced garlic and broccoli florets; stir-fry 4 minutes until tender-crisp.",
+        ],
+        "nutrition_per_serving": {"calories": 260, "protein_g": 18, "carbs_g": 12, "fat_g": 15},
+    },
+]
+
+
+def _normalize_ingredient_key(name: str) -> str:
+    cleaned = name.strip().casefold()
+    aliases = {
+        "egg": "eggs",
+        "cherry tomatoes": "tomatoes",
+        "cherry tomato": "tomatoes",
+        "tomato": "tomatoes",
+        "bananas": "banana",
+        "apples": "apple",
+        "onions": "onion",
+        "carrots": "carrot",
+        "bell peppers": "bell pepper",
+        "yogurt": "greek yogurt",
+        "plain greek yogurt": "greek yogurt",
+        "cheddar": "cheese",
+        "mozzarella": "cheese",
+        "sourdough": "bread",
+        "toast": "bread",
+        "strawberries": "berries",
+        "blueberries": "berries",
+        "mixed berries": "berries",
+    }
+    if cleaned in aliases:
+        return aliases[cleaned]
+    if cleaned.endswith("s") and len(cleaned) > 3 and cleaned[:-1] in aliases:
+        return aliases[cleaned[:-1]]
+    return cleaned
+
+
+@app.post("/api/recipes/strict")
+def generate_strict_recipes(request: StrictRecipeRequest) -> dict[str, Any]:
+    with _DATA_LOCK:
+        state = _read_state_unlocked()
+        if request.ingredients is not None:
+            raw_items = [item.model_dump() for item in request.ingredients]
+        else:
+            raw_items = state["inventory"].get(request.household_id, [])
+
+    enriched = _enrich_spoilage_items(raw_items)
+    usable = [item for item in enriched if item["urgency"] != "spoiled"]
+
+    available_by_key: dict[str, dict[str, Any]] = {}
+    for item in usable:
+        key = _normalize_ingredient_key(item["name"])
+        if key not in available_by_key:
+            available_by_key[key] = item
+        raw_key = item["name"].strip().casefold()
+        if raw_key not in available_by_key:
+            available_by_key[raw_key] = item
+
+    strict_recipes: list[dict[str, Any]] = []
+    for idx, recipe in enumerate(_STRICT_RECIPE_CATALOG):
+        req_ings = recipe["ingredients"]
+        if all(_normalize_ingredient_key(ing["name"]) in available_by_key for ing in req_ings):
+            strict_recipes.append(
+                {
+                    "id": f"strict-{idx + 1}",
+                    "name": recipe["name"],
+                    "description": recipe["description"],
+                    "servings": recipe["servings"],
+                    "prep_minutes": recipe["prep_minutes"],
+                    "cook_minutes": recipe["cook_minutes"],
+                    "ingredients": [
+                        {
+                            "name": available_by_key[_normalize_ingredient_key(ing["name"])]["name"],
+                            "quantity": ing.get("quantity"),
+                            "unit": ing.get("unit"),
+                            "in_fridge": True,
+                        }
+                        for ing in req_ings
+                    ],
+                    "instructions": recipe["instructions"],
+                    "nutrition_per_serving": recipe["nutrition_per_serving"],
+                    "strict_match": True,
+                }
+            )
+
+    # If fewer than 2 catalog recipes match 100%, synthesize strict recipes exclusively from usable items.
+    if len(strict_recipes) < 2 and len(usable) >= 2:
+        existing_names = {r["name"].casefold() for r in strict_recipes}
+        display_names = [item["name"] for item in usable]
+
+        if len(usable) >= 3:
+            chosen = usable[:4]
+        else:
+            chosen = usable[:2]
+        chosen_names = [c["name"] for c in chosen]
+        synth_name = f"Fresh {' & '.join(n.title() for n in chosen_names[:3])} Medley"
+        if synth_name.casefold() not in existing_names:
+            strict_recipes.append(
+                {
+                    "id": "strict-synth-1",
+                    "name": synth_name,
+                    "description": f"100% fridge-only dish crafted strictly from {', '.join(chosen_names)}.",
+                    "servings": 2,
+                    "prep_minutes": 6,
+                    "cook_minutes": 12,
+                    "ingredients": [
+                        {
+                            "name": c["name"],
+                            "quantity": c.get("quantity") or "1",
+                            "unit": c.get("unit") or "portion",
+                            "in_fridge": True,
+                        }
+                        for c in chosen
+                    ],
+                    "instructions": [
+                        f"Prep and portion your {', '.join(chosen_names)} into even bite-sized pieces.",
+                        f"Cook any hearty items ({chosen_names[0]}) first in a warm pan for 5–7 minutes.",
+                        f"Fold in {', '.join(chosen_names[1:])} and toss gently until heated through and combined.",
+                        "Plate immediately—zero extra pantry items required.",
+                    ],
+                    "nutrition_per_serving": {
+                        "calories": 240 + 55 * len(chosen),
+                        "protein_g": 12 + 6 * len(chosen),
+                        "carbs_g": 18 + 5 * len(chosen),
+                        "fat_g": 9 + 3 * len(chosen),
+                    },
+                    "strict_match": True,
+                }
+            )
+
+        if len(strict_recipes) < 2 and len(display_names) >= 2:
+            pair = usable[:2]
+            pair_name = f"Quick {pair[0]['name'].title()} + {pair[1]['name'].title()} Plate"
+            if pair_name.casefold() not in existing_names:
+                strict_recipes.append(
+                    {
+                        "id": "strict-synth-2",
+                        "name": pair_name,
+                        "description": f"Simple 2-ingredient pairing using only {pair[0]['name']} and {pair[1]['name']}.",
+                        "servings": 1,
+                        "prep_minutes": 4,
+                        "cook_minutes": 6,
+                        "ingredients": [
+                            {
+                                "name": p["name"],
+                                "quantity": p.get("quantity") or "1",
+                                "unit": p.get("unit") or "serving",
+                                "in_fridge": True,
+                            }
+                            for p in pair
+                        ],
+                        "instructions": [
+                            f"Prepare {pair[0]['name']} and {pair[1]['name']} cleanly.",
+                            f"Combine {pair[0]['name']} with {pair[1]['name']} (warm or chilled depending on preference) and serve.",
+                        ],
+                        "nutrition_per_serving": {
+                            "calories": 260,
+                            "protein_g": 14,
+                            "carbs_g": 22,
+                            "fat_g": 11,
+                        },
+                        "strict_match": True,
+                    }
+                )
+
+    return {
+        "household_id": request.household_id,
+        "used_ingredients": [item["name"] for item in usable],
+        "recipes": strict_recipes,
+    }
 
 
 @app.post("/api/grocery/weekly-list/{household_id}/reconcile")

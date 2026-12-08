@@ -99,6 +99,25 @@ export interface RecipeIngredientDetail extends GroceryItem {
   in_fridge: boolean;
 }
 
+export interface StrictRecipe {
+  id: string;
+  name: string;
+  description: string;
+  servings: number;
+  prep_minutes: number;
+  cook_minutes: number;
+  ingredients: RecipeIngredientDetail[];
+  instructions: string[];
+  nutrition_per_serving: Nutrition;
+  strict_match: boolean;
+}
+
+export interface StrictRecipeResponse {
+  household_id: string;
+  used_ingredients: string[];
+  recipes: StrictRecipe[];
+}
+
 export interface RecipeRecommendation {
   id: string;
   name: string;

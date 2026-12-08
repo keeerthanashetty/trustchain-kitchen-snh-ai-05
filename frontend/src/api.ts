@@ -8,6 +8,7 @@ import type {
   RecipeRecommendation,
   ShoppingListResponse,
   SpoilageItem,
+  StrictRecipeResponse,
   VisionScanResponse,
 } from "./types";
 
@@ -80,6 +81,24 @@ export const api = {
     requestJson<{ household_id: string; recommendations: RecipeRecommendation[] }>(
       `/api/recipes/recommendations/${encodeURIComponent(householdId)}`
     ),
+
+  updateInventory: (householdId: string, items: GroceryItem[]) =>
+    requestJson<{ household_id: string; inventory: GroceryItem[] }>(
+      `/api/grocery/inventory/${encodeURIComponent(householdId)}`,
+      {
+        method: "PUT",
+        body: JSON.stringify({ items }),
+      }
+    ),
+
+  getStrictRecipes: (householdId: string, ingredients: GroceryItem[]) =>
+    requestJson<StrictRecipeResponse>("/api/recipes/strict", {
+      method: "POST",
+      body: JSON.stringify({
+        household_id: householdId,
+        ingredients,
+      }),
+    }),
 
   getIdealInventory: (householdId: string) =>
     requestJson<{ household_id: string; items: GroceryItem[] }>(

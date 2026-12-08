@@ -369,3 +369,32 @@ def test_gemini_vision_provider_parses_multimodal_json(
     assert body["provider_warning"] is None
     assert [i["name"] for i in body["usable_items"]] == ["avocado"]
     assert [i["name"] for i in body["spoiled_items"]] == ["tomato"]
+
+
+def test_strict_recipes_and_inventory_update(client: _SyncASGIClient) -> None:
+    put_res = client.request(
+        "PUT",
+        "/api/grocery/inventory/strict_house",
+        json={
+            "items": [
+                {"name": "eggs", "quantity": "3", "unit": "whole"},
+                {"name": "spinach", "quantity": "80", "unit": "g"},
+                {"name": "olive oil", "quantity": "1", "unit": "tbsp"},
+            ]
+        },
+    )
+    assert put_res.status_code == 200
+    assert len(put_res.json()["inventory"]) == 3
+
+    strict_res = client.post(
+        "/api/recipes/strict",
+        json={"household_id": "strict_house"},
+    )
+    assert strict_res.status_code == 200
+    recipes = strict_res.json()["recipes"]
+    assert len(recipes) >= 1
+    allowed = {"eggs", "spinach", "olive oil"}
+    for recipe in recipes:
+        assert recipe["strict_match"] is True
+        for ing in recipe["ingredients"]:
+            assert ing["name"].casefold() in allowed
