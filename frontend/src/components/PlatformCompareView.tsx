@@ -59,12 +59,12 @@ export function PlatformCompareView({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E6E8EC] pb-5">
         <div>
           <h2 className="text-2xl font-extrabold tracking-tight text-[#1C1E21]">
-            COMPARE &amp; OPEN IN GROCERY APPS
+            Compare &amp; Open in Grocery Apps
           </h2>
-          <p className="text-sm font-medium text-[#686B78]">
+          <p className="mt-1 text-sm font-medium text-[#686B78]">
             Estimated basket comparison plus direct search deep-links into Blinkit, Zepto, Swiggy Instamart, and Zomato.
           </p>
         </div>

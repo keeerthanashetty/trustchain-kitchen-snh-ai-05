@@ -21,9 +21,9 @@ export function OrdersView({ orders, loading }: Props) {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#1C1E21]">ORDER HISTORY</h2>
-        <p className="text-sm font-medium text-[#686B78]">
+      <div className="border-b border-[#E6E8EC] pb-5">
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#1C1E21]">Order History</h2>
+        <p className="mt-1 text-sm font-medium text-[#686B78]">
           Approved grocery orders paired with their TrustChain audit traces.
         </p>
       </div>

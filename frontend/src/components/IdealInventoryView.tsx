@@ -57,12 +57,12 @@ export function IdealInventoryView({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E6E8EC] pb-5">
         <div>
           <h2 className="text-2xl font-extrabold tracking-tight text-[#1C1E21]">
-            IDEAL WEEKLY PANTRY
+            Ideal Weekly Pantry
           </h2>
-          <p className="text-sm font-medium text-[#686B78]">
+          <p className="mt-1 text-sm font-medium text-[#686B78]">
             Set your recurring household staples and generate a unified grocery list.
           </p>
         </div>

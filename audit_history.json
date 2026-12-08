@@ -159,6 +159,147 @@
       },
       "llm_review": null,
       "feedback": null
+    },
+    {
+      "trace_id": "dd62b49e-c79c-4e71-88f2-faff5cebd3d6",
+      "created_at": "2026-12-08T16:36:50+00:00",
+      "recipe_name": "Spoiled replacement & weekly list",
+      "decision": "reject",
+      "risk_score": 60,
+      "confidence": 0.63,
+      "calibrated_confidence": 0.63,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "Milk",
+          "quantity": "1",
+          "unit": "unit"
+        },
+        {
+          "name": "Eggs",
+          "quantity": "1",
+          "unit": "unit"
+        },
+        {
+          "name": "spinach",
+          "quantity": "150",
+          "unit": "g"
+        },
+        {
+          "name": "strawberries",
+          "quantity": "200",
+          "unit": "g"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "Milk is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "Eggs is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "spinach is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "strawberries is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Spoiled replacement & weekly list",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "Milk",
+              "quantity": "1",
+              "unit": "unit",
+              "healthy_swap": null
+            },
+            {
+              "name": "Eggs",
+              "quantity": "1",
+              "unit": "unit",
+              "healthy_swap": null
+            },
+            {
+              "name": "spinach",
+              "quantity": "150",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "strawberries",
+              "quantity": "200",
+              "unit": "g",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
     }
   ],
   "feedback": {},

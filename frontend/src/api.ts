@@ -1,18 +1,13 @@
 import type {
   Cart,
   GroceryItem,
-  HealthTrackerResponse,
   IdealComparisonResponse,
   KitchenInput,
-  LoggedMeal,
-  MealHealthEvaluation,
-  Nutrition,
   Order,
   PlatformComparisonResponse,
   RecipeRecommendation,
   ShoppingListResponse,
   SpoilageItem,
-  StrictRecipeResponse,
   VisionScanResponse,
 } from "./types";
 
@@ -85,24 +80,6 @@ export const api = {
     requestJson<{ household_id: string; recommendations: RecipeRecommendation[] }>(
       `/api/recipes/recommendations/${encodeURIComponent(householdId)}`
     ),
-
-  updateInventory: (householdId: string, items: GroceryItem[]) =>
-    requestJson<{ household_id: string; inventory: GroceryItem[] }>(
-      `/api/grocery/inventory/${encodeURIComponent(householdId)}`,
-      {
-        method: "PUT",
-        body: JSON.stringify({ items }),
-      }
-    ),
-
-  getStrictRecipes: (householdId: string, ingredients: GroceryItem[]) =>
-    requestJson<StrictRecipeResponse>("/api/recipes/strict", {
-      method: "POST",
-      body: JSON.stringify({
-        household_id: householdId,
-        ingredients,
-      }),
-    }),
 
   getIdealInventory: (householdId: string) =>
     requestJson<{ household_id: string; items: GroceryItem[] }>(
@@ -191,40 +168,5 @@ export const api = {
   getOrders: (householdId: string) =>
     requestJson<{ household_id: string; orders: Order[] }>(
       `/api/grocery/orders/${encodeURIComponent(householdId)}`
-    ),
-
-  getHealthTracker: (householdId: string, startDate?: string, endDate?: string) => {
-    const params = new URLSearchParams();
-    if (startDate) params.set("start_date", startDate);
-    if (endDate) params.set("end_date", endDate);
-    const qs = params.toString();
-    return requestJson<HealthTrackerResponse>(
-      `/api/health-tracker/${encodeURIComponent(householdId)}${qs ? `?${qs}` : ""}`
-    );
-  },
-
-  logMeal: (
-    householdId: string,
-    payload: {
-      meal_name: string;
-      ingredients?: string[];
-      nutrition?: Nutrition | null;
-      date?: string;
-      source?: "recipe" | "custom" | "fridge";
-    }
-  ) =>
-    requestJson<{
-      entry: LoggedMeal;
-      health_evaluation: MealHealthEvaluation;
-      tracker: HealthTrackerResponse;
-    }>(`/api/health-tracker/${encodeURIComponent(householdId)}/log`, {
-      method: "POST",
-      body: JSON.stringify(payload),
-    }),
-
-  deleteMealLog: (householdId: string, logId: string) =>
-    requestJson<{ household_id: string; deleted: boolean }>(
-      `/api/health-tracker/${encodeURIComponent(householdId)}/log/${encodeURIComponent(logId)}`,
-      { method: "DELETE" }
     ),
 };

@@ -35,9 +35,9 @@ export function CartView({ cart, loading, onDecideCart, onGoToCompare }: Props) 
 
   if (!cart) {
     return (
-      <div className="rounded-[28px] bg-white p-12 text-center shadow-[0_4px_24px_rgba(0,0,0,0.05)]">
+      <div className="rounded-3xl border border-[#E6E8EC] bg-white p-12 text-center shadow-[0_2px_16px_rgba(0,0,0,0.03)]">
         <ShoppingBag className="mx-auto h-10 w-10 text-[#C4C7CF]" />
-        <h2 className="mt-3 text-xl font-extrabold text-[#1C1E21]">YOUR CART IS EMPTY</h2>
+        <h2 className="mt-3 text-xl font-extrabold text-[#1C1E21]">Your Cart is Empty</h2>
         <p className="mt-1 text-sm font-medium text-[#686B78]">
           Pick a platform in Compare or order missing ingredients from a recipe.
         </p>
@@ -57,10 +57,10 @@ export function CartView({ cart, loading, onDecideCart, onGoToCompare }: Props) 
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E6E8EC] pb-5">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="text-2xl font-extrabold tracking-tight text-[#1C1E21]">MY CART</h2>
+            <h2 className="text-2xl font-extrabold tracking-tight text-[#1C1E21]">My Cart</h2>
             <span className="rounded-full bg-[#EBF7F3] px-3 py-1 text-[11px] font-extrabold uppercase text-[#0B7A5C]">
               {isPending ? "PENDING_APPROVAL" : cart.status.toUpperCase()}
             </span>

@@ -170,7 +170,7 @@ export function FridgeSpoilageView({
             </div>
             <div>
               <h2 className="text-lg font-extrabold tracking-tight text-[#1C1E21]">
-                FRIDGE PHOTO SCANNER
+                Fridge Photo Scanner
               </h2>
               <p className="text-xs font-medium text-[#686B78]">
                 Upload JPG, PNG, or WebP to detect fresh stock &amp; flag spoiled items
@@ -196,95 +196,100 @@ export function FridgeSpoilageView({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <div
-            onDragOver={(e) => {
-              e.preventDefault();
-              setIsDragging(true);
-            }}
-            onDragLeave={() => setIsDragging(false)}
-            onDrop={handleDrop}
-            onClick={() => fileInputRef.current?.click()}
-            className={`lg:col-span-7 flex min-h-[180px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition ${
-              isDragging
-                ? "border-[#0B7A5C] bg-[#EBF7F3]"
-                : "border-[#E4E6EB] bg-[#F8F9FA] hover:border-[#0B7A5C]/60 hover:bg-[#F3FAF7]"
-            }`}
-          >
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
-              onChange={(e) => handleFileChosen(e.target.files?.[0] ?? null)}
-              className="hidden"
-            />
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#EBF7F3] text-[#0B7A5C]">
-              <UploadCloud className="h-6 w-6" />
-            </div>
-            <p className="mt-3 text-sm font-bold text-[#1C1E21]">
-              {selectedFile
-                ? selectedFile.name
-                : "Drop your fridge photo here, or click to browse"}
-            </p>
-            <p className="mt-1 text-xs text-[#686B78]">
-              {selectedFile
-                ? `${Math.max(1, Math.round(selectedFile.size / 1024))} KB · Ready to scan`
-                : "Supports JPG, PNG, and WebP photos"}
-            </p>
-          </div>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+          onChange={(e) => handleFileChosen(e.target.files?.[0] ?? null)}
+          className="hidden"
+        />
 
-          <div className="lg:col-span-5 flex flex-col justify-between gap-4 rounded-2xl bg-[#F8F9FA] p-4">
-            <div className="relative">
-              {previewUrl ? (
-                <>
-                  <img
-                    src={previewUrl}
-                    alt="Fridge preview"
-                    className="h-32 w-full rounded-xl object-cover"
-                  />
-                  <button
-                    type="button"
-                    onClick={clearSelectedFile}
-                    className="absolute right-2 top-2 rounded-full bg-[#111111]/80 p-1 text-white hover:bg-[#111111] cursor-pointer"
-                    title="Remove selected image"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                </>
-              ) : (
-                <div className="flex h-32 flex-col items-center justify-center rounded-xl border border-dashed border-[#D9DCE2] bg-white text-xs text-[#8E929E]">
-                  <Camera className="mb-1.5 h-5 w-5" />
-                  Image preview appears here
-                </div>
-              )}
-            </div>
-
-            <div className="space-y-3">
-              <label className="flex items-center gap-2 text-xs font-medium text-[#4A4E5A] cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={autoReconcile}
-                  onChange={(e) => setAutoReconcile(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded accent-[#0B7A5C]"
-                />
-                Auto-add rotten items to shopping list
-              </label>
-
+        {previewUrl && selectedFile ? (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E6E8EC] bg-[#F8F9FA] px-4 py-2.5 text-xs">
+              <div className="flex items-center gap-2 min-w-0">
+                <Camera className="h-4 w-4 shrink-0 text-[#0B7A5C]" />
+                <span className="truncate font-bold text-[#1C1E21]">
+                  {selectedFile.name}
+                </span>
+                <span className="shrink-0 text-[#686B78] tabular-nums">
+                  ({Math.max(1, Math.round(selectedFile.size / 1024))} KB)
+                </span>
+              </div>
               <div className="flex items-center gap-2">
-                <select
-                  value={provider}
-                  onChange={(e) => setProvider(e.target.value)}
-                  className="rounded-xl border border-[#E4E6EB] bg-white px-3 py-2 text-xs font-bold text-[#1C1E21] focus:border-[#0B7A5C] focus:outline-none"
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isScanning}
+                  className="rounded-lg border border-[#D9DCE2] bg-white px-2.5 py-1 font-bold text-[#1C1E21] hover:bg-[#F2F3F5] disabled:opacity-50 transition cursor-pointer"
                 >
-                  <option value="gemini">Gemini Vision</option>
-                  <option value="ollama">Ollama Vision</option>
-                  <option value="mock">Demo Vision</option>
-                </select>
+                  Change photo
+                </button>
+                <button
+                  type="button"
+                  onClick={clearSelectedFile}
+                  disabled={isScanning}
+                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-semibold text-[#686B78] hover:bg-[#FEE2E2] hover:text-[#DC2626] disabled:opacity-50 transition cursor-pointer"
+                  title="Remove selected image"
+                >
+                  <X className="h-3.5 w-3.5" />
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-stretch">
+              <div className="lg:col-span-8 relative overflow-hidden rounded-2xl border border-[#E6E8EC] bg-[#F8F9FA]">
+                <img
+                  src={previewUrl}
+                  alt="Fridge preview"
+                  className="h-64 w-full object-contain sm:h-72"
+                />
+                {isScanning && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-[#1C1E21]/40 backdrop-blur-[1px]">
+                    <div className="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-xs font-extrabold text-[#0B7A5C] shadow-lg">
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Analyzing fridge shelves...
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="lg:col-span-4 flex flex-col justify-between gap-4 rounded-2xl border border-[#E6E8EC] bg-[#F8F9FA] p-4">
+                <div className="space-y-3">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#686B78]">
+                    Scan Settings
+                  </p>
+                  <label className="flex items-center gap-2 text-xs font-medium text-[#4A4E5A] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={autoReconcile}
+                      onChange={(e) => setAutoReconcile(e.target.checked)}
+                      className="h-3.5 w-3.5 rounded accent-[#0B7A5C]"
+                    />
+                    Auto-add rotten items to shopping list
+                  </label>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-bold text-[#686B78]">
+                      Vision Model
+                    </label>
+                    <select
+                      value={provider}
+                      onChange={(e) => setProvider(e.target.value)}
+                      className="w-full rounded-xl border border-[#E4E6EB] bg-white px-3 py-2 text-xs font-bold text-[#1C1E21] focus:border-[#0B7A5C] focus:outline-none"
+                    >
+                      <option value="gemini">Gemini Vision</option>
+                      <option value="ollama">Ollama Vision</option>
+                      <option value="mock">Demo Vision</option>
+                    </select>
+                  </div>
+                </div>
+
                 <button
                   type="button"
                   disabled={!selectedFile || isScanning}
                   onClick={() => void handleScanClick()}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0B7A5C] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#09634A] disabled:cursor-not-allowed disabled:opacity-40 transition cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0B7A5C] px-4 py-3 text-xs font-extrabold text-white shadow-sm hover:bg-[#09634A] disabled:cursor-not-allowed disabled:opacity-40 transition cursor-pointer"
                 >
                   {isScanning ? (
                     <>
@@ -298,7 +303,73 @@ export function FridgeSpoilageView({
               </div>
             </div>
           </div>
-        </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            <div
+              onDragOver={(e) => {
+                e.preventDefault();
+                setIsDragging(true);
+              }}
+              onDragLeave={() => setIsDragging(false)}
+              onDrop={handleDrop}
+              onClick={() => fileInputRef.current?.click()}
+              className={`lg:col-span-7 flex min-h-[168px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition ${
+                isDragging
+                  ? "border-[#0B7A5C] bg-[#EBF7F3]"
+                  : "border-[#E4E6EB] bg-[#F8F9FA] hover:border-[#0B7A5C]/60 hover:bg-[#F3FAF7]"
+              }`}
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#EBF7F3] text-[#0B7A5C]">
+                <UploadCloud className="h-5 w-5" />
+              </div>
+              <p className="mt-3 text-sm font-bold text-[#1C1E21]">
+                Drop your fridge photo here, or click to browse
+              </p>
+              <p className="mt-1 text-xs text-[#686B78]">
+                Supports JPG, PNG, and WebP photos
+              </p>
+            </div>
+
+            <div className="lg:col-span-5 flex flex-col justify-between gap-4 rounded-2xl border border-[#E6E8EC] bg-[#F8F9FA] p-4">
+              <div className="flex h-28 flex-col items-center justify-center rounded-xl border border-dashed border-[#D9DCE2] bg-white text-xs text-[#8E929E]">
+                <Camera className="mb-1.5 h-5 w-5" />
+                Image preview appears here
+              </div>
+
+              <div className="space-y-3">
+                <label className="flex items-center gap-2 text-xs font-medium text-[#4A4E5A] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={autoReconcile}
+                    onChange={(e) => setAutoReconcile(e.target.checked)}
+                    className="h-3.5 w-3.5 rounded accent-[#0B7A5C]"
+                  />
+                  Auto-add rotten items to shopping list
+                </label>
+
+                <div className="flex items-center gap-2">
+                  <select
+                    value={provider}
+                    onChange={(e) => setProvider(e.target.value)}
+                    className="rounded-xl border border-[#E4E6EB] bg-white px-3 py-2 text-xs font-bold text-[#1C1E21] focus:border-[#0B7A5C] focus:outline-none"
+                  >
+                    <option value="gemini">Gemini Vision</option>
+                    <option value="ollama">Ollama Vision</option>
+                    <option value="mock">Demo Vision</option>
+                  </select>
+                  <button
+                    type="button"
+                    disabled={!selectedFile || isScanning}
+                    onClick={() => void handleScanClick()}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0B7A5C] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#09634A] disabled:cursor-not-allowed disabled:opacity-40 transition cursor-pointer"
+                  >
+                    Scan &amp; Sync Fridge
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {lastScanResult && (
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#EBF7F3] px-4 py-3 text-xs">
