@@ -1191,13 +1191,174 @@ _RECIPE_GUIDES: dict[str, dict[str, Any]] = {
 }
 
 
+_RECIPE_CACHE: dict[tuple[str, tuple[str, ...]], tuple[list[dict[str, Any]], str]] = {}
+
+
+def _curate_recipes_with_gemini(
+    fresh_inventory: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]] | None, str]:
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return None, "fallback"
+
+    primary_model = os.environ.get("GEMINI_VISION_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    inv_lines = ", ".join(
+        f"{item['name']} ({item.get('quantity') or ''} {item.get('unit') or ''})".strip()
+        for item in fresh_inventory
+    )
+    prompt = (
+        "You are a practical chef. Curate 3 to 4 realistic, delicious recipes using ONLY or primarily "
+        f"these ingredients currently in the user's fridge: {inv_lines}. "
+        "Reuse the exact ingredient names from the fridge list whenever possible so they match 100%, "
+        "prioritize perishable vegetables/proteins, and keep prep/cooking instructions clear and concise."
+    )
+    response_schema = {
+        "type": "OBJECT",
+        "properties": {
+            "recipes": {
+                "type": "ARRAY",
+                "items": {
+                    "type": "OBJECT",
+                    "properties": {
+                        "name": {"type": "STRING"},
+                        "description": {"type": "STRING"},
+                        "servings": {"type": "INTEGER"},
+                        "prep_minutes": {"type": "INTEGER"},
+                        "cook_minutes": {"type": "INTEGER"},
+                        "ingredients": {
+                            "type": "ARRAY",
+                            "items": {
+                                "type": "OBJECT",
+                                "properties": {
+                                    "name": {"type": "STRING"},
+                                    "quantity": {"type": "STRING"},
+                                    "unit": {"type": "STRING"},
+                                    "healthy_swap": {"type": "STRING", "nullable": True},
+                                },
+                                "required": ["name", "quantity", "unit"],
+                            },
+                        },
+                        "instructions": {"type": "ARRAY", "items": {"type": "STRING"}},
+                        "nutrition_per_serving": {
+                            "type": "OBJECT",
+                            "properties": {
+                                "calories": {"type": "INTEGER"},
+                                "protein_g": {"type": "INTEGER"},
+                                "carbs_g": {"type": "INTEGER"},
+                                "fat_g": {"type": "INTEGER"},
+                            },
+                            "required": ["calories", "protein_g", "carbs_g", "fat_g"],
+                        },
+                    },
+                    "required": [
+                        "name",
+                        "description",
+                        "servings",
+                        "prep_minutes",
+                        "cook_minutes",
+                        "ingredients",
+                        "instructions",
+                        "nutrition_per_serving",
+                    ],
+                },
+            }
+        },
+        "required": ["recipes"],
+    }
+
+    candidate_models = list(
+        dict.fromkeys([primary_model, "gemini-2.5-flash", "gemini-3-flash-preview", "gemini-3.5-flash"])
+    )
+    for model in candidate_models:
+        try:
+            resp = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                headers={"x-goog-api-key": api_key},
+                json={
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {
+                        "responseMimeType": "application/json",
+                        "responseSchema": response_schema,
+                    },
+                },
+                timeout=20,
+            )
+            resp.raise_for_status()
+            text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+            parsed = json.loads(text)
+            recipes = parsed.get("recipes")
+            if isinstance(recipes, list) and recipes:
+                return recipes[:4], f"gemini:{model}"
+        except Exception:
+            continue
+    return None, "fallback"
+
+
+def _curate_recipes_fallback(
+    fresh_inventory: list[dict[str, Any]],
+    fresh_names: set[str],
+    perishable_names: set[str],
+) -> list[dict[str, Any]]:
+    """Build fridge-tailored recipes from catalog matches + dynamic composition when Gemini is unavailable."""
+    scored: list[tuple[int, int, dict[str, Any]]] = []
+    for rec in _STRICT_RECIPE_CATALOG:
+        ings = rec["ingredients"]
+        matched = [ing for ing in ings if ing["name"].strip().casefold() in fresh_names]
+        if not matched:
+            continue
+        perish_hits = sum(1 for ing in matched if ing["name"].strip().casefold() in perishable_names)
+        scored.append((perish_hits, len(matched), rec))
+
+    scored.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    selected: list[dict[str, Any]] = [item[2] for item in scored[:4]]
+
+    # Always ensure at least 3 tailored recipes if the fridge has items, synthesizing from actual items if needed.
+    if len(selected) < 3 and fresh_inventory:
+        names = [item["name"] for item in fresh_inventory]
+        existing_titles = {r["name"].casefold() for r in selected}
+        chosen = fresh_inventory[:4]
+        title = f"Fresh {' & '.join(i['name'].title() for i in chosen[:3])} Skillet"
+        if title.casefold() not in existing_titles:
+            selected.insert(
+                0,
+                {
+                    "name": title,
+                    "description": f"Custom fridge-only meal using your {', '.join(names[:4])}.",
+                    "servings": 2,
+                    "prep_minutes": 8,
+                    "cook_minutes": 14,
+                    "ingredients": [
+                        {
+                            "name": i["name"],
+                            "quantity": i.get("quantity") or "1",
+                            "unit": i.get("unit") or "portion",
+                        }
+                        for i in chosen
+                    ],
+                    "instructions": [
+                        f"Wash, chop, and portion your {', '.join(i['name'] for i in chosen)}.",
+                        f"Sauté {chosen[0]['name']} first over medium heat for 5–6 minutes.",
+                        f"Fold in {', '.join(i['name'] for i in chosen[1:])} and cook until tender and evenly combined."
+                        if len(chosen) > 1
+                        else "Season lightly and plate warm.",
+                    ],
+                    "nutrition_per_serving": {
+                        "calories": 260 + 50 * len(chosen),
+                        "protein_g": 14 + 5 * len(chosen),
+                        "carbs_g": 18 + 6 * len(chosen),
+                        "fat_g": 9 + 3 * len(chosen),
+                    },
+                },
+            )
+    return selected[:4]
+
+
 @app.get("/api/recipes/recommendations/{household_id}")
 def get_recipe_recommendations(household_id: str) -> dict[str, Any]:
     with _DATA_LOCK:
         inventory = _read_state_unlocked()["inventory"].get(household_id, [])
 
     enriched_inventory = _enrich_spoilage_items(inventory)
-    # Use only fresh, non-spoiled ingredients currently in household inventory.
     fresh_enriched = [item for item in enriched_inventory if item["urgency"] != "spoiled"]
     fresh_inventory = [
         {
@@ -1208,6 +1369,10 @@ def get_recipe_recommendations(household_id: str) -> dict[str, Any]:
         }
         for item in fresh_enriched
     ]
+
+    if not fresh_inventory:
+        return {"household_id": household_id, "recommendations": [], "curated_by": "none"}
+
     fresh_names = {item["name"].strip().casefold() for item in fresh_inventory}
     perishable_names = {
         item["name"].strip().casefold()
@@ -1215,113 +1380,51 @@ def get_recipe_recommendations(household_id: str) -> dict[str, Any]:
         if item.get("is_perishable_produce") or item["urgency"] in {"urgent", "soon"}
     }
 
+    cache_key = (household_id, tuple(sorted(fresh_names)))
+    if cache_key in _RECIPE_CACHE:
+        cached_recs, cached_source = _RECIPE_CACHE[cache_key]
+        return {"household_id": household_id, "recommendations": cached_recs, "curated_by": cached_source}
+
     try:
         calibration = load_history(HISTORY_PATH).get("calibration")
     except RuntimeError:
         calibration = None
 
     sample_payload = json.loads(SAMPLE_PATH.read_text(encoding="utf-8"))
-    candidates: list[dict[str, Any]] = [
-        sample_payload,
-        {
-            "schema_version": "1.0",
-            "detected_ingredients": fresh_inventory,
-            "proposed_recipe": {
-                "name": "Garlic Stir-Fry Chicken & Broccoli",
-                "description": "Zero-waste skillet prioritizing perishable broccoli and expiring chicken breast.",
-                "servings": 2,
-                "ingredients": [
-                    {"name": "chicken breast", "quantity": "300", "unit": "g"},
-                    {"name": "broccoli", "quantity": "1", "unit": "head"},
-                    {"name": "olive oil", "quantity": "1", "unit": "tbsp"},
-                    {"name": "garlic", "quantity": "2", "unit": "cloves"},
-                ],
-                "nutrition_per_serving": {
-                    "calories": 410,
-                    "protein_g": 44,
-                    "carbs_g": 12,
-                    "fat_g": 19,
-                },
-            },
-            "macro_targets": sample_payload.get("macro_targets", {}),
-        },
-        {
-            "schema_version": "1.0",
-            "detected_ingredients": fresh_inventory,
-            "proposed_recipe": {
-                "name": "Roasted Broccoli & Garlic Brown Rice Bowl",
-                "description": "Plant-forward bowl rescuing fresh broccoli and garlic with pantry rice.",
-                "servings": 2,
-                "ingredients": [
-                    {"name": "broccoli", "quantity": "1", "unit": "head"},
-                    {"name": "garlic", "quantity": "2", "unit": "cloves"},
-                    {"name": "brown rice", "quantity": "150", "unit": "g"},
-                    {"name": "olive oil", "quantity": "1", "unit": "tbsp"},
-                    {"name": "avocado", "quantity": "1", "unit": "whole", "healthy_swap": "plain Greek yogurt"},
-                ],
-                "nutrition_per_serving": {
-                    "calories": 480,
-                    "protein_g": 14,
-                    "carbs_g": 64,
-                    "fat_g": 18,
-                },
-            },
-            "macro_targets": sample_payload.get("macro_targets", {}),
-        },
-        {
-            "schema_version": "1.0",
-            "detected_ingredients": fresh_inventory,
-            "proposed_recipe": {
-                "name": "Smashed Avocado & Tomato Sourdough Toast",
-                "description": "Quick fresh breakfast using ripe avocado, spinach, cherry tomatoes, and lemon.",
-                "servings": 2,
-                "ingredients": [
-                    {"name": "bread", "quantity": "2", "unit": "slices"},
-                    {"name": "avocado", "quantity": "1", "unit": "whole"},
-                    {"name": "spinach", "quantity": "100", "unit": "g"},
-                    {"name": "cherry tomatoes", "quantity": "150", "unit": "g"},
-                    {"name": "lemon", "quantity": "1", "unit": "whole"},
-                ],
-                "nutrition_per_serving": {
-                    "calories": 360,
-                    "protein_g": 11,
-                    "carbs_g": 42,
-                    "fat_g": 17,
-                },
-            },
-            "macro_targets": sample_payload.get("macro_targets", {}),
-        },
-        {
-            "schema_version": "1.0",
-            "detected_ingredients": fresh_inventory,
-            "proposed_recipe": {
-                "name": "Crispy Paneer & Quinoa Power Bowl",
-                "description": "High-fiber bowl using fresh broccoli alongside specialty grains.",
-                "servings": 2,
-                "ingredients": [
-                    {"name": "paneer", "quantity": "200", "unit": "g", "healthy_swap": "tofu"},
-                    {"name": "quinoa", "quantity": "150", "unit": "g"},
-                    {"name": "broccoli", "quantity": "1", "unit": "head"},
-                    {"name": "olive oil", "quantity": "1", "unit": "tbsp"},
-                    {"name": "avocado", "quantity": "1", "unit": "whole"},
-                ],
-                "nutrition_per_serving": {
-                    "calories": 690,
-                    "protein_g": 28,
-                    "carbs_g": 62,
-                    "fat_g": 32,
-                },
-            },
-            "macro_targets": sample_payload.get("macro_targets", {}),
-        },
-    ]
+    curated_recipes, curated_source = _curate_recipes_with_gemini(fresh_inventory)
+    if not curated_recipes:
+        curated_recipes = _curate_recipes_fallback(fresh_inventory, fresh_names, perishable_names)
+        curated_source = "fridge_catalog"
 
     recommendations: list[dict[str, Any]] = []
-    for idx, candidate in enumerate(candidates):
-        payload = {**candidate, "detected_ingredients": fresh_inventory}
+    for idx, recipe in enumerate(curated_recipes):
+        ingredients = recipe.get("ingredients") or []
+        if not ingredients:
+            continue
+        payload = {
+            "schema_version": "1.0",
+            "detected_ingredients": fresh_inventory,
+            "proposed_recipe": {
+                "name": recipe["name"],
+                "description": recipe.get("description", ""),
+                "servings": max(1, int(recipe.get("servings", 2))),
+                "ingredients": [
+                    {
+                        "name": ing["name"],
+                        "quantity": ing.get("quantity"),
+                        "unit": ing.get("unit"),
+                        "healthy_swap": ing.get("healthy_swap"),
+                    }
+                    for ing in ingredients
+                ],
+                "nutrition_per_serving": recipe.get(
+                    "nutrition_per_serving",
+                    {"calories": 350, "protein_g": 20, "carbs_g": 30, "fat_g": 12},
+                ),
+            },
+            "macro_targets": sample_payload.get("macro_targets", {}),
+        }
         audit = create_audit(KitchenInput.model_validate(payload), calibration)
-        recipe = payload["proposed_recipe"]
-        ingredients = recipe["ingredients"]
         available = [
             ing for ing in ingredients if ing["name"].strip().casefold() in fresh_names
         ]
@@ -1332,27 +1435,26 @@ def get_recipe_recommendations(household_id: str) -> dict[str, Any]:
         ]
         matched = len(available)
         match_pct = round((matched / len(ingredients)) * 100) if ingredients else 0
-        guide = _RECIPE_GUIDES.get(
-            recipe["name"],
-            {
-                "prep_minutes": 10,
-                "cook_minutes": 15,
-                "instructions": [
-                    "Prepare and measure all ingredients.",
-                    "Cook protein and vegetables until tender and evenly seasoned.",
-                    "Plate into bowls and serve warm.",
-                ],
-            },
+        guide = _RECIPE_GUIDES.get(recipe["name"], {})
+        prep_mins = int(recipe.get("prep_minutes") or guide.get("prep_minutes", 10))
+        cook_mins = int(recipe.get("cook_minutes") or guide.get("cook_minutes", 15))
+        instructions = recipe.get("instructions") or guide.get(
+            "instructions",
+            [
+                "Prepare and measure all ingredients.",
+                "Cook protein and vegetables until tender and evenly seasoned.",
+                "Plate into bowls and serve warm.",
+            ],
         )
         recommendations.append(
             {
                 "id": f"rec-{idx + 1}",
                 "name": recipe["name"],
                 "description": recipe.get("description", ""),
-                "servings": recipe.get("servings", 1),
-                "prep_minutes": guide["prep_minutes"],
-                "cook_minutes": guide["cook_minutes"],
-                "instructions": guide["instructions"],
+                "servings": max(1, int(recipe.get("servings", 2))),
+                "prep_minutes": prep_mins,
+                "cook_minutes": cook_mins,
+                "instructions": instructions,
                 "ingredients": [
                     {
                         **ing,
@@ -1367,7 +1469,7 @@ def get_recipe_recommendations(household_id: str) -> dict[str, Any]:
                 "available_ingredients": available,
                 "missing_ingredients": audit["missing_items"],
                 "healthy_swaps": audit["healthy_swaps"],
-                "nutrition_per_serving": recipe["nutrition_per_serving"],
+                "nutrition_per_serving": payload["proposed_recipe"]["nutrition_per_serving"],
                 "audit_summary": {
                     "decision": audit["decision"],
                     "risk_score": audit["risk_score"],
@@ -1383,7 +1485,12 @@ def get_recipe_recommendations(household_id: str) -> dict[str, Any]:
         key=lambda rec: (len(rec["perishable_used"]), rec["match_percent"]),
         reverse=True,
     )
-    return {"household_id": household_id, "recommendations": recommendations}
+    _RECIPE_CACHE[cache_key] = (recommendations, curated_source)
+    return {
+        "household_id": household_id,
+        "recommendations": recommendations,
+        "curated_by": curated_source,
+    }
 
 
 _STRICT_RECIPE_CATALOG: list[dict[str, Any]] = [

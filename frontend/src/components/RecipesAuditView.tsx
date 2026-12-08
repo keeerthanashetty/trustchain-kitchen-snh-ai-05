@@ -36,8 +36,8 @@ export function RecipesAuditView({
       </div>
 
       {recommendations.length === 0 ? (
-        <div className="rounded-3xl bg-white p-12 text-center text-sm font-medium text-[#686B78] shadow-xs">
-          Scan your fridge to see tailored recipes here.
+        <div className="rounded-3xl border border-[#E6E8EC] bg-white p-12 text-center text-sm font-medium text-[#686B78] shadow-xs">
+          Your fridge is empty — upload a fridge photo on the Fridge tab to curate AI recipes from your ingredients.
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
