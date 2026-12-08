@@ -35,7 +35,6 @@ export function FridgeSpoilageView({
   const [isDragging, setIsDragging] = useState(false);
   const [provider, setProvider] = useState("gemini");
   const [urgencyFilter, setUrgencyFilter] = useState<"all" | "urgent" | "soon" | "fresh">("all");
-  const [aisleFilter, setAisleFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
@@ -48,27 +47,16 @@ export function FridgeSpoilageView({
   const soonCount = items.filter((i) => i.urgency === "soon").length;
   const freshCount = items.filter((i) => i.urgency === "fresh").length;
 
-  const inferAisle = (item: SpoilageItem): string => {
-    if (item.category) return item.category.toLowerCase();
-    const n = item.name.toLowerCase();
-    if (/(broccoli|spinach|garlic|tomato|carrot|onion|pepper|lettuce)/.test(n)) return "vegetables";
-    if (/(apple|banana|berry|strawberr|avocado|lemon)/.test(n)) return "fruits";
-    if (/(chicken|egg|paneer|tofu|fish|salmon)/.test(n)) return "proteins";
-    if (/(milk|cheese|yogurt|cream|butter)/.test(n)) return "dairy";
-    return "staples";
-  };
-
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return items.filter((item) => {
       if (urgencyFilter !== "all" && item.urgency !== urgencyFilter) return false;
-      if (aisleFilter !== "all" && inferAisle(item) !== aisleFilter) return false;
       if (q && !item.name.toLowerCase().includes(q)) {
         return false;
       }
       return true;
     });
-  }, [items, urgencyFilter, aisleFilter, searchQuery]);
+  }, [items, urgencyFilter, searchQuery]);
 
   const handleFileChosen = (file: File | null) => {
     if (!file) return;
@@ -343,38 +331,6 @@ export function FridgeSpoilageView({
 
       {/* Active Inventory */}
       <section className="space-y-5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-[11px] font-extrabold uppercase tracking-wider text-[#686B78]">
-            Grocery Aisles:
-          </span>
-          {(
-            [
-              { id: "all", label: "All Aisles" },
-              { id: "vegetables", label: "Fresh Vegetables" },
-              { id: "proteins", label: "Meat & Proteins" },
-              { id: "dairy", label: "Dairy & Eggs" },
-              { id: "fruits", label: "Fresh Fruits" },
-              { id: "staples", label: "Pantry & Grains" },
-            ] as const
-          ).map((aisle) => {
-            const active = aisleFilter === aisle.id;
-            return (
-              <button
-                key={aisle.id}
-                type="button"
-                onClick={() => setAisleFilter(aisle.id)}
-                className={`rounded-xl border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
-                  active
-                    ? "border-[#7A162E] bg-[#FFF1F2] text-[#7A162E]"
-                    : "border-[#E6E8EC] bg-white text-[#4A4E5A] hover:border-[#7A162E]/40 hover:text-[#1A1416]"
-                }`}
-              >
-                {aisle.label}
-              </button>
-            );
-          })}
-        </div>
-
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
             {(

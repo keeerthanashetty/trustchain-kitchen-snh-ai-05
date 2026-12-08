@@ -344,6 +344,121 @@ def record_feedback(
         return history["calibration"]
 
 
+def record_item_feedback(
+    path: str | Path,
+    trace_id: str,
+    item_index: int,
+    accurate: bool,
+) -> dict[str, Any]:
+    """Save per-item accuracy feedback on a trace evidence row and refresh calibration."""
+    history_path = Path(path)
+    with _HISTORY_LOCK:
+        history = _read_history_unlocked(history_path)
+        trace = next(
+            (item for item in history["traces"] if item.get("trace_id") == trace_id),
+            None,
+        )
+        if trace is None:
+            raise HistoryError(f"Audit trace {trace_id} was not found.")
+
+        evidence = trace.get("evidence")
+        if not isinstance(evidence, list) or item_index < 0 or item_index >= len(evidence):
+            raise HistoryError(f"Evidence item {item_index} was not found in trace {trace_id}.")
+
+        updated_at = _now_iso()
+        evidence[item_index]["feedback"] = {
+            "accurate": accurate,
+            "updated_at": updated_at,
+        }
+        history["feedback"][f"{trace_id}:{item_index}"] = {
+            "approved": accurate,
+            "updated_at": updated_at,
+        }
+        decisions = [
+            item["approved"]
+            for item in history["feedback"].values()
+            if isinstance(item, dict) and isinstance(item.get("approved"), bool)
+        ]
+        approval_rate = sum(decisions) / len(decisions) if decisions else None
+        history["calibration"] = {
+            "feedback_count": len(decisions),
+            "approval_rate": round(approval_rate, 4) if approval_rate is not None else None,
+            "calibrated_confidence": (
+                round(approval_rate, 4) if approval_rate is not None else None
+            ),
+            "last_updated": updated_at,
+        }
+        _write_history_unlocked(history_path, history)
+        return history["calibration"]
+
+
+def create_fridge_scan_audit(
+    detected_items: list[dict[str, Any]],
+    provider_used: str,
+    calibration: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Create a verifiable TrustChain audit trace for a fridge vision scan."""
+    evidence: list[dict[str, Any]] = []
+    confidences: list[float] = []
+    for item in detected_items:
+        name = str(item.get("name", "Unknown item")).strip()
+        qty = item.get("quantity")
+        unit = str(item.get("unit") or "").strip()
+        qty_str = f" ({qty} {unit})".strip() if qty is not None else ""
+        freshness = str(item.get("freshness_status", "fresh")).replace("_", " ")
+        conf = float(item.get("confidence", 0.85))
+        confidences.append(conf)
+        evidence.append(
+            {
+                "check": "FRIDGE_VISION",
+                "result": freshness,
+                "item": name,
+                "detail": f"Detected {name}{qty_str} · {freshness} · {round(conf * 100)}% vision confidence",
+            }
+        )
+
+    base_conf = round(sum(confidences) / len(confidences), 4) if confidences else 0.5
+    cal_conf = base_conf
+    cal_count = 0
+    if isinstance(calibration, dict):
+        cal_count = int(calibration.get("feedback_count") or 0)
+        if isinstance(calibration.get("calibrated_confidence"), (int, float)) and cal_count > 0:
+            cal_conf = round(0.5 * base_conf + 0.5 * float(calibration["calibrated_confidence"]), 4)
+
+    risk_score = max(5, min(95, round((1.0 - base_conf) * 100)))
+    decision = "approve" if base_conf >= 0.75 else "review"
+    created_at = _now_iso()
+    trace_id = str(uuid.uuid4())
+    payload = {
+        "trace_id": trace_id,
+        "created_at": created_at,
+        "recipe_name": f"Fridge Photo Scan ({len(detected_items)} items · {provider_used})",
+        "decision": decision,
+        "risk_score": risk_score,
+        "confidence": base_conf,
+        "evidence": evidence,
+    }
+    trace_hash = hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+
+    return {
+        **payload,
+        "trace_hash": trace_hash,
+        "calibrated_confidence": cal_conf,
+        "calibration_feedback_count": cal_count,
+        "missing_items": [],
+        "healthy_swaps": [],
+        "macro_violations": [],
+        "evidence_summary": {
+            "total_checks": len(evidence),
+            "passed_checks": len(evidence),
+            "failed_checks": 0,
+        },
+        "feedback": None,
+    }
+
+
 def review_with_ollama(
     trace: dict[str, Any],
     endpoint: str = "http://localhost:11434/api/generate",

@@ -190,4 +190,13 @@ export const api = {
         body: JSON.stringify({ approved, notes }),
       }
     ),
+
+  submitAuditItemFeedback: (traceId: string, itemIndex: number, accurate: boolean) =>
+    requestJson<{ trace: AuditTrace; calibration: AuditCalibration }>(
+      `/api/audit/${encodeURIComponent(traceId)}/item-feedback`,
+      {
+        method: "POST",
+        body: JSON.stringify({ item_index: itemIndex, accurate }),
+      }
+    ),
 };

@@ -15,11 +15,13 @@ interface Props {
   history: AuditHistoryResponse | null;
   loading: boolean;
   onSubmitFeedback: (traceId: string, approved: boolean, notes: string) => Promise<void>;
+  onSubmitItemFeedback: (traceId: string, itemIndex: number, accurate: boolean) => Promise<void>;
 }
 
-export function AuditLogView({ history, loading, onSubmitFeedback }: Props) {
+export function AuditLogView({ history, loading, onSubmitFeedback, onSubmitItemFeedback }: Props) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [submittingId, setSubmittingId] = useState<string | null>(null);
+  const [submittingItemKey, setSubmittingItemKey] = useState<string | null>(null);
 
   const traces = history?.traces ? [...history.traces].reverse() : [];
   const calibration = history?.calibration;
@@ -34,6 +36,16 @@ export function AuditLogView({ history, loading, onSubmitFeedback }: Props) {
       );
     } finally {
       setSubmittingId(null);
+    }
+  };
+
+  const handleItemFeedback = async (traceId: string, itemIndex: number, accurate: boolean) => {
+    const key = `${traceId}:${itemIndex}`;
+    setSubmittingItemKey(key);
+    try {
+      await onSubmitItemFeedback(traceId, itemIndex, accurate);
+    } finally {
+      setSubmittingItemKey(null);
     }
   };
 
@@ -152,26 +164,64 @@ export function AuditLogView({ history, loading, onSubmitFeedback }: Props) {
                         Evidence Checks ({trace.evidence.length})
                       </p>
                       <ul className="space-y-1.5">
-                        {trace.evidence.map((ev, eIdx) => (
-                          <li
-                            key={eIdx}
-                            className="flex items-start gap-2 rounded-xl border border-[#E6E8EC] bg-white px-3 py-2"
-                          >
-                            <CheckCircle2
-                              className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                                ev.result === "available" || ev.result === "within_target"
-                                  ? "text-[#7A162E]"
-                                  : "text-[#D97706]"
-                              }`}
-                            />
-                            <div>
-                              <span className="font-bold uppercase text-[10px] text-[#686B78]">
-                                {ev.check} · {ev.result}
-                              </span>
-                              <p className="font-medium text-[#1A1416]">{ev.detail}</p>
-                            </div>
-                          </li>
-                        ))}
+                        {trace.evidence.map((ev, eIdx) => {
+                          const itemKey = `${trace.trace_id}:${eIdx}`;
+                          const isItemBusy = submittingItemKey === itemKey;
+                          const itemFeedback = ev.feedback;
+                          return (
+                            <li
+                              key={eIdx}
+                              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E6E8EC] bg-white px-3 py-2.5"
+                            >
+                              <div className="flex items-start gap-2 min-w-0 flex-1">
+                                <CheckCircle2
+                                  className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
+                                    ev.result === "available" ||
+                                    ev.result === "within_target" ||
+                                    ev.result === "fresh"
+                                      ? "text-[#7A162E]"
+                                      : "text-[#D97706]"
+                                  }`}
+                                />
+                                <div className="min-w-0">
+                                  <span className="font-bold uppercase text-[10px] text-[#686B78]">
+                                    {ev.check} · {ev.result}
+                                  </span>
+                                  <p className="font-medium text-[#1A1416]">{ev.detail}</p>
+                                </div>
+                              </div>
+
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                <button
+                                  type="button"
+                                  disabled={isItemBusy}
+                                  onClick={() => void handleItemFeedback(trace.trace_id, eIdx, true)}
+                                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer disabled:opacity-50 ${
+                                    itemFeedback?.accurate === true
+                                      ? "border-[#047857] bg-[#ECFDF5] text-[#047857]"
+                                      : "border-[#E6E8EC] bg-white text-[#4A4E5A] hover:border-[#047857] hover:text-[#047857]"
+                                  }`}
+                                >
+                                  <ThumbsUp className="h-3 w-3" />
+                                  Accurate
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={isItemBusy}
+                                  onClick={() => void handleItemFeedback(trace.trace_id, eIdx, false)}
+                                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer disabled:opacity-50 ${
+                                    itemFeedback?.accurate === false
+                                      ? "border-[#DC2626] bg-[#FEF2F2] text-[#DC2626]"
+                                      : "border-[#E6E8EC] bg-white text-[#4A4E5A] hover:border-[#DC2626] hover:text-[#DC2626]"
+                                  }`}
+                                >
+                                  <ThumbsDown className="h-3 w-3" />
+                                  Not Accurate
+                                </button>
+                              </div>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
 

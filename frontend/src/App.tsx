@@ -176,6 +176,25 @@ export default function App() {
     }
   };
 
+  const handleSubmitAuditItemFeedback = async (
+    traceId: string,
+    itemIndex: number,
+    accurate: boolean
+  ) => {
+    try {
+      await api.submitAuditItemFeedback(traceId, itemIndex, accurate);
+      await refreshHouseholdData(householdId);
+      showToast(
+        "success",
+        accurate
+          ? "Item marked Accurate — calibrated confidence updated."
+          : "Item marked Not Accurate — calibrated confidence updated."
+      );
+    } catch (err) {
+      showToast("error", err instanceof Error ? err.message : "Could not submit item feedback");
+    }
+  };
+
   const handleHeroSearch = (query: string) => {
     const q = query.trim().toLowerCase();
     setHeroSearchQuery(query.trim());
@@ -265,6 +284,7 @@ export default function App() {
             history={auditHistory}
             loading={loading}
             onSubmitFeedback={handleSubmitAuditFeedback}
+            onSubmitItemFeedback={handleSubmitAuditItemFeedback}
           />
         )}
       </main>

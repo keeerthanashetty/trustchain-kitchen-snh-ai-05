@@ -68,6 +68,10 @@ export interface AuditEvidence {
   result: string;
   detail: string;
   item?: string;
+  feedback?: {
+    accurate: boolean;
+    updated_at: string;
+  } | null;
 }
 
 export interface MacroViolation {

@@ -31,8 +31,10 @@ from audit_engine import (
     Recipe,
     append_audit,
     create_audit,
+    create_fridge_scan_audit,
     load_history,
     record_feedback,
+    record_item_feedback,
     review_with_ollama,
     save_history,
 )
@@ -126,6 +128,13 @@ class AuditFeedbackRequest(BaseModel):
 
     approved: bool
     notes: str = ""
+
+
+class AuditItemFeedbackRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    item_index: int
+    accurate: bool
 
 
 class ReconcileShoppingListRequest(BaseModel):
@@ -783,6 +792,30 @@ def submit_audit_feedback(trace_id: str, request: AuditFeedbackRequest) -> dict[
         raise HTTPException(status_code=status_code, detail=str(exc)) from exc
 
 
+@app.post("/api/audit/{trace_id}/item-feedback")
+def submit_audit_item_feedback(
+    trace_id: str, request: AuditItemFeedbackRequest
+) -> dict[str, Any]:
+    try:
+        calibration = record_item_feedback(
+            HISTORY_PATH,
+            trace_id,
+            item_index=request.item_index,
+            accurate=request.accurate,
+        )
+        history = load_history(HISTORY_PATH)
+        updated_trace = next(
+            (item for item in history["traces"] if item.get("trace_id") == trace_id),
+            None,
+        )
+        if updated_trace is None:
+            raise HTTPException(status_code=404, detail="Audit trace not found.")
+        return {"trace": updated_trace, "calibration": calibration}
+    except RuntimeError as exc:
+        status_code = 404 if "not found" in str(exc).casefold() else 500
+        raise HTTPException(status_code=status_code, detail=str(exc)) from exc
+
+
 @app.get("/api/grocery/spoilage/{household_id}")
 def get_spoilage_alerts(household_id: str) -> dict[str, Any]:
     with _DATA_LOCK:
@@ -1122,11 +1155,24 @@ async def scan_fridge_image(
 
         _write_state_unlocked(state)
 
+    detected_dicts = [item.model_dump() for item in scan_result.items]
+    if detected_dicts:
+        try:
+            history = load_history(HISTORY_PATH)
+            scan_audit = create_fridge_scan_audit(
+                detected_dicts,
+                provider_used=provider_used,
+                calibration=history.get("calibration"),
+            )
+            _persist_audit(scan_audit)
+        except Exception:
+            pass
+
     return {
         "household_id": household_id,
         "provider_used": provider_used,
         "provider_warning": provider_warning,
-        "detected_items": [item.model_dump() for item in scan_result.items],
+        "detected_items": detected_dicts,
         "usable_items": usable_items,
         "spoiled_items": spoiled_items,
         "replacement_shopping_list": replacement_shopping_list,
