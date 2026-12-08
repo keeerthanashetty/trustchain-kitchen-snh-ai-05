@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "./api";
 import { AuditLogView } from "./components/AuditLogView";
 import { FridgeSpoilageView } from "./components/FridgeSpoilageView";
-import { IdealInventoryView } from "./components/IdealInventoryView";
 import { PlatformCompareView } from "./components/PlatformCompareView";
 import { RecipesAuditView } from "./components/RecipesAuditView";
 import { SwiggyHero, type NavTabId } from "./components/SwiggyHero";
@@ -10,7 +9,6 @@ import { TutorialOverlay } from "./components/TutorialOverlay";
 import type {
   AuditHistoryResponse,
   GroceryItem,
-  IdealComparisonResponse,
   KitchenInput,
   PlatformComparisonResponse,
   RecipeRecommendation,
@@ -38,13 +36,10 @@ export default function App() {
 
   const [recommendations, setRecommendations] = useState<RecipeRecommendation[]>([]);
 
-  const [idealItems, setIdealItems] = useState<GroceryItem[]>([]);
-  const [idealComparison, setIdealComparison] = useState<IdealComparisonResponse | null>(null);
-  const [isGeneratingList, setIsGeneratingList] = useState(false);
-
   const [platformComparison, setPlatformComparison] = useState<PlatformComparisonResponse | null>(
     null
   );
+  const [missingSearchQueue, setMissingSearchQueue] = useState<string[]>([]);
   const [auditHistory, setAuditHistory] = useState<AuditHistoryResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [heroSearchQuery, setHeroSearchQuery] = useState("");
@@ -71,19 +66,15 @@ export default function App() {
       const seq = ++refreshSeqRef.current;
       setLoading(true);
       try {
-        const [spoilage, recs, ideal, comp, platforms, audits] = await Promise.all([
+        const [spoilage, recs, platforms, audits] = await Promise.all([
           api.getSpoilage(hid),
           api.getRecipeRecommendations(hid),
-          api.getIdealInventory(hid),
-          api.compareIdealInventory(hid),
           api.comparePlatforms(hid),
           api.getAuditHistory(),
         ]);
         if (seq !== refreshSeqRef.current) return;
         setSpoilageItems(spoilage.items);
         setRecommendations(recs.recommendations);
-        setIdealItems(ideal.items);
-        setIdealComparison(comp);
         setPlatformComparison(platforms);
         setAuditHistory(audits);
       } catch (err) {
@@ -123,59 +114,27 @@ export default function App() {
     }
   };
 
-  const handleAddIdealItem = async (item: GroceryItem) => {
-    try {
-      await api.addIdealInventoryItem(householdId, item);
-      await refreshHouseholdData(householdId);
-      showToast("success", `Added ${item.name} to Weekly Plan.`);
-    } catch (err) {
-      showToast("error", err instanceof Error ? err.message : "Could not add staple");
-    }
-  };
-
-  const handleRemoveIdealItem = async (name: string, unit: string) => {
-    try {
-      await api.removeIdealInventoryItem(householdId, name, unit);
-      await refreshHouseholdData(householdId);
-      showToast("success", `Removed ${name} from Weekly Plan.`);
-    } catch (err) {
-      showToast("error", err instanceof Error ? err.message : "Could not remove staple");
-    }
-  };
-
-  const handleGenerateShoppingList = async () => {
-    setIsGeneratingList(true);
-    try {
-      const list = await api.generateShoppingList(householdId);
-      await refreshHouseholdData(householdId);
-      showToast(
-        "success",
-        `Shopping list ready with ${list.items.length} item(s).`
-      );
-      setActiveTab("compare");
-    } catch (err) {
-      showToast("error", err instanceof Error ? err.message : "Failed to generate list");
-    } finally {
-      setIsGeneratingList(false);
-    }
-  };
-
   const handleSendMissingToWeeklyList = async (items: GroceryItem[], sourceLabel: string) => {
     try {
       const result = await api.reconcileWeeklyShoppingList(householdId, items, sourceLabel);
+      setMissingSearchQueue(items.map((item) => item.name));
       await refreshHouseholdData(householdId);
       showToast(
         "success",
-        `Updated weekly shopping list (${result.items.length} total items).`
+        `Queued ${items.length} missing item(s) in Compare (${result.items.length} total).`
       );
+      setActiveTab("compare");
     } catch (err) {
-      showToast("error", err instanceof Error ? err.message : "Could not update weekly list");
+      showToast("error", err instanceof Error ? err.message : "Could not queue missing items");
     }
   };
 
   const handleRemoveWeeklyListItem = async (itemName: string, unit: string) => {
     try {
       await api.removeWeeklyListItem(householdId, itemName, unit);
+      setMissingSearchQueue((prev) =>
+        prev.filter((name) => name.toLowerCase() !== itemName.toLowerCase())
+      );
       await refreshHouseholdData(householdId);
       showToast("success", `Removed ${itemName} from shopping list.`);
     } catch (err) {
@@ -231,6 +190,7 @@ export default function App() {
     } else if (inRecipes) {
       setActiveTab("recipes");
     } else {
+      setMissingSearchQueue([query.trim()]);
       setActiveTab("compare");
     }
     document.getElementById("workspace-main")?.scrollIntoView({ behavior: "smooth" });
@@ -281,7 +241,6 @@ export default function App() {
             lastScanResult={lastScanResult}
             externalSearchQuery={heroSearchQuery}
             onScanImage={handleScanImage}
-            onAddToIdeal={handleAddIdealItem}
             onGoToRecipes={() => setActiveTab("recipes")}
           />
         )}
@@ -292,22 +251,13 @@ export default function App() {
             onRecordAuditTrace={handleRecordAuditTrace}
           />
         )}
-        {activeTab === "ideal" && (
-          <IdealInventoryView
-            idealItems={idealItems}
-            comparison={idealComparison}
-            onAddItem={handleAddIdealItem}
-            onRemoveItem={handleRemoveIdealItem}
-            onGenerateShoppingList={handleGenerateShoppingList}
-            isGenerating={isGeneratingList}
-          />
-        )}
         {activeTab === "compare" && (
           <PlatformCompareView
             comparison={platformComparison}
             loading={loading}
+            searchQueue={missingSearchQueue}
             onRemoveListItem={handleRemoveWeeklyListItem}
-            onGoToIdeal={() => setActiveTab("ideal")}
+            onGoToRecipes={() => setActiveTab("recipes")}
           />
         )}
         {activeTab === "audit" && (

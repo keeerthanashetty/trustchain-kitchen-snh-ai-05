@@ -217,8 +217,8 @@ export function RecipesAuditView({
                     >
                       <ListPlus className="h-3.5 w-3.5" />
                       {isSent
-                        ? "Added to Shopping List"
-                        : `Add ${rec.missing_ingredients.length} Missing to Shopping List`}
+                        ? "Queued in Compare"
+                        : `Add & Search ${rec.missing_ingredients.length} Missing in Compare`}
                     </button>
                   ) : (
                     <span className="text-xs font-bold text-[#7A162E]">

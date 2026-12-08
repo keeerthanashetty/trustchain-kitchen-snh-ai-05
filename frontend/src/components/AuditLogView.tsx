@@ -105,7 +105,7 @@ export function AuditLogView({ history, loading, onSubmitFeedback }: Props) {
         </div>
       ) : traces.length === 0 ? (
         <div className="rounded-3xl border border-[#E6E8EC] bg-white p-12 text-center text-sm font-medium text-[#686B78]">
-          No audit traces recorded yet. Scan your fridge, audit a recipe, or generate a weekly plan to create verifiable decision traces.
+          No audit traces recorded yet. Upload a fridge photo or save a recipe audit trace to inspect SHA-256 provenance, evidence checks, and confidence calibration.
         </div>
       ) : (
         <div className="space-y-4">

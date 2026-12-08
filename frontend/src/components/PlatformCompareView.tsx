@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
+  ArrowLeft,
+  ArrowRight,
   Award,
   Clock,
   ExternalLink,
@@ -13,8 +15,9 @@ import type { PlatformComparisonResponse } from "../types";
 interface Props {
   comparison: PlatformComparisonResponse | null;
   loading: boolean;
+  searchQueue: string[];
   onRemoveListItem: (itemName: string, unit: string) => Promise<void>;
-  onGoToIdeal: () => void;
+  onGoToRecipes: () => void;
 }
 
 export function getPlatformSearchUrl(platformId: string, query: string): string {
@@ -36,10 +39,29 @@ export function getPlatformSearchUrl(platformId: string, query: string): string 
 export function PlatformCompareView({
   comparison,
   loading,
+  searchQueue,
   onRemoveListItem,
-  onGoToIdeal,
+  onGoToRecipes,
 }: Props) {
-  const [quickQuery, setQuickQuery] = useState("beans");
+  const basketItems = comparison?.platforms[0]?.items ?? [];
+  const activeQueue = searchQueue.length > 0 ? searchQueue : basketItems.map((i) => i.name);
+
+  const [queueIndex, setQueueIndex] = useState(0);
+  const [quickQuery, setQuickQuery] = useState(() => activeQueue[0] ?? "beans");
+
+  useEffect(() => {
+    if (searchQueue.length > 0) {
+      setQueueIndex(0);
+      setQuickQuery(searchQueue[0]);
+    }
+  }, [searchQueue]);
+
+  const selectQueueItem = (idx: number) => {
+    if (idx < 0 || idx >= activeQueue.length) return;
+    setQueueIndex(idx);
+    setQuickQuery(activeQueue[idx]);
+  };
+
   const bestPlatform = comparison?.platforms.find((p) => p.is_best_value) ?? null;
   const maxTotal =
     comparison && comparison.platforms.length > 0
@@ -47,7 +69,6 @@ export function PlatformCompareView({
       : 0;
   const bestSavings = bestPlatform ? Math.max(0, maxTotal - bestPlatform.total) : 0;
 
-  const basketItems = comparison?.platforms[0]?.items ?? [];
   const trimmedQuery = quickQuery.trim();
 
   return (
@@ -71,17 +92,68 @@ export function PlatformCompareView({
       </div>
 
       {/* Direct App Search Launcher */}
-      <section className="rounded-[28px] bg-white p-6 shadow-[0_4px_24px_rgba(0,0,0,0.05)] space-y-4">
+      <section className="rounded-3xl border border-[#E6E8EC] bg-white p-6 shadow-[0_2px_16px_rgba(0,0,0,0.03)] space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-extrabold uppercase tracking-wide text-[#1C1E21]">
               Direct App Search
             </h3>
             <p className="text-xs font-medium text-[#686B78]">
-              Type any item (e.g. beans, paneer, milk) to open the store directly with it in the search bar.
+              Search missing items one by one below, or type any grocery item to open it directly in Blinkit, Zepto, Instamart, or Zomato.
             </p>
           </div>
         </div>
+
+        {/* One-by-One Missing Items Queue */}
+        {activeQueue.length > 0 && (
+          <div className="rounded-2xl border border-[#FFE4E6] bg-[#FFF1F2]/70 p-3.5 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#7A162E]">
+                Missing Items Queue ({Math.min(queueIndex + 1, activeQueue.length)} of {activeQueue.length})
+              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={queueIndex <= 0}
+                  onClick={() => selectQueueItem(queueIndex - 1)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#E6E8EC] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1A1416] hover:bg-[#F8F9FA] disabled:opacity-40 cursor-pointer"
+                >
+                  <ArrowLeft className="h-3 w-3" />
+                  Prev
+                </button>
+                <button
+                  type="button"
+                  disabled={queueIndex >= activeQueue.length - 1}
+                  onClick={() => selectQueueItem(queueIndex + 1)}
+                  className="inline-flex items-center gap-1 rounded-lg bg-[#7A162E] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#5E1023] disabled:opacity-40 cursor-pointer"
+                >
+                  Next Item
+                  <ArrowRight className="h-3 w-3" />
+                </button>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {activeQueue.map((itemName, idx) => {
+                const isCurrent = idx === queueIndex && quickQuery.trim().toLowerCase() === itemName.trim().toLowerCase();
+                return (
+                  <button
+                    key={`${itemName}-${idx}`}
+                    type="button"
+                    onClick={() => selectQueueItem(idx)}
+                    className={`rounded-full px-3 py-1 text-xs font-bold capitalize transition cursor-pointer ${
+                      isCurrent
+                        ? "bg-[#7A162E] text-white shadow-xs"
+                        : "border border-[#E6E8EC] bg-white text-[#1A1416] hover:border-[#7A162E]"
+                    }`}
+                  >
+                    {idx + 1}. {itemName}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
@@ -186,14 +258,14 @@ export function PlatformCompareView({
             Your unified shopping list is empty
           </p>
           <p className="mt-1 text-xs font-medium text-[#686B78]">
-            Send missing recipe ingredients or add staples in Weekly Plan first.
+            Click &ldquo;Search Missing in Compare&rdquo; on any recipe to load missing ingredients one by one.
           </p>
           <button
             type="button"
-            onClick={onGoToIdeal}
+            onClick={onGoToRecipes}
             className="mt-4 rounded-xl bg-[#7A162E] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#5E1023] cursor-pointer"
           >
-            Go to Weekly Plan
+            Go to Recipes
           </button>
         </div>
       ) : (

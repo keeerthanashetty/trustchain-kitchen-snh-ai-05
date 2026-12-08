@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { CardFridgeArt } from "./SwiggyArtwork";
 
-export type NavTabId = "fridge" | "recipes" | "ideal" | "compare" | "audit";
+export type NavTabId = "fridge" | "recipes" | "compare" | "audit";
 
 interface SwiggyHeroProps {
   activeTab: NavTabId;
@@ -41,7 +41,6 @@ export function SwiggyHero({
   const navItems: Array<{ id: NavTabId; label: string; badge?: number }> = [
     { id: "fridge", label: "Fridge", badge: freshCount > 0 ? freshCount : undefined },
     { id: "recipes", label: "Recipes" },
-    { id: "ideal", label: "Weekly Plan" },
     { id: "compare", label: "Compare", badge: compareItemCount > 0 ? compareItemCount : undefined },
     { id: "audit", label: "Audit Log", badge: auditCount > 0 ? auditCount : undefined },
   ];

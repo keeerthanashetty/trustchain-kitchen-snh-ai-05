@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Camera,
   Loader2,
-  Plus,
   RefreshCw,
   Search,
   UploadCloud,
@@ -18,7 +17,6 @@ interface Props {
   lastScanResult: VisionScanResponse | null;
   externalSearchQuery?: string;
   onScanImage: (file: File, provider: string) => Promise<void>;
-  onAddToIdeal: (item: SpoilageItem) => Promise<void>;
   onGoToRecipes: () => void;
 }
 
@@ -29,7 +27,6 @@ export function FridgeSpoilageView({
   lastScanResult,
   externalSearchQuery,
   onScanImage,
-  onAddToIdeal,
   onGoToRecipes,
 }: Props) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -40,7 +37,6 @@ export function FridgeSpoilageView({
   const [urgencyFilter, setUrgencyFilter] = useState<"all" | "urgent" | "soon" | "fresh">("all");
   const [aisleFilter, setAisleFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [addedItemKey, setAddedItemKey] = useState<string | null>(null);
 
   useEffect(() => {
     if (typeof externalSearchQuery === "string") {
@@ -105,15 +101,6 @@ export function FridgeSpoilageView({
   const handleRescan = async () => {
     if (!selectedFile || isScanning) return;
     await onScanImage(selectedFile, provider);
-  };
-
-  const handleAddIdeal = async (item: SpoilageItem) => {
-    const key = `${item.name}-${item.unit ?? ""}`;
-    await onAddToIdeal(item);
-    setAddedItemKey(key);
-    window.setTimeout(() => {
-      setAddedItemKey((cur) => (cur === key ? null : cur));
-    }, 1800);
   };
 
   return (
@@ -442,7 +429,6 @@ export function FridgeSpoilageView({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filteredItems.map((item) => {
               const key = `${item.name}-${item.unit ?? ""}`;
-              const isAdded = addedItemKey === key;
               const urgencyBadge =
                 item.urgency === "urgent"
                   ? "bg-[#FEF3C7] text-[#92400E]"
@@ -476,15 +462,6 @@ export function FridgeSpoilageView({
                       <p className="text-xs leading-relaxed text-[#686B78]">{item.storage_tip}</p>
                     )}
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => void handleAddIdeal(item)}
-                    className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#E6E8EC] bg-[#F8F9FA] px-3 py-2 text-xs font-bold text-[#1A1416] hover:border-[#7A162E] hover:bg-[#FFF1F2] hover:text-[#7A162E] transition cursor-pointer"
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                    {isAdded ? "Added to Weekly Plan" : "Add to Weekly"}
-                  </button>
                 </article>
               );
             })}

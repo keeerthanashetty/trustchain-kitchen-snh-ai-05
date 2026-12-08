@@ -18,25 +18,19 @@ const TOUR_STEPS: TourStep[] = [
     target: "recipes",
     title: "2. Recipes",
     description:
-      "Get meal ideas built from your fridge stock with exact ingredient amounts, macros, and step-by-step cooking instructions.",
-  },
-  {
-    target: "ideal",
-    title: "3. Weekly Plan",
-    description:
-      "Save your household's recurring staples (like milk, eggs, or beans) to automatically spot what is missing each week.",
+      "Get AI-curated meal ideas built from your fridge stock, with exact quantities, macros, and missing-ingredient search.",
   },
   {
     target: "compare",
-    title: "4. Compare & App Search",
+    title: "3. Compare & App Search",
     description:
-      "Compare unified shopping list totals across Blinkit, Zepto, and Swiggy Instamart—or open any item directly inside those apps.",
+      "Step through missing ingredients one by one in the search bar and open them directly in Blinkit, Zepto, Swiggy Instamart, or Zomato.",
   },
   {
     target: "audit",
-    title: "5. TrustChain Audit Log",
+    title: "4. TrustChain Audit Log",
     description:
-      "Inspect SHA-256 provenance digests, evidence checks, risk scores, and submit human feedback to calibrate AI confidence.",
+      "Inspect SHA-256 provenance digests, evidence graphs, uncertainty/risk scores, and submit post-decision outcome feedback.",
   },
 ];
 
