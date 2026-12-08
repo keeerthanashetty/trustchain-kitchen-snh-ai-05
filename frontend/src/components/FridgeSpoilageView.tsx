@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type DragEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import {
   AlertOctagon,
   ArrowRight,
@@ -19,6 +19,7 @@ interface Props {
   loading: boolean;
   isScanning: boolean;
   lastScanResult: VisionScanResponse | null;
+  externalSearchQuery?: string;
   onScanImage: (file: File, autoReconcileSpoiled: boolean, provider: string) => Promise<void>;
   onAddToIdeal: (item: SpoilageItem) => Promise<void>;
   onReconcileSpoiled: (items: GroceryItem[], sourceLabel: string) => Promise<void>;
@@ -59,6 +60,7 @@ export function FridgeSpoilageView({
   loading,
   isScanning,
   lastScanResult,
+  externalSearchQuery,
   onScanImage,
   onAddToIdeal,
   onReconcileSpoiled,
@@ -72,23 +74,41 @@ export function FridgeSpoilageView({
   const [autoReconcile, setAutoReconcile] = useState(true);
   const [provider, setProvider] = useState("gemini");
   const [urgencyFilter, setUrgencyFilter] = useState<"all" | "urgent" | "soon" | "fresh">("all");
+  const [aisleFilter, setAisleFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [addedItemKey, setAddedItemKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof externalSearchQuery === "string") {
+      setSearchQuery(externalSearchQuery);
+    }
+  }, [externalSearchQuery]);
 
   const urgentCount = items.filter((i) => i.urgency === "urgent").length;
   const soonCount = items.filter((i) => i.urgency === "soon").length;
   const freshCount = items.filter((i) => i.urgency === "fresh").length;
 
+  const inferAisle = (item: SpoilageItem): string => {
+    if (item.category) return item.category.toLowerCase();
+    const n = item.name.toLowerCase();
+    if (/(broccoli|spinach|garlic|tomato|carrot|onion|pepper|lettuce)/.test(n)) return "vegetables";
+    if (/(apple|banana|berry|strawberr|avocado|lemon)/.test(n)) return "fruits";
+    if (/(chicken|egg|paneer|tofu|fish|salmon)/.test(n)) return "proteins";
+    if (/(milk|cheese|yogurt|cream|butter)/.test(n)) return "dairy";
+    return "staples";
+  };
+
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return items.filter((item) => {
       if (urgencyFilter !== "all" && item.urgency !== urgencyFilter) return false;
+      if (aisleFilter !== "all" && inferAisle(item) !== aisleFilter) return false;
       if (q && !item.name.toLowerCase().includes(q)) {
         return false;
       }
       return true;
     });
-  }, [items, urgencyFilter, searchQuery]);
+  }, [items, urgencyFilter, aisleFilter, searchQuery]);
 
   const handleFileChosen = (file: File | null) => {
     if (!file) return;
@@ -470,6 +490,39 @@ export function FridgeSpoilageView({
 
       {/* Active Fresh Inventory */}
       <section className="space-y-5">
+        {/* Grocery Aisles Strip (Instamart-style clean category row) */}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="mr-1 text-[11px] font-extrabold uppercase tracking-wider text-[#686B78]">
+            Grocery Aisles:
+          </span>
+          {(
+            [
+              { id: "all", label: "All Aisles" },
+              { id: "vegetables", label: "Fresh Vegetables" },
+              { id: "proteins", label: "Meat & Proteins" },
+              { id: "dairy", label: "Dairy & Eggs" },
+              { id: "fruits", label: "Fresh Fruits" },
+              { id: "staples", label: "Pantry & Grains" },
+            ] as const
+          ).map((aisle) => {
+            const active = aisleFilter === aisle.id;
+            return (
+              <button
+                key={aisle.id}
+                type="button"
+                onClick={() => setAisleFilter(aisle.id)}
+                className={`rounded-xl border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                  active
+                    ? "border-[#0A6847] bg-[#ECFDF5] text-[#065F46]"
+                    : "border-[#E6E8EC] bg-white text-[#4A4E5A] hover:border-[#0A6847]/40 hover:text-[#14171A]"
+                }`}
+              >
+                {aisle.label}
+              </button>
+            );
+          })}
+        </div>
+
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
             {(

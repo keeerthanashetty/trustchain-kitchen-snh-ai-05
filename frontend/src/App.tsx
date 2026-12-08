@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { HelpCircle, MapPin, ShieldCheck, ShoppingBag } from "lucide-react";
 import { api } from "./api";
 import { CartView } from "./components/CartView";
 import { FridgeSpoilageView } from "./components/FridgeSpoilageView";
@@ -7,6 +6,7 @@ import { IdealInventoryView } from "./components/IdealInventoryView";
 import { OrdersView } from "./components/OrdersView";
 import { PlatformCompareView } from "./components/PlatformCompareView";
 import { RecipesAuditView } from "./components/RecipesAuditView";
+import { SwiggyHero } from "./components/SwiggyHero";
 import { TutorialOverlay } from "./components/TutorialOverlay";
 import type {
   Cart,
@@ -79,6 +79,7 @@ export default function App() {
   const [activeCart, setActiveCart] = useState<Cart | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
+  const [heroSearchQuery, setHeroSearchQuery] = useState("");
   const refreshSeqRef = useRef(0);
 
   const showToast = useCallback((kind: "success" | "error", text: string) => {
@@ -340,118 +341,47 @@ export default function App() {
 
   const cartBadgeCount = activeCart && activeCart.status === "pending" ? activeCart.items.length : 0;
 
-  const navTabs: Array<{ id: TabId; label: string; badge?: number }> = [
-    { id: "fridge", label: "Fridge", badge: spoiledItems.length || undefined },
-    { id: "recipes", label: "Recipes" },
-    { id: "ideal", label: "Weekly Plan" },
-    { id: "compare", label: "Compare", badge: platformComparison?.item_count || undefined },
-    { id: "orders", label: "Orders", badge: orders.length || undefined },
-  ];
+  const handleHeroSearch = (query: string) => {
+    const q = query.trim().toLowerCase();
+    setHeroSearchQuery(query.trim());
+    if (!q) {
+      setActiveTab("fridge");
+      return;
+    }
+    const inFridge = spoilageItems.some((item) => item.name.toLowerCase().includes(q));
+    const inRecipes = recommendations.some((rec) => rec.name.toLowerCase().includes(q));
+    if (inFridge) {
+      setActiveTab("fridge");
+    } else if (inRecipes) {
+      setActiveTab("recipes");
+    } else {
+      setActiveTab("compare");
+    }
+    document.getElementById("workspace-main")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const handleSelectTab = (tab: TabId) => {
+    setActiveTab(tab);
+    document.getElementById("workspace-main")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-[#1C1E21]">
+    <div className="min-h-screen bg-[#F7F8FA] text-[#14171A]">
       <TutorialOverlay isOpen={showTutorial} onClose={closeTutorial} />
 
-      {/* Clean White Top Bar with Single Main Color (#0B7A5C) Accent */}
-      <header className="sticky top-0 z-30 border-b border-[#E6E8EC] bg-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-          <button
-            type="button"
-            onClick={() => setActiveTab("fridge")}
-            className="flex items-center gap-2.5 text-left cursor-pointer"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0B7A5C] text-white">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <span className="block text-base font-extrabold leading-none tracking-tight text-[#1C1E21]">
-                TrustChain Kitchen
-              </span>
-              <span className="text-[11px] font-medium text-[#686B78]">
-                Pantry &amp; Smart Grocery
-              </span>
-            </div>
-          </button>
-
-          <nav className="order-3 flex w-full items-center gap-1 overflow-x-auto border-t border-[#F2F3F5] pt-2.5 md:order-2 md:w-auto md:border-t-0 md:pt-0">
-            {navTabs.map((tab) => {
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  data-tour-tab={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
-                    active
-                      ? "bg-[#0B7A5C] text-white"
-                      : "text-[#4A4E5A] hover:bg-[#F4F5F7] hover:text-[#1C1E21]"
-                  }`}
-                >
-                  <span>{tab.label}</span>
-                  {tab.badge !== undefined && (
-                    <span
-                      className={`rounded-full px-1.5 py-0.2 text-[10px] font-extrabold tabular-nums ${
-                        active
-                          ? "bg-white/20 text-white"
-                          : tab.id === "fridge"
-                            ? "bg-[#FEE2E2] text-[#DC2626]"
-                            : "bg-[#EBF7F3] text-[#0B7A5C]"
-                      }`}
-                    >
-                      {tab.badge}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="order-2 flex items-center gap-2.5 md:order-3">
-            <button
-              type="button"
-              onClick={() => setShowTutorial(true)}
-              className="inline-flex items-center gap-1 rounded-xl border border-[#E6E8EC] bg-white px-2.5 py-2 text-xs font-semibold text-[#4A4E5A] hover:bg-[#F4F5F7] cursor-pointer"
-              title="Open walkthrough guide"
-            >
-              <HelpCircle className="h-3.5 w-3.5 text-[#0B7A5C]" />
-              <span className="hidden sm:inline">Guide</span>
-            </button>
-
-            <div className="hidden sm:flex items-center gap-1.5 rounded-xl border border-[#E6E8EC] bg-[#F7F8FA] px-3 py-2 text-xs font-bold text-[#1C1E21]">
-              <MapPin className="h-3.5 w-3.5 text-[#0B7A5C]" />
-              <select
-                aria-label="Select household"
-                value={householdId}
-                onChange={(e) => setHouseholdId(e.target.value)}
-                className="bg-transparent font-bold text-[#1C1E21] focus:outline-none cursor-pointer"
-              >
-                <option value="default">default</option>
-                <option value="family-demo">family-demo</option>
-              </select>
-            </div>
-
-            <button
-              data-tour-tab="cart"
-              type="button"
-              onClick={() => setActiveTab("cart")}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold transition cursor-pointer ${
-                activeTab === "cart"
-                  ? "bg-[#0B7A5C] text-white"
-                  : "bg-[#111111] text-white hover:bg-[#262626]"
-              }`}
-            >
-              <ShoppingBag className="h-3.5 w-3.5" />
-              <span>My Cart</span>
-              {cartBadgeCount > 0 && (
-                <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#0B7A5C] px-1 text-[10px] font-extrabold tabular-nums text-white ring-1 ring-white/30">
-                  {cartBadgeCount}
-                </span>
-              )}
-            </button>
-          </div>
-        </div>
-      </header>
+      <SwiggyHero
+        activeTab={activeTab}
+        householdId={householdId}
+        freshCount={spoilageItems.length}
+        spoiledCount={spoiledItems.length}
+        recipeCount={recommendations.length}
+        compareItemCount={platformComparison?.item_count ?? 0}
+        cartBadgeCount={cartBadgeCount}
+        onSelectTab={handleSelectTab}
+        onChangeHousehold={setHouseholdId}
+        onOpenGuide={() => setShowTutorial(true)}
+        onQuickSearch={handleHeroSearch}
+      />
 
       {/* Toast */}
       {toast && (
@@ -467,7 +397,7 @@ export default function App() {
       )}
 
       {/* Main Content */}
-      <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
+      <main id="workspace-main" className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
         {activeTab === "fridge" && (
           <FridgeSpoilageView
             items={spoilageItems}
@@ -475,6 +405,7 @@ export default function App() {
             loading={loading}
             isScanning={isScanningImage}
             lastScanResult={lastScanResult}
+            externalSearchQuery={heroSearchQuery}
             onScanImage={handleScanImage}
             onAddToIdeal={handleAddIdealItem}
             onReconcileSpoiled={handleSendMissingToWeeklyList}
