@@ -6,11 +6,12 @@ import base64
 import io
 import json
 import os
+import re
 import tempfile
 import threading
 import uuid
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Literal
 
@@ -180,6 +181,7 @@ def _default_state() -> dict[str, Any]:
         "weekly_lists": {},
         "carts": {},
         "orders": {},
+        "meal_logs": {},
     }
 
 
@@ -194,6 +196,7 @@ def _read_state_unlocked() -> dict[str, Any]:
     if not isinstance(state, dict) or any(not isinstance(state.get(key), dict) for key in required):
         raise HTTPException(status_code=500, detail="Grocery data has an invalid structure.")
     state.setdefault("spoiled_inventory", {})
+    state.setdefault("meal_logs", {})
     return state
 
 
@@ -1777,11 +1780,343 @@ def generate_strict_recipes(request: StrictRecipeRequest) -> dict[str, Any]:
                     }
                 )
 
+    for rec in strict_recipes:
+        rec["health_evaluation"] = _evaluate_meal_health(
+            rec["name"],
+            [ing["name"] for ing in rec["ingredients"]],
+            rec.get("nutrition_per_serving"),
+        )
+
     return {
         "household_id": request.household_id,
         "used_ingredients": [item["name"] for item in usable],
         "recipes": strict_recipes,
     }
+
+
+_HEALTHY_KEYWORDS = {
+    "broccoli", "spinach", "kale", "lettuce", "salad", "tomato", "tomatoes",
+    "avocado", "garlic", "carrot", "carrots", "bell pepper", "cucumber",
+    "chicken breast", "grilled chicken", "salmon", "fish", "tofu", "lentils",
+    "eggs", "egg", "greek yogurt", "yogurt", "berries", "apple", "banana",
+    "brown rice", "quinoa", "oats", "oatmeal", "olive oil", "steamed", "roasted",
+    "bowl", "medley", "smoothie", "parfait", "stir-fry", "stir fry", "skillet",
+    "omelette", "scramble",
+}
+
+_MODERATE_KEYWORDS = {
+    "cheese", "paneer", "bread", "toast", "pasta", "white rice", "sandwich",
+    "wrap", "butter", "milk", "cream", "sour cream", "noodles",
+}
+
+_UNHEALTHY_KEYWORDS = {
+    "fried", "deep-fried", "deep fried", "fries", "french fries", "burger",
+    "pizza", "donut", "doughnut", "cake", "pastry", "cookie", "cookies",
+    "ice cream", "soda", "cola", "milkshake", "candy", "chips", "nachos",
+    "nuggets", "pakora", "samosa", "bacon", "sausage", "hot dog",
+    "instant noodles", "ramen", "sugary", "sugar", "syrup", "chocolate",
+    "brownie", "wings",
+}
+
+
+def _evaluate_meal_health(
+    meal_name: str,
+    ingredients: list[str] | None = None,
+    nutrition: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    ing_list = [i.strip() for i in (ingredients or []) if i and i.strip()]
+    combined_text = f"{meal_name} {' '.join(ing_list)}".casefold()
+
+    healthy_hits = [kw for kw in _HEALTHY_KEYWORDS if re.search(rf"\b{re.escape(kw)}\b", combined_text)]
+    moderate_hits = [kw for kw in _MODERATE_KEYWORDS if re.search(rf"\b{re.escape(kw)}\b", combined_text)]
+    unhealthy_hits = [kw for kw in _UNHEALTHY_KEYWORDS if re.search(rf"\b{re.escape(kw)}\b", combined_text)]
+
+    score = 68
+    score += min(28, len(healthy_hits) * 8)
+    score -= min(15, len(moderate_hits) * 4)
+    score -= min(58, len(unhealthy_hits) * 22)
+
+    if nutrition:
+        calories = float(nutrition.get("calories") or 0)
+        protein = float(nutrition.get("protein_g") or 0)
+        fat = float(nutrition.get("fat_g") or 0)
+        if protein >= 18:
+            score += 8
+        elif 0 < protein < 8 and calories > 300:
+            score -= 6
+        if calories > 750:
+            score -= 12
+        elif 150 <= calories <= 550:
+            score += 4
+        if fat > 35:
+            score -= 10
+
+    score = max(12, min(98, round(score)))
+
+    if score >= 75:
+        classification = "Healthy"
+        if healthy_hits:
+            highlights = ", ".join(sorted(set(healthy_hits))[:3])
+            reason = f"Packed with whole-food nutrients ({highlights})."
+        else:
+            reason = "Balanced calories and nutrient-dense ingredients."
+    elif score >= 50:
+        classification = "Moderate"
+        if unhealthy_hits:
+            reason = f"Balanced overall, though includes richer items ({unhealthy_hits[0]})."
+        elif moderate_hits:
+            reason = f"Moderate energy profile with {', '.join(sorted(set(moderate_hits))[:2])}."
+        else:
+            reason = "Decent everyday meal; pair with extra greens for a boost."
+    else:
+        classification = "Unhealthy"
+        if unhealthy_hits:
+            culprits = ", ".join(sorted(set(unhealthy_hits))[:2])
+            reason = f"High in processed/rich ingredients ({culprits}) and low veggie fiber."
+        else:
+            reason = "Calorie-dense or heavily processed profile; balance with fresh produce."
+
+    return {
+        "score": score,
+        "classification": classification,
+        "reason": reason,
+    }
+
+
+def _seed_default_meal_logs() -> list[dict[str, Any]]:
+    """Generate realistic past-30-day sample meals so the health graph is immediately interactive."""
+    today = date.today()
+    templates: list[tuple[str, list[str], dict[str, int]]] = [
+        ("Garlic Stir-Fry Chicken & Broccoli", ["chicken breast", "broccoli", "garlic", "olive oil"], {"calories": 410, "protein_g": 44, "carbs_g": 12, "fat_g": 19}),
+        ("Spinach & Egg Power Scramble", ["eggs", "spinach", "olive oil"], {"calories": 270, "protein_g": 21, "carbs_g": 3, "fat_g": 19}),
+        ("Greek Yogurt & Berry Parfait", ["greek yogurt", "berries"], {"calories": 190, "protein_g": 18, "carbs_g": 19, "fat_g": 4}),
+        ("Classic Egg & Cheese Toast", ["bread", "eggs", "cheese"], {"calories": 380, "protein_g": 22, "carbs_g": 28, "fat_g": 19}),
+        ("Crispy Cheese Burger & Fries", ["burger", "fries", "cheese", "bread"], {"calories": 860, "protein_g": 28, "carbs_g": 78, "fat_g": 46}),
+        ("Smashed Avocado & Tomato Toast", ["bread", "avocado", "tomatoes"], {"calories": 340, "protein_g": 9, "carbs_g": 36, "fat_g": 18}),
+        ("Roasted Broccoli & Garlic Brown Rice", ["broccoli", "garlic", "brown rice", "olive oil"], {"calories": 360, "protein_g": 11, "carbs_g": 54, "fat_g": 11}),
+        ("Pepperoni Pizza & Soda", ["pizza", "cheese", "soda"], {"calories": 820, "protein_g": 24, "carbs_g": 92, "fat_g": 38}),
+        ("Paneer & Spinach Skillet", ["paneer", "spinach", "garlic", "olive oil"], {"calories": 330, "protein_g": 20, "carbs_g": 6, "fat_g": 25}),
+        ("Chocolate Donut & Milkshake", ["donut", "chocolate", "milkshake"], {"calories": 760, "protein_g": 9, "carbs_g": 98, "fat_g": 36}),
+        ("Chicken, Brown Rice & Broccoli Bowl", ["chicken breast", "brown rice", "broccoli", "olive oil"], {"calories": 470, "protein_g": 45, "carbs_g": 48, "fat_g": 12}),
+        ("Crispy Tofu & Broccoli Stir-Fry", ["tofu", "broccoli", "garlic", "olive oil"], {"calories": 260, "protein_g": 18, "carbs_g": 12, "fat_g": 15}),
+    ]
+    # Realistic 30-day cadence (most days healthy, occasional moderate/cheat days)
+    day_pattern: list[tuple[int, list[int]]] = [
+        (0, [1, 0]),
+        (1, [2, 10]),
+        (2, [3, 6]),
+        (3, [1, 4]),
+        (4, [2, 11]),
+        (5, [5, 0]),
+        (6, [1, 8]),
+        (7, [3, 7]),
+        (8, [2, 10]),
+        (9, [1, 6]),
+        (10, [5, 11]),
+        (11, [3, 8]),
+        (12, [1, 9]),
+        (13, [2, 0]),
+        (14, [6, 3]),
+        (15, [1, 10]),
+        (16, [4, 7]),
+        (17, [2, 11]),
+        (18, [1, 5]),
+        (19, [8, 3]),
+        (20, [0, 2]),
+        (21, [6, 10]),
+        (22, [9]),
+        (23, [1, 11]),
+        (24, [3, 5]),
+        (25, [2, 0]),
+        (26, [8, 6]),
+        (27, [1, 4]),
+        (28, [2, 10]),
+        (29, [5, 11]),
+    ]
+    logs: list[dict[str, Any]] = []
+    for days_ago, indices in day_pattern:
+        day_str = (today - timedelta(days=days_ago)).isoformat()
+        for idx in indices:
+            meal_name, ings, nutri = templates[idx]
+            health = _evaluate_meal_health(meal_name, ings, nutri)
+            logs.append(
+                {
+                    "id": str(uuid.uuid4()),
+                    "meal_name": meal_name,
+                    "ingredients": ings,
+                    "nutrition": nutri,
+                    "date": day_str,
+                    "created_at": f"{day_str}T12:30:00+00:00",
+                    "source": "sample",
+                    **health,
+                }
+            )
+    return logs
+
+
+class MealLogRequest(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    meal_name: str = Field(min_length=1)
+    ingredients: list[str] = Field(default_factory=list)
+    nutrition: dict[str, Any] | None = None
+    date: str | None = None
+    source: str = "recipe"
+
+
+def _build_health_tracker_payload(
+    household_id: str,
+    all_logs: list[dict[str, Any]],
+    start_date: str | None = None,
+    end_date: str | None = None,
+) -> dict[str, Any]:
+    today = date.today()
+    try:
+        end_dt = date.fromisoformat(end_date) if end_date else today
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="Invalid end_date format (expected YYYY-MM-DD).") from exc
+    try:
+        start_dt = date.fromisoformat(start_date) if start_date else (end_dt - timedelta(days=29))
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="Invalid start_date format (expected YYYY-MM-DD).") from exc
+
+    if start_dt > end_dt:
+        start_dt, end_dt = end_dt, start_dt
+
+    by_day: dict[str, list[dict[str, Any]]] = {}
+    filtered_logs: list[dict[str, Any]] = []
+    for entry in all_logs:
+        entry_date_str = str(entry.get("date", ""))[:10]
+        try:
+            entry_dt = date.fromisoformat(entry_date_str)
+        except ValueError:
+            continue
+        if start_dt <= entry_dt <= end_dt:
+            filtered_logs.append(entry)
+            by_day.setdefault(entry_date_str, []).append(entry)
+
+    filtered_logs.sort(key=lambda item: (item.get("date", ""), item.get("created_at", "")), reverse=True)
+
+    daily: list[dict[str, Any]] = []
+    healthy_days = 0
+    moderate_days = 0
+    unhealthy_days = 0
+    logged_scores: list[int] = []
+
+    cursor = start_dt
+    while cursor <= end_dt:
+        day_str = cursor.isoformat()
+        day_meals = by_day.get(day_str, [])
+        if day_meals:
+            avg_score = round(sum(int(m["score"]) for m in day_meals) / len(day_meals))
+            logged_scores.append(avg_score)
+            if avg_score >= 75:
+                classification = "Healthy"
+                healthy_days += 1
+            elif avg_score >= 50:
+                classification = "Moderate"
+                moderate_days += 1
+            else:
+                classification = "Unhealthy"
+                unhealthy_days += 1
+        else:
+            avg_score = None
+            classification = "No Data"
+
+        daily.append(
+            {
+                "date": day_str,
+                "score": avg_score,
+                "classification": classification,
+                "meal_count": len(day_meals),
+                "meals": day_meals,
+            }
+        )
+        cursor += timedelta(days=1)
+
+    total_logged_days = len(logged_scores)
+    average_score = round(sum(logged_scores) / total_logged_days) if total_logged_days else 0
+
+    return {
+        "household_id": household_id,
+        "start_date": start_dt.isoformat(),
+        "end_date": end_dt.isoformat(),
+        "logs": filtered_logs,
+        "daily": daily,
+        "summary": {
+            "total_days_in_range": len(daily),
+            "total_logged_days": total_logged_days,
+            "healthy_days": healthy_days,
+            "moderate_days": moderate_days,
+            "unhealthy_days": unhealthy_days,
+            "average_score": average_score,
+            "total_meals": len(filtered_logs),
+        },
+    }
+
+
+@app.get("/api/health-tracker/{household_id}")
+def get_health_tracker(
+    household_id: str,
+    start_date: str | None = None,
+    end_date: str | None = None,
+) -> dict[str, Any]:
+    with _DATA_LOCK:
+        state = _read_state_unlocked()
+        meal_logs_map = state.setdefault("meal_logs", {})
+        if household_id not in meal_logs_map:
+            meal_logs_map[household_id] = _seed_default_meal_logs()
+            _write_state_unlocked(state)
+        logs = list(meal_logs_map[household_id])
+    return _build_health_tracker_payload(household_id, logs, start_date=start_date, end_date=end_date)
+
+
+@app.post("/api/health-tracker/{household_id}/log")
+def log_meal_health(household_id: str, request: MealLogRequest) -> dict[str, Any]:
+    target_date = (request.date or date.today().isoformat()).strip()[:10]
+    try:
+        date.fromisoformat(target_date)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="Invalid date format (expected YYYY-MM-DD).") from exc
+
+    health = _evaluate_meal_health(request.meal_name, request.ingredients, request.nutrition)
+    entry = {
+        "id": str(uuid.uuid4()),
+        "meal_name": request.meal_name.strip(),
+        "ingredients": [i.strip() for i in request.ingredients if i and i.strip()],
+        "nutrition": request.nutrition,
+        "date": target_date,
+        "created_at": _now_iso(),
+        "source": request.source,
+        **health,
+    }
+
+    with _DATA_LOCK:
+        state = _read_state_unlocked()
+        meal_logs_map = state.setdefault("meal_logs", {})
+        if household_id not in meal_logs_map:
+            meal_logs_map[household_id] = _seed_default_meal_logs()
+        meal_logs_map[household_id].append(entry)
+        _write_state_unlocked(state)
+        logs = list(meal_logs_map[household_id])
+
+    return {
+        "entry": entry,
+        "health_evaluation": health,
+        "tracker": _build_health_tracker_payload(household_id, logs),
+    }
+
+
+@app.delete("/api/health-tracker/{household_id}/log/{log_id}")
+def delete_meal_log(household_id: str, log_id: str) -> dict[str, Any]:
+    with _DATA_LOCK:
+        state = _read_state_unlocked()
+        meal_logs_map = state.setdefault("meal_logs", {})
+        existing = meal_logs_map.get(household_id, [])
+        kept = [item for item in existing if item.get("id") != log_id]
+        meal_logs_map[household_id] = kept
+        _write_state_unlocked(state)
+    return {"household_id": household_id, "deleted": len(existing) != len(kept)}
 
 
 @app.post("/api/grocery/weekly-list/{household_id}/reconcile")

@@ -396,5 +396,41 @@ def test_strict_recipes_and_inventory_update(client: _SyncASGIClient) -> None:
     allowed = {"eggs", "spinach", "olive oil"}
     for recipe in recipes:
         assert recipe["strict_match"] is True
+        assert "health_evaluation" in recipe
+        assert recipe["health_evaluation"]["classification"] in {"Healthy", "Moderate", "Unhealthy"}
         for ing in recipe["ingredients"]:
             assert ing["name"].casefold() in allowed
+
+
+def test_meal_health_tracker_and_date_filtering(client: _SyncASGIClient) -> None:
+    # Initial load pre-populates 30 days of realistic meal data
+    initial = client.get("/api/health-tracker/tracker_house")
+    assert initial.status_code == 200
+    body = initial.json()
+    assert len(body["daily"]) == 30
+    assert body["summary"]["total_meals"] >= 30
+
+    # Log a healthy meal and an unhealthy meal
+    healthy_res = client.post(
+        "/api/health-tracker/tracker_house/log",
+        json={
+            "meal_name": "Grilled Chicken & Broccoli Salad",
+            "ingredients": ["chicken breast", "broccoli", "spinach", "olive oil"],
+            "source": "recipe",
+        },
+    )
+    assert healthy_res.status_code == 200
+    assert healthy_res.json()["health_evaluation"]["classification"] == "Healthy"
+    assert healthy_res.json()["health_evaluation"]["score"] >= 75
+
+    unhealthy_res = client.post(
+        "/api/health-tracker/tracker_house/log",
+        json={
+            "meal_name": "Double Burger, Fries & Soda",
+            "ingredients": ["burger", "fries", "soda", "cheese"],
+            "source": "custom",
+        },
+    )
+    assert unhealthy_res.status_code == 200
+    assert unhealthy_res.json()["health_evaluation"]["classification"] == "Unhealthy"
+    assert unhealthy_res.json()["health_evaluation"]["score"] < 50

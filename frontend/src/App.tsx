@@ -1,10 +1,40 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, Sparkles, UtensilsCrossed } from "lucide-react";
+import { Activity, ArrowRight, CheckCircle2, Sparkles, UtensilsCrossed } from "lucide-react";
 import { api } from "./api";
 import { Box1FridgeScan } from "./components/Box1FridgeScan";
 import { Box2StrictRecipes } from "./components/Box2StrictRecipes";
 import { Box3WeeklyRestock } from "./components/Box3WeeklyRestock";
-import type { GroceryItem, SpoilageItem, StrictRecipe } from "./types";
+import {
+  HealthGraphSection,
+  type DateRangePreset,
+} from "./components/HealthGraphSection";
+import type {
+  GroceryItem,
+  HealthTrackerResponse,
+  SpoilageItem,
+  StrictRecipe,
+} from "./types";
+
+function formatLocalIsoDate(dt: Date): string {
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, "0");
+  const d = String(dt.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function getPresetDates(preset: Exclude<DateRangePreset, "custom">): {
+  start: string;
+  end: string;
+} {
+  const end = new Date();
+  const start = new Date(end);
+  const daysBack = preset === "7d" ? 6 : preset === "30d" ? 29 : 89;
+  start.setDate(end.getDate() - daysBack);
+  return {
+    start: formatLocalIsoDate(start),
+    end: formatLocalIsoDate(end),
+  };
+}
 
 function createDemoFridgeFile(): Promise<File> {
   return new Promise((resolve) => {
@@ -88,6 +118,13 @@ export default function App() {
   const [loadingRecipes, setLoadingRecipes] = useState(false);
 
   const [staples, setStaples] = useState<GroceryItem[]>([]);
+  const [healthPreset, setHealthPreset] = useState<DateRangePreset>("30d");
+  const initialRange = useMemo(() => getPresetDates("30d"), []);
+  const [healthStartDate, setHealthStartDate] = useState(initialRange.start);
+  const [healthEndDate, setHealthEndDate] = useState(initialRange.end);
+  const [healthTracker, setHealthTracker] = useState<HealthTrackerResponse | null>(null);
+  const [loadingTracker, setLoadingTracker] = useState(false);
+
   const [toast, setToast] = useState<{ kind: "success" | "error"; text: string } | null>(
     null
   );
@@ -151,9 +188,31 @@ export default function App() {
     [fetchStrictRecipes, showToast]
   );
 
+  const fetchHealthTracker = useCallback(
+    async (hid: string, start: string, end: string) => {
+      setLoadingTracker(true);
+      try {
+        const res = await api.getHealthTracker(hid, start, end);
+        setHealthTracker(res);
+      } catch (err) {
+        showToast(
+          "error",
+          err instanceof Error ? err.message : "Could not load health tracker"
+        );
+      } finally {
+        setLoadingTracker(false);
+      }
+    },
+    [showToast]
+  );
+
   useEffect(() => {
     void loadHousehold(householdId);
   }, [householdId, loadHousehold]);
+
+  useEffect(() => {
+    void fetchHealthTracker(householdId, healthStartDate, healthEndDate);
+  }, [householdId, healthStartDate, healthEndDate, fetchHealthTracker]);
 
   useEffect(() => {
     return () => {
@@ -323,6 +382,76 @@ export default function App() {
     }
   };
 
+  const handleSelectHealthPreset = (nextPreset: DateRangePreset) => {
+    setHealthPreset(nextPreset);
+    if (nextPreset !== "custom") {
+      const { start, end } = getPresetDates(nextPreset);
+      setHealthStartDate(start);
+      setHealthEndDate(end);
+    }
+  };
+
+  const handleCustomDateChange = (start: string, end: string) => {
+    setHealthPreset("custom");
+    setHealthStartDate(start);
+    setHealthEndDate(end);
+  };
+
+  const handleLogRecipe = async (recipe: StrictRecipe) => {
+    try {
+      const res = await api.logMeal(householdId, {
+        meal_name: recipe.name,
+        ingredients: recipe.ingredients.map((i) => i.name),
+        nutrition: recipe.nutrition_per_serving,
+        source: "recipe",
+      });
+      await fetchHealthTracker(householdId, healthStartDate, healthEndDate);
+      showToast(
+        "success",
+        `Logged "${recipe.name}" — ${res.health_evaluation.classification} (${res.health_evaluation.score}%)`
+      );
+    } catch (err) {
+      showToast(
+        "error",
+        err instanceof Error ? err.message : "Could not log recipe"
+      );
+    }
+  };
+
+  const handleLogCustomMeal = async (payload: {
+    meal_name: string;
+    ingredients: string[];
+    date: string;
+    source: "custom" | "fridge";
+  }) => {
+    try {
+      const res = await api.logMeal(householdId, payload);
+      await fetchHealthTracker(householdId, healthStartDate, healthEndDate);
+      showToast(
+        "success",
+        `Logged "${payload.meal_name}" — ${res.health_evaluation.classification} (${res.health_evaluation.score}%)`
+      );
+    } catch (err) {
+      showToast(
+        "error",
+        err instanceof Error ? err.message : "Could not log meal"
+      );
+    }
+  };
+
+  const handleDeleteLog = async (logId: string) => {
+    try {
+      await api.deleteMealLog(householdId, logId);
+      await fetchHealthTracker(householdId, healthStartDate, healthEndDate);
+      showToast("success", "Removed meal from health tracker.");
+    } catch (err) {
+      showToast(
+        "error",
+        err instanceof Error ? err.message : "Could not remove meal log"
+      );
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       {/* Vibrant Top Bar */}
@@ -357,6 +486,14 @@ export default function App() {
               <ArrowRight className="h-3 w-3 text-zinc-400" />
               <span className="text-teal-700">3. Zepto / Blinkit</span>
             </div>
+
+            <a
+              href="#health-graph"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-extrabold text-emerald-800 hover:bg-emerald-100 transition-colors"
+            >
+              <Activity className="h-3.5 w-3.5 text-emerald-600" />
+              <span>Health Graph</span>
+            </a>
 
             <select
               aria-label="Household profile"
@@ -397,6 +534,7 @@ export default function App() {
             recipes={strictRecipes}
             activeIngredientCount={enabledItems.length}
             loading={loadingRecipes}
+            onLogRecipe={handleLogRecipe}
           />
 
           <Box3WeeklyRestock
@@ -407,6 +545,19 @@ export default function App() {
             onNotify={showToast}
           />
         </div>
+
+        <HealthGraphSection
+          tracker={healthTracker}
+          loading={loadingTracker}
+          preset={healthPreset}
+          startDate={healthStartDate}
+          endDate={healthEndDate}
+          activeFridgeNames={enabledItems.map((i) => i.name)}
+          onSelectPreset={handleSelectHealthPreset}
+          onCustomDateChange={handleCustomDateChange}
+          onLogCustomMeal={handleLogCustomMeal}
+          onDeleteLog={handleDeleteLog}
+        />
       </main>
 
       {/* Toast Notification */}

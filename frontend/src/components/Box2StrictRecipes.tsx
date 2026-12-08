@@ -1,20 +1,45 @@
 import { useState } from "react";
-import { CheckCircle2, ChefHat, ChevronDown, ChevronUp, Clock, Flame, Users } from "lucide-react";
+import {
+  Check,
+  CheckCircle2,
+  ChefHat,
+  ChevronDown,
+  ChevronUp,
+  Clock,
+  Flame,
+  Users,
+  Utensils,
+} from "lucide-react";
 import { getFoodEmoji } from "../foodIcons";
 import type { StrictRecipe } from "../types";
+import { HealthBadge } from "./HealthBadge";
 
 interface Box2StrictRecipesProps {
   recipes: StrictRecipe[];
   activeIngredientCount: number;
   loading: boolean;
+  onLogRecipe: (recipe: StrictRecipe) => Promise<void>;
 }
 
 export function Box2StrictRecipes({
   recipes,
   activeIngredientCount,
   loading,
+  onLogRecipe,
 }: Box2StrictRecipesProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [loggingId, setLoggingId] = useState<string | null>(null);
+  const [loggedIds, setLoggedIds] = useState<Set<string>>(new Set());
+
+  const handleEat = async (recipe: StrictRecipe) => {
+    setLoggingId(recipe.id);
+    try {
+      await onLogRecipe(recipe);
+      setLoggedIds((prev) => new Set(prev).add(recipe.id));
+    } finally {
+      setLoggingId(null);
+    }
+  };
 
   return (
     <section className="flex flex-col rounded-3xl border-2 border-amber-200/90 bg-white/95 p-5 shadow-lg shadow-amber-900/5 transition-all duration-300 hover:shadow-xl hover:shadow-amber-900/10">
@@ -69,7 +94,11 @@ export function Box2StrictRecipes({
         <div className="flex flex-col gap-3.5 overflow-y-auto pr-0.5">
           {recipes.map((recipe) => {
             const isOpen = expandedId === recipe.id;
+            const isLogging = loggingId === recipe.id;
+            const justLogged = loggedIds.has(recipe.id);
             const totalMins = recipe.prep_minutes + recipe.cook_minutes;
+            const health = recipe.health_evaluation;
+
             return (
               <article
                 key={recipe.id}
@@ -91,8 +120,21 @@ export function Box2StrictRecipes({
                   </div>
                 </div>
 
+                {/* Health Classification Badge + 1-line reason */}
+                {health && (
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2 rounded-xl border border-zinc-200/70 bg-white/85 px-2.5 py-1.5">
+                    <HealthBadge
+                      classification={health.classification}
+                      score={health.score}
+                    />
+                    <span className="text-[11px] font-medium text-zinc-600">
+                      {health.reason}
+                    </span>
+                  </div>
+                )}
+
                 {/* Meta & Macros */}
-                <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] font-bold">
                   <span className="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-1 text-zinc-700 border border-amber-200/70">
                     <Clock className="h-3 w-3 text-orange-500" />
                     {totalMins} min
@@ -108,7 +150,7 @@ export function Box2StrictRecipes({
                 </div>
 
                 {/* Strict Ingredients Used */}
-                <div className="mt-3 flex flex-wrap gap-1.5">
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
                   {recipe.ingredients.map((ing) => (
                     <span
                       key={ing.name}
@@ -126,19 +168,48 @@ export function Box2StrictRecipes({
                   ))}
                 </div>
 
-                {/* Expandable Cooking Steps */}
-                <button
-                  type="button"
-                  onClick={() => setExpandedId(isOpen ? null : recipe.id)}
-                  className="mt-3 flex w-full items-center justify-between rounded-xl bg-amber-100/70 px-3 py-2 text-xs font-bold text-amber-900 transition-colors hover:bg-amber-200/70 cursor-pointer"
-                >
-                  <span>{isOpen ? "Hide cooking steps" : `View ${recipe.instructions.length} cooking steps`}</span>
-                  {isOpen ? (
-                    <ChevronUp className="h-4 w-4" />
-                  ) : (
-                    <ChevronDown className="h-4 w-4" />
-                  )}
-                </button>
+                {/* Actions: View Steps + I Ate This */}
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setExpandedId(isOpen ? null : recipe.id)}
+                    className="flex flex-1 items-center justify-between rounded-xl bg-amber-100/70 px-3 py-2 text-xs font-bold text-amber-900 transition-colors hover:bg-amber-200/70 cursor-pointer"
+                  >
+                    <span>
+                      {isOpen
+                        ? "Hide steps"
+                        : `View ${recipe.instructions.length} steps`}
+                    </span>
+                    {isOpen ? (
+                      <ChevronUp className="h-4 w-4" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4" />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => void handleEat(recipe)}
+                    disabled={isLogging}
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-extrabold shadow-sm transition-all active:scale-95 disabled:opacity-60 cursor-pointer ${
+                      justLogged
+                        ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                        : "bg-gradient-to-r from-emerald-500 to-green-600 text-white hover:from-emerald-600 hover:to-green-700"
+                    }`}
+                  >
+                    {justLogged ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Logged · Log Again</span>
+                      </>
+                    ) : (
+                      <>
+                        <Utensils className="h-3.5 w-3.5" />
+                        <span>{isLogging ? "Logging..." : "I Ate This"}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
 
                 {isOpen && (
                   <ol className="mt-2.5 space-y-1.5 rounded-xl bg-white/90 p-3 text-xs text-zinc-700 border border-amber-100">

@@ -99,6 +99,51 @@ export interface RecipeIngredientDetail extends GroceryItem {
   in_fridge: boolean;
 }
 
+export type HealthClassification = "Healthy" | "Moderate" | "Unhealthy";
+
+export interface MealHealthEvaluation {
+  score: number;
+  classification: HealthClassification;
+  reason: string;
+}
+
+export interface LoggedMeal extends MealHealthEvaluation {
+  id: string;
+  meal_name: string;
+  ingredients: string[];
+  nutrition?: Nutrition | null;
+  date: string;
+  created_at: string;
+  source: string;
+}
+
+export interface DailyHealthPoint {
+  date: string;
+  score: number | null;
+  classification: HealthClassification | "No Data";
+  meal_count: number;
+  meals: LoggedMeal[];
+}
+
+export interface HealthTrackerSummary {
+  total_days_in_range: number;
+  total_logged_days: number;
+  healthy_days: number;
+  moderate_days: number;
+  unhealthy_days: number;
+  average_score: number;
+  total_meals: number;
+}
+
+export interface HealthTrackerResponse {
+  household_id: string;
+  start_date: string;
+  end_date: string;
+  logs: LoggedMeal[];
+  daily: DailyHealthPoint[];
+  summary: HealthTrackerSummary;
+}
+
 export interface StrictRecipe {
   id: string;
   name: string;
@@ -110,6 +155,7 @@ export interface StrictRecipe {
   instructions: string[];
   nutrition_per_serving: Nutrition;
   strict_match: boolean;
+  health_evaluation?: MealHealthEvaluation;
 }
 
 export interface StrictRecipeResponse {
