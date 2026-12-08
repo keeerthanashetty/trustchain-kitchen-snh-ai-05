@@ -228,9 +228,9 @@ with st.expander("Recent audit history"):
                     "risk": item["risk_score"],
                     "feedback": (
                         "approved"
-                        if item.get("feedback", {}).get("approved") is True
+                        if (item.get("feedback") or {}).get("approved") is True
                         else "not approved"
-                        if item.get("feedback", {}).get("approved") is False
+                        if (item.get("feedback") or {}).get("approved") is True
                         else "pending"
                     ),
                 }

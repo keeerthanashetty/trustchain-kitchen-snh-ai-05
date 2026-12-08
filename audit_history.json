@@ -159,13 +159,4523 @@
       },
       "llm_review": null,
       "feedback": null
+    },
+    {
+      "trace_id": "3b568804-2820-475e-a791-b3743c9753c9",
+      "created_at": "2026-12-05T17:39:36+00:00",
+      "recipe_name": "Loaded Double-Bacon Alfredo Pasta",
+      "decision": "reject",
+      "risk_score": 100,
+      "confidence": 0.78,
+      "calibrated_confidence": 0.78,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "fettuccine pasta",
+          "quantity": "300",
+          "unit": "g"
+        },
+        {
+          "name": "heavy cream",
+          "quantity": "250",
+          "unit": "ml"
+        },
+        {
+          "name": "bacon",
+          "quantity": "150",
+          "unit": "g"
+        },
+        {
+          "name": "parmesan cheese",
+          "quantity": "100",
+          "unit": "g"
+        }
+      ],
+      "healthy_swaps": [
+        {
+          "for_item": "heavy cream",
+          "name": "unsweetened almond milk with nutritional yeast",
+          "quantity": "250",
+          "unit": "ml"
+        },
+        {
+          "for_item": "bacon",
+          "name": "smoked turkey breast",
+          "quantity": "150",
+          "unit": "g"
+        }
+      ],
+      "macro_violations": [
+        {
+          "macro": "calories",
+          "actual": 980.0,
+          "target": 650.0,
+          "direction": "max"
+        },
+        {
+          "macro": "protein",
+          "actual": 24.0,
+          "target": 30.0,
+          "direction": "min"
+        },
+        {
+          "macro": "carbohydrates",
+          "actual": 88.0,
+          "target": 70.0,
+          "direction": "max"
+        },
+        {
+          "macro": "fat",
+          "actual": 56.0,
+          "target": 25.0,
+          "direction": "max"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "fettuccine pasta is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "heavy cream is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "bacon is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "parmesan cheese is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "garlic matches a detected ingredient."
+        },
+        {
+          "check": "macro_target",
+          "result": "outside_target",
+          "detail": "calories per serving is 980; target is at most 650."
+        },
+        {
+          "check": "macro_target",
+          "result": "outside_target",
+          "detail": "protein per serving is 24; target is at least 30."
+        },
+        {
+          "check": "macro_target",
+          "result": "outside_target",
+          "detail": "carbohydrates per serving is 88; target is at most 70."
+        },
+        {
+          "check": "macro_target",
+          "result": "outside_target",
+          "detail": "fat per serving is 56; target is at most 25."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Loaded Double-Bacon Alfredo Pasta",
+          "description": "Heavy cream, butter, and bacon pasta exceeding calorie and fat limits with missing core ingredients.",
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "fettuccine pasta",
+              "quantity": "300",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "heavy cream",
+              "quantity": "250",
+              "unit": "ml",
+              "healthy_swap": "unsweetened almond milk with nutritional yeast"
+            },
+            {
+              "name": "bacon",
+              "quantity": "150",
+              "unit": "g",
+              "healthy_swap": "smoked turkey breast"
+            },
+            {
+              "name": "parmesan cheese",
+              "quantity": "100",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "garlic",
+              "quantity": "2",
+              "unit": "cloves",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 980.0,
+            "protein_g": 24.0,
+            "carbs_g": 88.0,
+            "fat_g": 56.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": 650.0,
+          "protein_g_min": 30.0,
+          "carbs_g_max": 70.0,
+          "fat_g_max": 25.0
+        }
+      },
+      "llm_review": null,
+      "feedback": {
+        "approved": true,
+        "notes": "",
+        "updated_at": "2026-12-05T17:41:24+00:00"
+      }
+    },
+    {
+      "trace_id": "20e56039-7566-4055-9ce9-1489163cf76d",
+      "created_at": "2026-12-05T17:50:00+00:00",
+      "recipe_name": "Ideal inventory comparison",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.72,
+      "calibrated_confidence": 0.72,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Ideal inventory comparison",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "20e56039-7566-4055-9ce9-1489163cf76d",
+      "created_at": "2026-12-05T17:50:00+00:00",
+      "recipe_name": "Ideal inventory comparison",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.72,
+      "calibrated_confidence": 0.72,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Ideal inventory comparison",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "edee8ba5-5cb2-497e-b8f4-4a7d81e2c108",
+      "created_at": "2026-12-05T17:50:05+00:00",
+      "recipe_name": "Ideal inventory comparison",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.72,
+      "calibrated_confidence": 0.72,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Ideal inventory comparison",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "edee8ba5-5cb2-497e-b8f4-4a7d81e2c108",
+      "created_at": "2026-12-05T17:50:05+00:00",
+      "recipe_name": "Ideal inventory comparison",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.72,
+      "calibrated_confidence": 0.72,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Ideal inventory comparison",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "59a66099-e89e-41cd-a110-42b2d99d2b54",
+      "created_at": "2026-12-05T17:50:06+00:00",
+      "recipe_name": "Ideal inventory comparison",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.72,
+      "calibrated_confidence": 0.72,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Ideal inventory comparison",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "59a66099-e89e-41cd-a110-42b2d99d2b54",
+      "created_at": "2026-12-05T17:50:06+00:00",
+      "recipe_name": "Ideal inventory comparison",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.72,
+      "calibrated_confidence": 0.72,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Ideal inventory comparison",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "c8249124-b1ae-4e16-bd5c-b6161c56b5e7",
+      "created_at": "2026-12-05T17:50:06+00:00",
+      "recipe_name": "Ideal inventory comparison",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.72,
+      "calibrated_confidence": 0.72,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Ideal inventory comparison",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "c8249124-b1ae-4e16-bd5c-b6161c56b5e7",
+      "created_at": "2026-12-05T17:50:06+00:00",
+      "recipe_name": "Ideal inventory comparison",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.72,
+      "calibrated_confidence": 0.72,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Ideal inventory comparison",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "cbccdd06-3ddd-408f-bcfe-c66ed21c3ff3",
+      "created_at": "2026-12-05T17:50:07+00:00",
+      "recipe_name": "Ideal inventory comparison",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.72,
+      "calibrated_confidence": 0.72,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Ideal inventory comparison",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "cbccdd06-3ddd-408f-bcfe-c66ed21c3ff3",
+      "created_at": "2026-12-05T17:50:07+00:00",
+      "recipe_name": "Ideal inventory comparison",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.72,
+      "calibrated_confidence": 0.72,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Ideal inventory comparison",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "40665538-3a53-4175-b34e-8084de794e40",
+      "created_at": "2026-12-05T17:50:09+00:00",
+      "recipe_name": "Ideal inventory comparison",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.72,
+      "calibrated_confidence": 0.72,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Ideal inventory comparison",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "40665538-3a53-4175-b34e-8084de794e40",
+      "created_at": "2026-12-05T17:50:09+00:00",
+      "recipe_name": "Ideal inventory comparison",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.72,
+      "calibrated_confidence": 0.72,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Ideal inventory comparison",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "7f0398a7-9dc7-4c47-8eec-6c56034669c8",
+      "created_at": "2026-12-05T18:03:54+00:00",
+      "recipe_name": "Chicken, Brown Rice & Broccoli Bowl",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.87,
+      "calibrated_confidence": 0.87,
+      "calibration_feedback_count": 1,
+      "missing_items": [
+        {
+          "name": "sour cream",
+          "quantity": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "healthy_swaps": [
+        {
+          "for_item": "sour cream",
+          "name": "plain Greek yogurt",
+          "quantity": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "chicken breast matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "brown rice matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "broccoli matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "olive oil matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "sour cream is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "calories per serving is 520; target is at most 650."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "protein per serving is 42; target is at least 30."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "carbohydrates per serving is 58; target is at most 70."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "fat per serving is 14; target is at most 25."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Chicken, Brown Rice & Broccoli Bowl",
+          "description": "A balanced meal-prep bowl with lean protein and whole grains.",
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "chicken breast",
+              "quantity": "300",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "brown rice",
+              "quantity": "150",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "broccoli",
+              "quantity": "1",
+              "unit": "head",
+              "healthy_swap": null
+            },
+            {
+              "name": "olive oil",
+              "quantity": "1",
+              "unit": "tbsp",
+              "healthy_swap": null
+            },
+            {
+              "name": "sour cream",
+              "quantity": "2",
+              "unit": "tbsp",
+              "healthy_swap": "plain Greek yogurt"
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 520.0,
+            "protein_g": 42.0,
+            "carbs_g": 58.0,
+            "fat_g": 14.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": 650.0,
+          "protein_g_min": 30.0,
+          "carbs_g_max": 70.0,
+          "fat_g_max": 25.0
+        }
+      },
+      "llm_review": null,
+      "feedback": {
+        "approved": true,
+        "notes": "",
+        "updated_at": "2026-12-05T18:05:03+00:00"
+      }
+    },
+    {
+      "trace_id": "782ba1ae-5d33-4050-801f-410b2bc16d13",
+      "created_at": "2026-12-05T18:05:25+00:00",
+      "recipe_name": "Ideal inventory comparison",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.72,
+      "calibrated_confidence": 0.72,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Ideal inventory comparison",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "782ba1ae-5d33-4050-801f-410b2bc16d13",
+      "created_at": "2026-12-05T18:05:25+00:00",
+      "recipe_name": "Ideal inventory comparison",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.72,
+      "calibrated_confidence": 0.72,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Ideal inventory comparison",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "5d7c799c-064c-42fc-b010-25233e99270a",
+      "created_at": "2026-12-05T18:06:20+00:00",
+      "recipe_name": "Loaded Double-Bacon Alfredo Pasta",
+      "decision": "reject",
+      "risk_score": 100,
+      "confidence": 0.78,
+      "calibrated_confidence": 0.78,
+      "calibration_feedback_count": 2,
+      "missing_items": [
+        {
+          "name": "fettuccine pasta",
+          "quantity": "300",
+          "unit": "g"
+        },
+        {
+          "name": "heavy cream",
+          "quantity": "250",
+          "unit": "ml"
+        },
+        {
+          "name": "bacon",
+          "quantity": "150",
+          "unit": "g"
+        },
+        {
+          "name": "parmesan cheese",
+          "quantity": "100",
+          "unit": "g"
+        }
+      ],
+      "healthy_swaps": [
+        {
+          "for_item": "heavy cream",
+          "name": "unsweetened almond milk with nutritional yeast",
+          "quantity": "250",
+          "unit": "ml"
+        },
+        {
+          "for_item": "bacon",
+          "name": "smoked turkey breast",
+          "quantity": "150",
+          "unit": "g"
+        }
+      ],
+      "macro_violations": [
+        {
+          "macro": "calories",
+          "actual": 980.0,
+          "target": 650.0,
+          "direction": "max"
+        },
+        {
+          "macro": "protein",
+          "actual": 24.0,
+          "target": 30.0,
+          "direction": "min"
+        },
+        {
+          "macro": "carbohydrates",
+          "actual": 88.0,
+          "target": 70.0,
+          "direction": "max"
+        },
+        {
+          "macro": "fat",
+          "actual": 56.0,
+          "target": 25.0,
+          "direction": "max"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "fettuccine pasta is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "heavy cream is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "bacon is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "parmesan cheese is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "garlic matches a detected ingredient."
+        },
+        {
+          "check": "macro_target",
+          "result": "outside_target",
+          "detail": "calories per serving is 980; target is at most 650."
+        },
+        {
+          "check": "macro_target",
+          "result": "outside_target",
+          "detail": "protein per serving is 24; target is at least 30."
+        },
+        {
+          "check": "macro_target",
+          "result": "outside_target",
+          "detail": "carbohydrates per serving is 88; target is at most 70."
+        },
+        {
+          "check": "macro_target",
+          "result": "outside_target",
+          "detail": "fat per serving is 56; target is at most 25."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Loaded Double-Bacon Alfredo Pasta",
+          "description": "Heavy cream, butter, and bacon pasta exceeding calorie and fat limits.",
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "fettuccine pasta",
+              "quantity": "300",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "heavy cream",
+              "quantity": "250",
+              "unit": "ml",
+              "healthy_swap": "unsweetened almond milk with nutritional yeast"
+            },
+            {
+              "name": "bacon",
+              "quantity": "150",
+              "unit": "g",
+              "healthy_swap": "smoked turkey breast"
+            },
+            {
+              "name": "parmesan cheese",
+              "quantity": "100",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "garlic",
+              "quantity": "2",
+              "unit": "cloves",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 980.0,
+            "protein_g": 24.0,
+            "carbs_g": 88.0,
+            "fat_g": 56.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": 650.0,
+          "protein_g_min": 30.0,
+          "carbs_g_max": 70.0,
+          "fat_g_max": 25.0
+        }
+      },
+      "llm_review": null,
+      "feedback": {
+        "approved": true,
+        "notes": "",
+        "updated_at": "2026-12-05T18:07:06+00:00"
+      }
+    },
+    {
+      "trace_id": "64c6a2f4-b0a0-4516-aaaa-820ee3b2aa22",
+      "created_at": "2026-12-08T12:31:57+00:00",
+      "recipe_name": "Chicken, Brown Rice & Broccoli Bowl",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.87,
+      "calibrated_confidence": 0.9,
+      "calibration_feedback_count": 3,
+      "missing_items": [
+        {
+          "name": "sour cream",
+          "quantity": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "healthy_swaps": [
+        {
+          "for_item": "sour cream",
+          "name": "plain Greek yogurt",
+          "quantity": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "chicken breast matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "brown rice matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "broccoli matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "olive oil matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "sour cream is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "calories per serving is 520; target is at most 650."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "protein per serving is 42; target is at least 30."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "carbohydrates per serving is 58; target is at most 70."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "fat per serving is 14; target is at most 25."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Chicken, Brown Rice & Broccoli Bowl",
+          "description": "A balanced meal-prep bowl with lean protein and whole grains.",
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "chicken breast",
+              "quantity": "300",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "brown rice",
+              "quantity": "150",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "broccoli",
+              "quantity": "1",
+              "unit": "head",
+              "healthy_swap": null
+            },
+            {
+              "name": "olive oil",
+              "quantity": "1",
+              "unit": "tbsp",
+              "healthy_swap": null
+            },
+            {
+              "name": "sour cream",
+              "quantity": "2",
+              "unit": "tbsp",
+              "healthy_swap": "plain Greek yogurt"
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 520.0,
+            "protein_g": 42.0,
+            "carbs_g": 58.0,
+            "fat_g": 14.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": 650.0,
+          "protein_g_min": 30.0,
+          "carbs_g_max": 70.0,
+          "fat_g_max": 25.0
+        }
+      },
+      "llm_review": null,
+      "feedback": {
+        "approved": true,
+        "notes": "",
+        "updated_at": "2026-12-08T12:32:13+00:00"
+      }
+    },
+    {
+      "trace_id": "782ba1ae-5d33-4050-801f-410b2bc16d13",
+      "created_at": "2026-12-05T18:05:25+00:00",
+      "recipe_name": "Ideal inventory comparison",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.72,
+      "calibrated_confidence": 0.72,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Ideal inventory comparison",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "642fb4f0-565a-4f61-88c8-ce433706ebf1",
+      "created_at": "2026-12-08T12:50:40+00:00",
+      "recipe_name": "Chicken, Brown Rice & Broccoli Bowl",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.87,
+      "calibrated_confidence": 0.87,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "sour cream",
+          "quantity": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "healthy_swaps": [
+        {
+          "for_item": "sour cream",
+          "name": "plain Greek yogurt",
+          "quantity": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "chicken breast matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "brown rice matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "broccoli matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "olive oil matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "sour cream is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "calories per serving is 520; target is at most 650."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "protein per serving is 42; target is at least 30."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "carbohydrates per serving is 58; target is at most 70."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "fat per serving is 14; target is at most 25."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Chicken, Brown Rice & Broccoli Bowl",
+          "description": "A balanced meal-prep bowl with lean protein and whole grains.",
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "chicken breast",
+              "quantity": "300",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "brown rice",
+              "quantity": "150",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "broccoli",
+              "quantity": "1",
+              "unit": "head",
+              "healthy_swap": null
+            },
+            {
+              "name": "olive oil",
+              "quantity": "1",
+              "unit": "tbsp",
+              "healthy_swap": null
+            },
+            {
+              "name": "sour cream",
+              "quantity": "2",
+              "unit": "tbsp",
+              "healthy_swap": "plain Greek yogurt"
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 520.0,
+            "protein_g": 42.0,
+            "carbs_g": 58.0,
+            "fat_g": 14.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": 650.0,
+          "protein_g_min": 30.0,
+          "carbs_g_max": 70.0,
+          "fat_g_max": 25.0
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "28f3b846-ade1-4cda-874a-23d55f00d517",
+      "created_at": "2026-12-08T13:11:00+00:00",
+      "recipe_name": "Unified weekly shopping list (Chicken, Brown Rice & Broccoli Bowl)",
+      "decision": "review",
+      "risk_score": 30,
+      "confidence": 0.69,
+      "calibrated_confidence": 0.69,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        },
+        {
+          "name": "sour cream",
+          "quantity": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "sour cream is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Unified weekly shopping list (Chicken, Brown Rice & Broccoli Bowl)",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            },
+            {
+              "name": "sour cream",
+              "quantity": "2",
+              "unit": "tbsp",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "6fa2f217-1e9a-45d2-b4ba-62153572a747",
+      "created_at": "2026-12-08T13:11:04+00:00",
+      "recipe_name": "Garlic Stir-Fry Chicken & Broccoli",
+      "decision": "approve",
+      "risk_score": 0,
+      "confidence": 0.9,
+      "calibrated_confidence": 0.92,
+      "calibration_feedback_count": 4,
+      "missing_items": [],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "chicken breast matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "broccoli matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "olive oil matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "garlic matches a detected ingredient."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "calories per serving is 410; target is at most 650."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "protein per serving is 44; target is at least 30."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "carbohydrates per serving is 12; target is at most 70."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "fat per serving is 19; target is at most 25."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Garlic Stir-Fry Chicken & Broccoli",
+          "description": "Zero-waste skillet prioritizing perishable broccoli and expiring chicken breast.",
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "chicken breast",
+              "quantity": "300",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "broccoli",
+              "quantity": "1",
+              "unit": "head",
+              "healthy_swap": null
+            },
+            {
+              "name": "olive oil",
+              "quantity": "1",
+              "unit": "tbsp",
+              "healthy_swap": null
+            },
+            {
+              "name": "garlic",
+              "quantity": "2",
+              "unit": "cloves",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 410.0,
+            "protein_g": 44.0,
+            "carbs_g": 12.0,
+            "fat_g": 19.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": 650.0,
+          "protein_g_min": 30.0,
+          "carbs_g_max": 70.0,
+          "fat_g_max": 25.0
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "8cc1f36f-a78f-413c-8c51-c93adbf9189f",
+      "created_at": "2026-12-08T13:11:05+00:00",
+      "recipe_name": "Garlic Stir-Fry Chicken & Broccoli",
+      "decision": "approve",
+      "risk_score": 0,
+      "confidence": 0.9,
+      "calibrated_confidence": 0.92,
+      "calibration_feedback_count": 4,
+      "missing_items": [],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "chicken breast matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "broccoli matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "olive oil matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "garlic matches a detected ingredient."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "calories per serving is 410; target is at most 650."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "protein per serving is 44; target is at least 30."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "carbohydrates per serving is 12; target is at most 70."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "fat per serving is 19; target is at most 25."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Garlic Stir-Fry Chicken & Broccoli",
+          "description": "Zero-waste skillet prioritizing perishable broccoli and expiring chicken breast.",
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "chicken breast",
+              "quantity": "300",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "broccoli",
+              "quantity": "1",
+              "unit": "head",
+              "healthy_swap": null
+            },
+            {
+              "name": "olive oil",
+              "quantity": "1",
+              "unit": "tbsp",
+              "healthy_swap": null
+            },
+            {
+              "name": "garlic",
+              "quantity": "2",
+              "unit": "cloves",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 410.0,
+            "protein_g": 44.0,
+            "carbs_g": 12.0,
+            "fat_g": 19.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": 650.0,
+          "protein_g_min": 30.0,
+          "carbs_g_max": 70.0,
+          "fat_g_max": 25.0
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "3b4772bc-6d80-492f-a23a-912623abc2e8",
+      "created_at": "2026-12-08T13:11:06+00:00",
+      "recipe_name": "Garlic Stir-Fry Chicken & Broccoli",
+      "decision": "approve",
+      "risk_score": 0,
+      "confidence": 0.9,
+      "calibrated_confidence": 0.92,
+      "calibration_feedback_count": 4,
+      "missing_items": [],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "chicken breast matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "broccoli matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "olive oil matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "garlic matches a detected ingredient."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "calories per serving is 410; target is at most 650."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "protein per serving is 44; target is at least 30."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "carbohydrates per serving is 12; target is at most 70."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "fat per serving is 19; target is at most 25."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Garlic Stir-Fry Chicken & Broccoli",
+          "description": "Zero-waste skillet prioritizing perishable broccoli and expiring chicken breast.",
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "chicken breast",
+              "quantity": "300",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "broccoli",
+              "quantity": "1",
+              "unit": "head",
+              "healthy_swap": null
+            },
+            {
+              "name": "olive oil",
+              "quantity": "1",
+              "unit": "tbsp",
+              "healthy_swap": null
+            },
+            {
+              "name": "garlic",
+              "quantity": "2",
+              "unit": "cloves",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 410.0,
+            "protein_g": 44.0,
+            "carbs_g": 12.0,
+            "fat_g": 19.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": 650.0,
+          "protein_g_min": 30.0,
+          "carbs_g_max": 70.0,
+          "fat_g_max": 25.0
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "2a2b38bf-ce7f-4c79-add0-00838bc31fc6",
+      "created_at": "2026-12-08T13:11:07+00:00",
+      "recipe_name": "Garlic Stir-Fry Chicken & Broccoli",
+      "decision": "approve",
+      "risk_score": 0,
+      "confidence": 0.9,
+      "calibrated_confidence": 0.92,
+      "calibration_feedback_count": 4,
+      "missing_items": [],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "chicken breast matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "broccoli matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "olive oil matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "garlic matches a detected ingredient."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "calories per serving is 410; target is at most 650."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "protein per serving is 44; target is at least 30."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "carbohydrates per serving is 12; target is at most 70."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "fat per serving is 19; target is at most 25."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Garlic Stir-Fry Chicken & Broccoli",
+          "description": "Zero-waste skillet prioritizing perishable broccoli and expiring chicken breast.",
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "chicken breast",
+              "quantity": "300",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "broccoli",
+              "quantity": "1",
+              "unit": "head",
+              "healthy_swap": null
+            },
+            {
+              "name": "olive oil",
+              "quantity": "1",
+              "unit": "tbsp",
+              "healthy_swap": null
+            },
+            {
+              "name": "garlic",
+              "quantity": "2",
+              "unit": "cloves",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 410.0,
+            "protein_g": 44.0,
+            "carbs_g": 12.0,
+            "fat_g": 19.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": 650.0,
+          "protein_g_min": 30.0,
+          "carbs_g_max": 70.0,
+          "fat_g_max": 25.0
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "37ac6ba9-8464-465e-af7b-837f6976868e",
+      "created_at": "2026-12-08T13:11:08+00:00",
+      "recipe_name": "Garlic Stir-Fry Chicken & Broccoli",
+      "decision": "approve",
+      "risk_score": 0,
+      "confidence": 0.9,
+      "calibrated_confidence": 0.9,
+      "calibration_feedback_count": 0,
+      "missing_items": [],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "chicken breast matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "broccoli matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "olive oil matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "garlic matches a detected ingredient."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "calories per serving is 410; target is at most 650."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "protein per serving is 44; target is at least 30."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "carbohydrates per serving is 12; target is at most 70."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "fat per serving is 19; target is at most 25."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Garlic Stir-Fry Chicken & Broccoli",
+          "description": "Zero-waste skillet prioritizing perishable broccoli and expiring chicken breast.",
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "chicken breast",
+              "quantity": "300",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "broccoli",
+              "quantity": "1",
+              "unit": "head",
+              "healthy_swap": null
+            },
+            {
+              "name": "olive oil",
+              "quantity": "1",
+              "unit": "tbsp",
+              "healthy_swap": null
+            },
+            {
+              "name": "garlic",
+              "quantity": "2",
+              "unit": "cloves",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 410.0,
+            "protein_g": 44.0,
+            "carbs_g": 12.0,
+            "fat_g": 19.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": 650.0,
+          "protein_g_min": 30.0,
+          "carbs_g_max": 70.0,
+          "fat_g_max": 25.0
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "28f3b846-ade1-4cda-874a-23d55f00d517",
+      "created_at": "2026-12-08T13:11:00+00:00",
+      "recipe_name": "Unified weekly shopping list (Chicken, Brown Rice & Broccoli Bowl)",
+      "decision": "review",
+      "risk_score": 30,
+      "confidence": 0.69,
+      "calibrated_confidence": 0.69,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        },
+        {
+          "name": "sour cream",
+          "quantity": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "sour cream is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Unified weekly shopping list (Chicken, Brown Rice & Broccoli Bowl)",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            },
+            {
+              "name": "sour cream",
+              "quantity": "2",
+              "unit": "tbsp",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "bf72bbe2-8212-4b85-9bbb-b9797346b2a5",
+      "created_at": "2026-12-08T13:20:10+00:00",
+      "recipe_name": "Spoiled replacement & weekly list",
+      "decision": "review",
+      "risk_score": 45,
+      "confidence": 0.66,
+      "calibrated_confidence": 0.66,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        },
+        {
+          "name": "sour cream",
+          "quantity": "2",
+          "unit": "tbsp"
+        },
+        {
+          "name": "spinach",
+          "quantity": "150",
+          "unit": "g"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "sour cream is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "spinach is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Spoiled replacement & weekly list",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            },
+            {
+              "name": "sour cream",
+              "quantity": "2",
+              "unit": "tbsp",
+              "healthy_swap": null
+            },
+            {
+              "name": "spinach",
+              "quantity": "150",
+              "unit": "g",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "fc6ae03f-1f7d-457a-99b6-f6e81310af65",
+      "created_at": "2026-12-08T13:20:13+00:00",
+      "recipe_name": "Garlic Stir-Fry Chicken & Broccoli",
+      "decision": "approve",
+      "risk_score": 0,
+      "confidence": 0.9,
+      "calibrated_confidence": 0.92,
+      "calibration_feedback_count": 4,
+      "missing_items": [],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "chicken breast matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "broccoli matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "olive oil matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "garlic matches a detected ingredient."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "calories per serving is 410; target is at most 650."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "protein per serving is 44; target is at least 30."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "carbohydrates per serving is 12; target is at most 70."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "fat per serving is 19; target is at most 25."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Garlic Stir-Fry Chicken & Broccoli",
+          "description": "Zero-waste skillet prioritizing perishable broccoli and expiring chicken breast.",
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "chicken breast",
+              "quantity": "300",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "broccoli",
+              "quantity": "1",
+              "unit": "head",
+              "healthy_swap": null
+            },
+            {
+              "name": "olive oil",
+              "quantity": "1",
+              "unit": "tbsp",
+              "healthy_swap": null
+            },
+            {
+              "name": "garlic",
+              "quantity": "2",
+              "unit": "cloves",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 410.0,
+            "protein_g": 44.0,
+            "carbs_g": 12.0,
+            "fat_g": 19.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": 650.0,
+          "protein_g_min": 30.0,
+          "carbs_g_max": 70.0,
+          "fat_g_max": 25.0
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "50efc1d4-eddf-40ed-ad16-69930b8ac9f5",
+      "created_at": "2026-12-08T13:20:17+00:00",
+      "recipe_name": "Chicken, Brown Rice & Broccoli Bowl",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.87,
+      "calibrated_confidence": 0.9,
+      "calibration_feedback_count": 4,
+      "missing_items": [
+        {
+          "name": "sour cream",
+          "quantity": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "healthy_swaps": [
+        {
+          "for_item": "sour cream",
+          "name": "plain Greek yogurt",
+          "quantity": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "chicken breast matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "brown rice matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "broccoli matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "available",
+          "detail": "olive oil matches a detected ingredient."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "sour cream is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "calories per serving is 520; target is at most 650."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "protein per serving is 42; target is at least 30."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "carbohydrates per serving is 58; target is at most 70."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "fat per serving is 14; target is at most 25."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Chicken, Brown Rice & Broccoli Bowl",
+          "description": "A balanced meal-prep bowl with lean protein and whole grains.",
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "chicken breast",
+              "quantity": "300",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "brown rice",
+              "quantity": "150",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "broccoli",
+              "quantity": "1",
+              "unit": "head",
+              "healthy_swap": null
+            },
+            {
+              "name": "olive oil",
+              "quantity": "1",
+              "unit": "tbsp",
+              "healthy_swap": null
+            },
+            {
+              "name": "sour cream",
+              "quantity": "2",
+              "unit": "tbsp",
+              "healthy_swap": "plain Greek yogurt"
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 520.0,
+            "protein_g": 42.0,
+            "carbs_g": 58.0,
+            "fat_g": 14.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": 650.0,
+          "protein_g_min": 30.0,
+          "carbs_g_max": 70.0,
+          "fat_g_max": 25.0
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "8ebb61d1-6330-4191-9740-46b53957838f",
+      "created_at": "2026-12-08T13:20:19+00:00",
+      "recipe_name": "Unified weekly shopping list (Chicken, Brown Rice & Broccoli Bowl)",
+      "decision": "review",
+      "risk_score": 45,
+      "confidence": 0.66,
+      "calibrated_confidence": 0.66,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        },
+        {
+          "name": "sour cream",
+          "quantity": "2",
+          "unit": "tbsp"
+        },
+        {
+          "name": "spinach",
+          "quantity": "150",
+          "unit": "g"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "sour cream is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "spinach is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Unified weekly shopping list (Chicken, Brown Rice & Broccoli Bowl)",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            },
+            {
+              "name": "sour cream",
+              "quantity": "2",
+              "unit": "tbsp",
+              "healthy_swap": null
+            },
+            {
+              "name": "spinach",
+              "quantity": "150",
+              "unit": "g",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "61fd583e-e66f-40bf-8366-2c4bacec60a5",
+      "created_at": "2026-12-08T13:20:25+00:00",
+      "recipe_name": "Unified weekly shopping list",
+      "decision": "review",
+      "risk_score": 30,
+      "confidence": 0.69,
+      "calibrated_confidence": 0.69,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        },
+        {
+          "name": "spinach",
+          "quantity": "150",
+          "unit": "g"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "spinach is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Unified weekly shopping list",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            },
+            {
+              "name": "spinach",
+              "quantity": "150",
+              "unit": "g",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "9eef0f50-632e-4f2c-bb7d-9a64b002682e",
+      "created_at": "2026-12-08T13:20:31+00:00",
+      "recipe_name": "Unified weekly shopping list",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.72,
+      "calibrated_confidence": 0.72,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "spinach",
+          "quantity": "150",
+          "unit": "g"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "spinach is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Unified weekly shopping list",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "spinach",
+              "quantity": "150",
+              "unit": "g",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "9eef0f50-632e-4f2c-bb7d-9a64b002682e",
+      "created_at": "2026-12-08T13:20:31+00:00",
+      "recipe_name": "Unified weekly shopping list",
+      "decision": "approve",
+      "risk_score": 15,
+      "confidence": 0.72,
+      "calibrated_confidence": 0.72,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "spinach",
+          "quantity": "150",
+          "unit": "g"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "spinach is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Unified weekly shopping list",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "spinach",
+              "quantity": "150",
+              "unit": "g",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "f0eacdb4-2844-4469-a405-f3e5fa1b8525",
+      "created_at": "2026-12-08T13:46:30+00:00",
+      "recipe_name": "Unified weekly shopping list (Spoiled replacement)",
+      "decision": "review",
+      "risk_score": 45,
+      "confidence": 0.66,
+      "calibrated_confidence": 0.66,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "spinach",
+          "quantity": "150",
+          "unit": "g"
+        },
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        },
+        {
+          "name": "strawberries",
+          "quantity": "200",
+          "unit": "g"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "spinach is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "strawberries is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Unified weekly shopping list (Spoiled replacement)",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "spinach",
+              "quantity": "150",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            },
+            {
+              "name": "strawberries",
+              "quantity": "200",
+              "unit": "g",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "9ffe1016-667e-4220-983f-acd4f7c13baf",
+      "created_at": "2026-12-08T14:47:59+00:00",
+      "recipe_name": "Chicken, Brown Rice & Broccoli Bowl",
+      "decision": "reject",
+      "risk_score": 75,
+      "confidence": 0.75,
+      "calibrated_confidence": 0.75,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "chicken breast",
+          "quantity": "300",
+          "unit": "g"
+        },
+        {
+          "name": "brown rice",
+          "quantity": "150",
+          "unit": "g"
+        },
+        {
+          "name": "broccoli",
+          "quantity": "1",
+          "unit": "head"
+        },
+        {
+          "name": "olive oil",
+          "quantity": "1",
+          "unit": "tbsp"
+        },
+        {
+          "name": "sour cream",
+          "quantity": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "healthy_swaps": [
+        {
+          "for_item": "sour cream",
+          "name": "plain Greek yogurt",
+          "quantity": "2",
+          "unit": "tbsp"
+        }
+      ],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "chicken breast is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "brown rice is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "broccoli is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "olive oil is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "sour cream is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "calories per serving is 520; target is at most 650."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "protein per serving is 42; target is at least 30."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "carbohydrates per serving is 58; target is at most 70."
+        },
+        {
+          "check": "macro_target",
+          "result": "within_target",
+          "detail": "fat per serving is 14; target is at most 25."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "herbs",
+            "quantity": "1",
+            "unit": "bunch",
+            "healthy_swap": null
+          },
+          {
+            "name": "tomatoes",
+            "quantity": "5",
+            "unit": "pieces",
+            "healthy_swap": null
+          },
+          {
+            "name": "bananas",
+            "quantity": "1",
+            "unit": "bunch",
+            "healthy_swap": null
+          },
+          {
+            "name": "cucumbers",
+            "quantity": "3",
+            "unit": "pieces",
+            "healthy_swap": null
+          },
+          {
+            "name": "red bell pepper",
+            "quantity": "1",
+            "unit": "piece",
+            "healthy_swap": null
+          },
+          {
+            "name": "yellow bell pepper",
+            "quantity": "1",
+            "unit": "piece",
+            "healthy_swap": null
+          },
+          {
+            "name": "cabbage",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "oranges",
+            "quantity": "4",
+            "unit": "pieces",
+            "healthy_swap": null
+          },
+          {
+            "name": "quail eggs",
+            "quantity": "10",
+            "unit": "pieces",
+            "healthy_swap": null
+          },
+          {
+            "name": "chicken eggs",
+            "quantity": "5",
+            "unit": "pieces",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Chicken, Brown Rice & Broccoli Bowl",
+          "description": "A balanced meal-prep bowl with lean protein and whole grains.",
+          "servings": 2,
+          "ingredients": [
+            {
+              "name": "chicken breast",
+              "quantity": "300",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "brown rice",
+              "quantity": "150",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "broccoli",
+              "quantity": "1",
+              "unit": "head",
+              "healthy_swap": null
+            },
+            {
+              "name": "olive oil",
+              "quantity": "1",
+              "unit": "tbsp",
+              "healthy_swap": null
+            },
+            {
+              "name": "sour cream",
+              "quantity": "2",
+              "unit": "tbsp",
+              "healthy_swap": "plain Greek yogurt"
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 520.0,
+            "protein_g": 42.0,
+            "carbs_g": 58.0,
+            "fat_g": 14.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": 650.0,
+          "protein_g_min": 30.0,
+          "carbs_g_max": 70.0,
+          "fat_g_max": 25.0
+        }
+      },
+      "llm_review": null,
+      "feedback": null
+    },
+    {
+      "trace_id": "f0eacdb4-2844-4469-a405-f3e5fa1b8525",
+      "created_at": "2026-12-08T13:46:30+00:00",
+      "recipe_name": "Unified weekly shopping list (Spoiled replacement)",
+      "decision": "review",
+      "risk_score": 45,
+      "confidence": 0.66,
+      "calibrated_confidence": 0.66,
+      "calibration_feedback_count": 0,
+      "missing_items": [
+        {
+          "name": "spinach",
+          "quantity": "150",
+          "unit": "g"
+        },
+        {
+          "name": "greek yogurt",
+          "quantity": null,
+          "unit": "tub"
+        },
+        {
+          "name": "strawberries",
+          "quantity": "200",
+          "unit": "g"
+        }
+      ],
+      "healthy_swaps": [],
+      "macro_violations": [],
+      "evidence": [
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "spinach is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "greek yogurt is not in the detected-ingredient list."
+        },
+        {
+          "check": "ingredient_availability",
+          "result": "missing",
+          "detail": "strawberries is not in the detected-ingredient list."
+        },
+        {
+          "check": "macro_target",
+          "result": "not_configured",
+          "detail": "No macro targets were supplied; macro compliance was not assessed."
+        }
+      ],
+      "input_snapshot": {
+        "schema_version": "1.0",
+        "detected_ingredients": [
+          {
+            "name": "broccoli",
+            "quantity": "1",
+            "unit": "head",
+            "healthy_swap": null
+          },
+          {
+            "name": "chicken breast",
+            "quantity": "350",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "garlic",
+            "quantity": "2",
+            "unit": "cloves",
+            "healthy_swap": null
+          },
+          {
+            "name": "brown rice",
+            "quantity": "200",
+            "unit": "g",
+            "healthy_swap": null
+          },
+          {
+            "name": "olive oil",
+            "quantity": "1",
+            "unit": "tbsp",
+            "healthy_swap": null
+          }
+        ],
+        "proposed_recipe": {
+          "name": "Unified weekly shopping list (Spoiled replacement)",
+          "description": "",
+          "servings": 1,
+          "ingredients": [
+            {
+              "name": "spinach",
+              "quantity": "150",
+              "unit": "g",
+              "healthy_swap": null
+            },
+            {
+              "name": "greek yogurt",
+              "quantity": null,
+              "unit": "tub",
+              "healthy_swap": null
+            },
+            {
+              "name": "strawberries",
+              "quantity": "200",
+              "unit": "g",
+              "healthy_swap": null
+            }
+          ],
+          "nutrition_per_serving": {
+            "calories": 0.0,
+            "protein_g": 0.0,
+            "carbs_g": 0.0,
+            "fat_g": 0.0
+          }
+        },
+        "macro_targets": {
+          "calories_max": null,
+          "protein_g_min": null,
+          "carbs_g_max": null,
+          "fat_g_max": null
+        }
+      },
+      "llm_review": null,
+      "feedback": null
     }
   ],
-  "feedback": {},
+  "feedback": {
+    "3b568804-2820-475e-a791-b3743c9753c9": {
+      "approved": true,
+      "notes": "",
+      "updated_at": "2026-12-05T17:41:24+00:00"
+    },
+    "7f0398a7-9dc7-4c47-8eec-6c56034669c8": {
+      "approved": true,
+      "notes": "",
+      "updated_at": "2026-12-05T18:05:03+00:00"
+    },
+    "5d7c799c-064c-42fc-b010-25233e99270a": {
+      "approved": true,
+      "notes": "",
+      "updated_at": "2026-12-05T18:07:06+00:00"
+    },
+    "64c6a2f4-b0a0-4516-aaaa-820ee3b2aa22": {
+      "approved": true,
+      "notes": "",
+      "updated_at": "2026-12-08T12:32:13+00:00"
+    }
+  },
   "calibration": {
-    "feedback_count": 0,
-    "approval_rate": null,
-    "calibrated_confidence": null,
-    "last_updated": null
+    "feedback_count": 4,
+    "approval_rate": 1.0,
+    "calibrated_confidence": 1.0,
+    "last_updated": "2026-12-08T12:32:13+00:00"
   }
 }

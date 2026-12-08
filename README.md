@@ -1,6 +1,6 @@
 # TrustChain Kitchen — SNH-AI-05: Self-Auditing AI Decision Engine
 
-TrustChain Kitchen is a local-first Streamlit application that brings kitchen inventory and recipe proposals, transparent decision audits, outcome recalibration, and mock grocery ordering into one end-to-end system.
+TrustChain Kitchen is a local-first application that brings kitchen inventory and recipe proposals, transparent decision audits, outcome recalibration, and mock grocery ordering into one end-to-end system. It includes a Streamlit audit dashboard and a FastAPI grocery API with a small browser frontend.
 
 ## Unified architecture
 
@@ -16,19 +16,37 @@ The audit engine validates the input contract and checks recipe ingredients agai
 
 The connector builds a structured order request from missing ingredients and healthy swaps, previews the request in the dashboard, and sends it to the configured mock grocery store endpoint.
 
+### 4. Smart Grocery API and browser UI
+
+`main.py` serves the CORS-enabled FastAPI backend at `/api` and static files from `static/`. Grocery inventory comparisons, generated lists, carts, and order decisions all include the deterministic `create_audit()` result. A high-risk (`REJECT`) trace blocks cart approval. The API's demo `default` household starts from `sample_input.json`; other household inventories begin empty. Grocery state is written atomically to the ignored `grocery_data.json` file.
+
 ## Setup
 
 Run these commands from the `trustchain_kitchen` project directory:
 
 ```shell
-python -m venv .venv
+py -3.13 -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ollama pull llama3.2
 streamlit run app.py
 ```
 
 Ollama is optional and is only needed for local advisory review. Install and start Ollama before pulling the model. The deterministic audit and grocery preview do not require Ollama. The activation command shown is for Windows PowerShell; use the activation script for your shell on other platforms.
+
+Start the grocery API and browser UI in another terminal from this directory:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8001 --reload
+```
+
+Open `http://127.0.0.1:8001/` for the grocery UI. The API is at `http://127.0.0.1:8001/api`; interactive API documentation is at `http://127.0.0.1:8001/docs`. The UI persists its current cart ID in browser `localStorage` and refreshes the cart badge on dashboard load. Order-history details open and close on click.
+
+Run the audit engine and API tests with:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest
+```
 
 ## JSON data contract
 

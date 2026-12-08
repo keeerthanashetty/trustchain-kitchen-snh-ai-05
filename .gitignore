@@ -3,6 +3,10 @@ venv/
 __pycache__/
 *.py[cod]
 .env
+.env.*
 .streamlit/secrets.toml
 .vscode/
 .DS_Store
+.pytest_cache/
+node_modules/
+grocery_data.json
