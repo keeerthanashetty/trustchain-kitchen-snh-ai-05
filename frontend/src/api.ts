@@ -1,6 +1,4 @@
 import type {
-  AuditHistoryResponse,
-  AuditTrace,
   Cart,
   GroceryItem,
   IdealComparisonResponse,
@@ -39,13 +37,6 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  health: () => requestJson<{ status: string }>("/api/health"),
-
-  getInventory: (householdId: string) =>
-    requestJson<{ household_id: string; inventory: GroceryItem[] }>(
-      `/api/grocery/inventory/${encodeURIComponent(householdId)}`
-    ),
-
   getSpoilage: (householdId: string) =>
     requestJson<{
       household_id: string;
@@ -88,25 +79,6 @@ export const api = {
   getRecipeRecommendations: (householdId: string) =>
     requestJson<{ household_id: string; recommendations: RecipeRecommendation[] }>(
       `/api/recipes/recommendations/${encodeURIComponent(householdId)}`
-    ),
-
-  getAuditSample: () => requestJson<KitchenInput>("/api/audit/sample"),
-
-  runAudit: (input: KitchenInput, useOllama = false, ollamaModel = "llama3.2") =>
-    requestJson<{ trace: AuditTrace; ollama_error: string | null }>("/api/audit", {
-      method: "POST",
-      body: JSON.stringify({ input, use_ollama: useOllama, ollama_model: ollamaModel }),
-    }),
-
-  getAuditHistory: () => requestJson<AuditHistoryResponse>("/api/audit/history"),
-
-  submitAuditFeedback: (traceId: string, approved: boolean, notes = "") =>
-    requestJson<{ trace: AuditTrace; calibration: AuditHistoryResponse["calibration"] }>(
-      `/api/audit/${encodeURIComponent(traceId)}/feedback`,
-      {
-        method: "POST",
-        body: JSON.stringify({ approved, notes }),
-      }
     ),
 
   getIdealInventory: (householdId: string) =>
@@ -157,11 +129,6 @@ export const api = {
         method: "POST",
         body: JSON.stringify({ items, source_label: sourceLabel }),
       }
-    ),
-
-  getWeeklyShoppingList: (householdId: string) =>
-    requestJson<ShoppingListResponse>(
-      `/api/grocery/weekly-list/${encodeURIComponent(householdId)}/shopping`
     ),
 
   removeWeeklyListItem: (householdId: string, itemName: string, unit = "") =>

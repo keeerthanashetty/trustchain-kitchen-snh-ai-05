@@ -77,21 +77,6 @@ export interface MacroViolation {
   limit: number;
 }
 
-export interface AuditFeedback {
-  approved: boolean;
-  notes: string;
-  updated_at: string;
-}
-
-export interface OllamaReview {
-  summary: string;
-  findings: Array<{
-    severity?: string;
-    finding?: string;
-    evidence?: string;
-  }>;
-}
-
 export interface AuditTrace {
   trace_id: string;
   created_at: string;
@@ -106,20 +91,8 @@ export interface AuditTrace {
   macro_violations: MacroViolation[];
   evidence: AuditEvidence[];
   input_snapshot: KitchenInput | null;
-  llm_review: OllamaReview | null;
-  feedback: AuditFeedback | null;
-}
-
-export interface AuditHistoryResponse {
-  version?: number;
-  traces: AuditTrace[];
-  feedback: Record<string, AuditFeedback>;
-  calibration: {
-    feedback_count: number;
-    approval_rate: number | null;
-    calibrated_confidence: number | null;
-    last_updated?: string | null;
-  };
+  llm_review: unknown;
+  feedback: unknown;
 }
 
 export interface RecipeIngredientDetail extends GroceryItem {
