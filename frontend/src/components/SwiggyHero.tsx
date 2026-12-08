@@ -10,9 +10,6 @@ import {
 } from "lucide-react";
 import {
   CardFridgeArt,
-  CardGroceryBasketArt,
-  FreshMealPlateArt,
-  KraftGroceryBagArt,
 } from "./SwiggyArtwork";
 
 export type NavTabId = "fridge" | "recipes" | "ideal" | "compare" | "cart" | "orders";
@@ -72,8 +69,18 @@ export function SwiggyHero({
       />
 
       {/* Swiggy-style Left Kraft Grocery Bag & Right Fresh Meal Plate */}
-      <KraftGroceryBagArt className="pointer-events-none hidden lg:block absolute -left-8 top-24 h-60 w-56 xl:h-68 xl:w-64 drop-shadow-2xl transition-transform duration-500 hover:rotate-2" />
-      <FreshMealPlateArt className="pointer-events-none hidden lg:block absolute -right-6 top-24 h-56 w-52 xl:h-64 xl:w-60 drop-shadow-2xl" />
+      <img
+        src="/images/hero_grocery_bag.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none hidden lg:block absolute -left-16 top-24 w-60 xl:-left-10 xl:w-72 -rotate-12 drop-shadow-2xl select-none"
+      />
+      <img
+        src="/images/hero_meal_plate.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none hidden lg:block absolute -right-14 top-20 w-56 xl:-right-8 xl:w-68 drop-shadow-2xl select-none"
+      />
 
       <div className="relative mx-auto max-w-6xl px-5 pt-4 pb-8 sm:px-8">
         {/* Top Navbar */}
@@ -294,7 +301,11 @@ export function SwiggyHero({
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0A6847] text-white transition-transform group-hover:translate-x-1">
                 <ArrowRight className="h-4 w-4" />
               </span>
-              <CardGroceryBasketArt className="h-20 w-24 -mb-1 -mr-1 transition-transform duration-300 group-hover:scale-105" />
+              <img
+                src="/images/card_grocery_basket.png"
+                alt="Fresh grocery basket"
+                className="h-22 w-24 -mb-2 -mr-1 object-contain transition-transform duration-300 group-hover:scale-105"
+              />
             </div>
           </button>
         </div>
