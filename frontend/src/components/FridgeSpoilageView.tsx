@@ -254,40 +254,95 @@ export function FridgeSpoilageView({
           </div>
         </div>
 
-        {/* Large Prominent Image Preview */}
-        {previewUrl ? (
-          <div className="relative overflow-hidden rounded-2xl border border-[#E6E8EC] bg-[#14171A]/95">
-            <img
-              src={previewUrl}
-              alt="Fridge preview"
-              className="h-80 w-full object-contain sm:h-96"
-            />
-            {isScanning && (
-              <div className="absolute inset-0 flex items-center justify-center bg-[#4A0B1B]/45 backdrop-blur-[1px]">
-                <div className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-xs font-extrabold text-[#7A162E] shadow-xl">
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Scanning photo &amp; detecting ingredients...
-                </div>
+        {/* Large Prominent Image Preview + Side Detected Items Panel */}
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-stretch">
+          <div className="lg:col-span-7">
+            {previewUrl ? (
+              <div className="relative h-full overflow-hidden rounded-2xl border border-[#E6E8EC] bg-[#14171A]/95">
+                <img
+                  src={previewUrl}
+                  alt="Fridge preview"
+                  className="h-80 w-full object-contain sm:h-96"
+                />
+                {isScanning && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-[#4A0B1B]/45 backdrop-blur-[1px]">
+                    <div className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-xs font-extrabold text-[#7A162E] shadow-xl">
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Scanning photo &amp; detecting ingredients...
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div
+                onClick={() => fileInputRef.current?.click()}
+                className="flex h-72 sm:h-80 cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-[#D9DCE2] bg-[#F8F9FA] text-center text-xs text-[#686B78] hover:border-[#7A162E]/40 transition"
+              >
+                <Camera className="mb-2 h-8 w-8 text-[#7A162E]/60" />
+                <p className="font-bold text-[#1A1416]">Large fridge photo preview appears here</p>
+                <p className="mt-1">Upload any fridge shelf photo to detect and add ingredients</p>
               </div>
             )}
           </div>
-        ) : (
-          <div
-            onClick={() => fileInputRef.current?.click()}
-            className="flex h-64 sm:h-72 cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-[#D9DCE2] bg-[#F8F9FA] text-center text-xs text-[#686B78] hover:border-[#7A162E]/40 transition"
-          >
-            <Camera className="mb-2 h-8 w-8 text-[#7A162E]/60" />
-            <p className="font-bold text-[#1A1416]">Large fridge photo preview appears here</p>
-            <p className="mt-1">Upload any fridge shelf photo to detect and add ingredients</p>
+
+          {/* Side Panel: Detected Items */}
+          <div className="lg:col-span-5 flex flex-col rounded-2xl border border-[#E6E8EC] bg-[#F8F9FA] p-4">
+            <div className="mb-3 flex items-center justify-between gap-2 border-b border-[#E6E8EC] pb-2.5">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#1A1416]">
+                Detected Items
+              </h3>
+              <span className="rounded-full bg-[#FFF1F2] px-2.5 py-0.5 text-[11px] font-extrabold tabular-nums text-[#7A162E]">
+                {lastScanResult ? lastScanResult.usable_items.length : items.length} items
+              </span>
+            </div>
+
+            {isScanning ? (
+              <div className="flex flex-1 flex-col items-center justify-center gap-2 py-10 text-center text-xs font-semibold text-[#686B78]">
+                <Loader2 className="h-5 w-5 animate-spin text-[#7A162E]" />
+                <span>Identifying ingredients in your photo...</span>
+              </div>
+            ) : (lastScanResult ? lastScanResult.usable_items : items).length === 0 ? (
+              <div className="flex flex-1 flex-col items-center justify-center py-10 text-center text-xs text-[#686B78]">
+                <p className="font-bold text-[#1A1416]">No items detected yet</p>
+                <p className="mt-1">
+                  Upload a fridge photo on the left and detected items will appear right here.
+                </p>
+              </div>
+            ) : (
+              <ul className="flex-1 space-y-2 overflow-y-auto max-h-72 pr-1">
+                {(lastScanResult ? lastScanResult.usable_items : items).map((det, idx) => (
+                  <li
+                    key={`${det.name}-${idx}`}
+                    className="flex items-center justify-between gap-2 rounded-xl border border-[#E6E8EC] bg-white px-3 py-2 text-xs"
+                  >
+                    <div className="min-w-0">
+                      <span className="block truncate font-extrabold capitalize text-[#1A1416]">
+                        {det.name}
+                      </span>
+                      <span className="text-[11px] font-medium text-[#686B78]">
+                        {det.quantity ? `${det.quantity} ${det.unit ?? ""}` : "Detected"}
+                        {det.category ? ` · ${det.category}` : ""}
+                      </span>
+                    </div>
+                    <span className="shrink-0 rounded-full bg-[#FFF1F2] px-2 py-0.5 text-[10px] font-extrabold tabular-nums text-[#7A162E]">
+                      {det.days_remaining}d left
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-        )}
+        </div>
 
         {lastScanResult && (
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#FFF1F2] px-4 py-3 text-xs">
-            <div className="flex flex-wrap items-center gap-3 font-semibold text-[#1A1416]">
+            <div className="flex flex-wrap items-center gap-2 font-semibold text-[#1A1416]">
               <span className="font-extrabold text-[#7A162E]">SCAN COMPLETE:</span>
               <span className="tabular-nums">
-                {lastScanResult.usable_items.length} item(s) detected &amp; added
+                {lastScanResult.usable_items.length} item(s) detected &amp; added:
+              </span>
+              <span className="font-bold capitalize text-[#7A162E]">
+                {lastScanResult.usable_items.map((u) => u.name).join(", ")}
               </span>
             </div>
             {lastScanResult.provider_warning && (
