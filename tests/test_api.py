@@ -50,7 +50,7 @@ def test_health_and_default_inventory(client: _SyncASGIClient) -> None:
     assert client.get("/api/health").json() == {"status": "ok"}
     inv = client.get("/api/grocery/inventory/default")
     assert inv.status_code == 200
-    assert len(inv.json()["inventory"]) >= 1
+    assert inv.json()["inventory"] == []
 
 
 def test_context_aware_recipes_exclude_spoiled_and_prioritize_perishables(

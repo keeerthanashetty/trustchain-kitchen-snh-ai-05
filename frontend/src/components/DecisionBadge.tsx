@@ -2,8 +2,8 @@ export function DecisionBadge({ decision }: { decision: string }) {
   const normalized = decision.toLowerCase();
   if (normalized === "approve") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF7F3] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[#0B7A5C]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#0B7A5C]" />
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF1F2] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[#7A162E]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#7A162E]" />
         Approve
       </span>
     );

@@ -1,22 +1,18 @@
 import { useState } from "react";
 import {
-  ArrowRight,
   Award,
   Clock,
   ExternalLink,
-  Loader2,
   Search,
   ShoppingCart,
   Tag,
   X,
 } from "lucide-react";
-import type { PlatformComparisonResponse, PlatformQuote } from "../types";
+import type { PlatformComparisonResponse } from "../types";
 
 interface Props {
   comparison: PlatformComparisonResponse | null;
   loading: boolean;
-  submittingPlatform: string | null;
-  onSelectPlatform: (quote: PlatformQuote) => Promise<void>;
   onRemoveListItem: (itemName: string, unit: string) => Promise<void>;
   onGoToIdeal: () => void;
 }
@@ -40,13 +36,10 @@ export function getPlatformSearchUrl(platformId: string, query: string): string 
 export function PlatformCompareView({
   comparison,
   loading,
-  submittingPlatform,
-  onSelectPlatform,
   onRemoveListItem,
   onGoToIdeal,
 }: Props) {
   const [quickQuery, setQuickQuery] = useState("beans");
-  const isLocked = submittingPlatform !== null;
   const bestPlatform = comparison?.platforms.find((p) => p.is_best_value) ?? null;
   const maxTotal =
     comparison && comparison.platforms.length > 0
@@ -70,15 +63,10 @@ export function PlatformCompareView({
         </div>
 
         {bestPlatform && comparison && comparison.item_count > 0 && (
-          <button
-            type="button"
-            disabled={isLocked}
-            onClick={() => void onSelectPlatform(bestPlatform)}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0B7A5C] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm hover:bg-[#09634A] disabled:opacity-40 transition cursor-pointer"
-          >
+          <div className="inline-flex items-center gap-2 rounded-xl bg-[#FFF1F2] px-4 py-2.5 text-sm font-extrabold text-[#7A162E]">
             <Award className="h-4 w-4" />
-            Select Cheapest ({bestPlatform.name} &middot; &#8377;{bestPlatform.total})
-          </button>
+            Cheapest: {bestPlatform.name} &middot; &#8377;{bestPlatform.total}
+          </div>
         )}
       </div>
 
@@ -103,7 +91,7 @@ export function PlatformCompareView({
               value={quickQuery}
               onChange={(e) => setQuickQuery(e.target.value)}
               placeholder="Search any grocery item (e.g. beans)..."
-              className="w-full rounded-xl border border-[#E4E6EB] bg-[#F8F9FA] py-2.5 pl-10 pr-4 text-sm font-semibold text-[#1C1E21] placeholder:text-[#8E929E] focus:border-[#0B7A5C] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E4E6EB] bg-[#F8F9FA] py-2.5 pl-10 pr-4 text-sm font-semibold text-[#1C1E21] placeholder:text-[#8E929E] focus:border-[#7A162E] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -126,7 +114,7 @@ export function PlatformCompareView({
                 }}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-bold transition ${
                   trimmedQuery
-                    ? "bg-[#111111] text-white hover:bg-[#0B7A5C]"
+                    ? "bg-[#111111] text-white hover:bg-[#7A162E]"
                     : "pointer-events-none bg-[#E4E6EB] text-[#8E929E]"
                 }`}
               >
@@ -156,7 +144,7 @@ export function PlatformCompareView({
             {basketItems.map((item) => (
               <span
                 key={`${item.name}-${item.unit ?? ""}`}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF7F3] px-3.5 py-1.5 text-xs font-bold capitalize text-[#0B7A5C]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF1F2] px-3.5 py-1.5 text-xs font-bold capitalize text-[#7A162E]"
               >
                 <button
                   type="button"
@@ -175,7 +163,7 @@ export function PlatformCompareView({
                   <button
                     type="button"
                     onClick={() => void onRemoveListItem(item.name, item.unit ?? "")}
-                    className="rounded-full p-0.5 hover:bg-[#0B7A5C] hover:text-white transition cursor-pointer"
+                    className="rounded-full p-0.5 hover:bg-[#7A162E] hover:text-white transition cursor-pointer"
                     title={`Remove ${item.name}`}
                   >
                     <X className="h-3 w-3" />
@@ -203,7 +191,7 @@ export function PlatformCompareView({
           <button
             type="button"
             onClick={onGoToIdeal}
-            className="mt-4 rounded-xl bg-[#0B7A5C] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#09634A] cursor-pointer"
+            className="mt-4 rounded-xl bg-[#7A162E] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#5E1023] cursor-pointer"
           >
             Go to Weekly Plan
           </button>
@@ -211,13 +199,11 @@ export function PlatformCompareView({
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {comparison.platforms.map((quote) => {
-            const isThisSubmitting = submittingPlatform === quote.platform_id;
-
             return (
               <div
                 key={quote.platform_id}
-                className={`relative flex flex-col justify-between overflow-hidden rounded-[28px] bg-white p-6 shadow-[0_4px_24px_rgba(0,0,0,0.05)] transition hover:-translate-y-0.5 ${
-                  quote.is_best_value ? "ring-2 ring-[#0B7A5C]" : ""
+                className={`relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#E6E8EC] bg-white p-6 shadow-[0_2px_16px_rgba(0,0,0,0.03)] transition hover:-translate-y-0.5 ${
+                  quote.is_best_value ? "ring-2 ring-[#7A162E]" : ""
                 }`}
               >
                 <div className="space-y-4">
@@ -227,13 +213,13 @@ export function PlatformCompareView({
                       <p className="text-xs font-medium text-[#686B78]">{quote.tagline}</p>
                     </div>
                     <span className="inline-flex items-center gap-1 rounded-full bg-[#F4F5F7] px-2.5 py-1 text-xs font-bold tabular-nums text-[#1C1E21]">
-                      <Clock className="h-3 w-3 text-[#0B7A5C]" />
+                      <Clock className="h-3 w-3 text-[#7A162E]" />
                       {quote.eta_minutes}m
                     </span>
                   </div>
 
                   {quote.is_best_value && (
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF7F3] px-3 py-1 text-xs font-extrabold text-[#0B7A5C]">
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF1F2] px-3 py-1 text-xs font-extrabold text-[#7A162E]">
                       <Award className="h-3.5 w-3.5" />
                       BEST VALUE{bestSavings > 0 ? ` · SAVE ₹${bestSavings}` : ""}
                     </div>
@@ -253,7 +239,7 @@ export function PlatformCompareView({
                       <span>&#8377;{quote.handling_fee}</span>
                     </div>
                     {quote.coupon_code && quote.coupon_discount > 0 && (
-                      <div className="flex justify-between font-extrabold text-[#0B7A5C]">
+                      <div className="flex justify-between font-extrabold text-[#7A162E]">
                         <span className="inline-flex items-center gap-1">
                           <Tag className="h-3 w-3" />
                           {quote.coupon_code}
@@ -281,7 +267,7 @@ export function PlatformCompareView({
                             href={getPlatformSearchUrl(quote.platform_id, item.name)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 capitalize text-[#1C1E21] hover:text-[#0B7A5C] hover:underline"
+                            className="inline-flex items-center gap-1 capitalize text-[#1C1E21] hover:text-[#7A162E] hover:underline"
                           >
                             <span>{item.name}</span>
                             <ExternalLink className="h-3 w-3 text-[#8E929E]" />
@@ -295,35 +281,23 @@ export function PlatformCompareView({
                   </div>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#F2F3F5] pt-4">
-                  <button
-                    type="button"
-                    disabled={isLocked}
-                    onClick={() => void onSelectPlatform(quote)}
-                    className={`flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold text-white transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 ${
+                <div className="mt-6 border-t border-[#F2F3F5] pt-4">
+                  <a
+                    href={getPlatformSearchUrl(
+                      quote.platform_id,
+                      quote.items[0]?.name ?? quickQuery
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold text-white transition ${
                       quote.is_best_value
-                        ? "bg-[#0B7A5C] hover:bg-[#09634A]"
-                        : "bg-[#111111] hover:bg-[#2A2D32]"
+                        ? "bg-[#7A162E] hover:bg-[#5E1023]"
+                        : "bg-[#1A1416] hover:bg-[#33272B]"
                     }`}
                   >
-                    {isThisSubmitting ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        Creating Cart...
-                      </>
-                    ) : (
-                      `Select ${quote.name}`
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={isLocked}
-                    onClick={() => void onSelectPlatform(quote)}
-                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B7A5C] text-white hover:bg-[#09634A] disabled:opacity-40 transition cursor-pointer"
-                    aria-label={`Select ${quote.name}`}
-                  >
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
+                    <span>Open {quote.name}</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
                 </div>
               </div>
             );

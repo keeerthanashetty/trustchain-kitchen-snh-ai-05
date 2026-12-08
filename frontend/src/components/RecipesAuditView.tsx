@@ -1,17 +1,15 @@
 import { useState } from "react";
-import { ArrowRight, Check, ChevronDown, ChevronUp, Clock, Flame, ListPlus, Users } from "lucide-react";
-import type { GroceryItem, KitchenInput, RecipeRecommendation } from "../types";
+import { Check, ChevronDown, ChevronUp, Clock, Flame, ListPlus, Users } from "lucide-react";
+import type { GroceryItem, RecipeRecommendation } from "../types";
 import { DecisionBadge } from "./DecisionBadge";
 
 interface Props {
   recommendations: RecipeRecommendation[];
-  onCreateCartFromRecipe: (input: KitchenInput) => Promise<void>;
   onSendMissingToWeeklyList: (items: GroceryItem[], sourceLabel: string) => Promise<void>;
 }
 
 export function RecipesAuditView({
   recommendations,
-  onCreateCartFromRecipe,
   onSendMissingToWeeklyList,
 }: Props) {
   const [sentRecipeId, setSentRecipeId] = useState<string | null>(null);
@@ -31,8 +29,8 @@ export function RecipesAuditView({
           <h2 className="text-2xl font-extrabold tracking-tight text-[#1C1E21]">
             Recipes From Your Fridge
           </h2>
-          <p className="mt-1 text-sm font-medium text-[#686B78]">
-            Prioritized around your fresh ingredients (spoiled items excluded), with exact quantities and cooking steps.
+                  <p className="mt-1 text-sm font-medium text-[#686B78]">
+            Prioritized around your fridge ingredients, with exact quantities and cooking steps.
           </p>
         </div>
       </div>
@@ -57,7 +55,7 @@ export function RecipesAuditView({
                   <div className="flex items-start justify-between gap-4">
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full bg-[#EBF7F3] px-2.5 py-0.5 text-[11px] font-bold text-[#0B7A5C] tabular-nums">
+                        <span className="rounded-full bg-[#FFF1F2] px-2.5 py-0.5 text-[11px] font-bold text-[#7A162E] tabular-nums">
                           {rec.match_percent}% in fridge
                         </span>
                         <DecisionBadge decision={rec.audit_summary.decision} />
@@ -77,15 +75,15 @@ export function RecipesAuditView({
                   {/* Time, Servings & Perishable Rescue */}
                   <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#4A4E5A] tabular-nums">
                     <span className="inline-flex items-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5 text-[#0B7A5C]" />
+                      <Clock className="h-3.5 w-3.5 text-[#7A162E]" />
                       {rec.prep_minutes}m prep &middot; {rec.cook_minutes}m cook
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <Users className="h-3.5 w-3.5 text-[#0B7A5C]" />
+                      <Users className="h-3.5 w-3.5 text-[#7A162E]" />
                       {rec.servings} serving{rec.servings === 1 ? "" : "s"}
                     </span>
                     {rec.perishable_used.length > 0 && (
-                      <span className="inline-flex items-center gap-1 text-[#0B7A5C]">
+                      <span className="inline-flex items-center gap-1 text-[#7A162E]">
                         <Flame className="h-3.5 w-3.5" />
                         Uses {rec.perishable_used.join(", ")}
                       </span>
@@ -141,7 +139,7 @@ export function RecipesAuditView({
                         >
                           <div className="flex items-center gap-2 min-w-0">
                             {ing.in_fridge ? (
-                              <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#EBF7F3] text-[#0B7A5C]">
+                              <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#FFF1F2] text-[#7A162E]">
                                 <Check className="h-3 w-3" />
                               </span>
                             ) : (
@@ -151,7 +149,7 @@ export function RecipesAuditView({
                               {ing.name}
                             </span>
                             {!ing.in_fridge && ing.healthy_swap && (
-                              <span className="text-[11px] font-medium text-[#0B7A5C]">
+                              <span className="text-[11px] font-medium text-[#7A162E]">
                                 (swap: {ing.healthy_swap})
                               </span>
                             )}
@@ -163,7 +161,7 @@ export function RecipesAuditView({
                             <span
                               className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                                 ing.in_fridge
-                                  ? "bg-[#EBF7F3] text-[#0B7A5C]"
+                                  ? "bg-[#FFF1F2] text-[#7A162E]"
                                   : "bg-[#FEF3C7] text-[#92400E]"
                               }`}
                             >
@@ -193,7 +191,7 @@ export function RecipesAuditView({
                       <ol className="space-y-2.5 border-t border-[#E6E8EC] bg-white px-4 py-3.5 text-xs leading-relaxed text-[#374151] rounded-b-2xl">
                         {rec.instructions.map((step, stepIdx) => (
                           <li key={stepIdx} className="flex gap-2.5">
-                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0B7A5C] text-[10px] font-bold text-white tabular-nums">
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#7A162E] text-[10px] font-bold text-white tabular-nums">
                               {stepIdx + 1}
                             </span>
                             <span>{step}</span>
@@ -210,7 +208,7 @@ export function RecipesAuditView({
                     <button
                       type="button"
                       onClick={() => void handleSendMissing(rec)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B7A5C] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#09634A] transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#7A162E] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#5E1023] transition cursor-pointer"
                     >
                       <ListPlus className="h-3.5 w-3.5" />
                       {isSent
@@ -218,20 +216,9 @@ export function RecipesAuditView({
                         : `Add ${rec.missing_ingredients.length} Missing to Shopping List`}
                     </button>
                   ) : (
-                    <span className="text-xs font-bold text-[#0B7A5C]">
+                    <span className="text-xs font-bold text-[#7A162E]">
                       All ingredients ready in your fridge
                     </span>
-                  )}
-
-                  {rec.missing_ingredients.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => void onCreateCartFromRecipe(rec.kitchen_input)}
-                      className="ml-auto inline-flex items-center gap-1.5 rounded-xl bg-[#111111] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#2A2D32] transition cursor-pointer"
-                    >
-                      Order Missing
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
                   )}
                 </div>
               </article>

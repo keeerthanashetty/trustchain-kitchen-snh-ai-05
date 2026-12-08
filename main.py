@@ -168,14 +168,9 @@ def _now_iso() -> str:
 
 
 def _default_state() -> dict[str, Any]:
-    try:
-        sample = json.loads(SAMPLE_PATH.read_text(encoding="utf-8"))
-        starter_inventory = sample["detected_ingredients"]
-    except (OSError, json.JSONDecodeError, KeyError, TypeError) as exc:
-        raise RuntimeError(f"Could not initialize grocery inventory from {SAMPLE_PATH}: {exc}") from exc
     return {
         "version": 1,
-        "inventory": {"default": starter_inventory},
+        "inventory": {"default": []},
         "spoiled_inventory": {},
         "ideal_inventory": {},
         "weekly_lists": {},
@@ -1076,7 +1071,16 @@ async def scan_fridge_image(
     replacement_shopping_list: dict[str, Any] | None = None
     with _DATA_LOCK:
         state = _read_state_unlocked()
-        state["inventory"][household_id] = usable_items
+        existing_items = state["inventory"].get(household_id, [])
+        merged_inventory: list[dict[str, Any]] = []
+        seen_names: set[str] = set()
+        for entry in [*existing_items, *usable_items]:
+            key = str(entry.get("name", "")).strip().casefold()
+            if not key or key in seen_names:
+                continue
+            seen_names.add(key)
+            merged_inventory.append(entry)
+        state["inventory"][household_id] = merged_inventory
         state.setdefault("spoiled_inventory", {})[household_id] = spoiled_items
 
         if auto_reconcile_spoiled and spoiled_items:

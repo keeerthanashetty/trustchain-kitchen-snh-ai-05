@@ -71,7 +71,7 @@ export function IdealInventoryView({
           type="button"
           disabled={isGenerating || idealItems.length === 0}
           onClick={() => void onGenerateShoppingList()}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#0B7A5C] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm hover:bg-[#09634A] disabled:opacity-40 transition cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#7A162E] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm hover:bg-[#5E1023] disabled:opacity-40 transition cursor-pointer"
         >
           {isGenerating ? "Generating..." : "Generate Shopping List"}
           <ArrowRight className="h-4 w-4" />
@@ -90,28 +90,28 @@ export function IdealInventoryView({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Item name (e.g. beans, sour cream, eggs)"
-            className="sm:col-span-4 rounded-xl border border-[#E4E6EB] bg-[#F8F9FA] px-3.5 py-2.5 text-sm font-medium text-[#1C1E21] placeholder:text-[#8E929E] focus:border-[#0B7A5C] focus:bg-white focus:outline-none"
+            className="sm:col-span-4 rounded-xl border border-[#E4E6EB] bg-[#F8F9FA] px-3.5 py-2.5 text-sm font-medium text-[#1C1E21] placeholder:text-[#8E929E] focus:border-[#7A162E] focus:bg-white focus:outline-none"
           />
           <input
             type="text"
             value={quantity}
             onChange={(e) => setQuantity(e.target.value)}
             placeholder="Qty"
-            className="sm:col-span-2 rounded-xl border border-[#E4E6EB] bg-[#F8F9FA] px-3.5 py-2.5 text-sm font-medium text-[#1C1E21] placeholder:text-[#8E929E] focus:border-[#0B7A5C] focus:bg-white focus:outline-none"
+            className="sm:col-span-2 rounded-xl border border-[#E4E6EB] bg-[#F8F9FA] px-3.5 py-2.5 text-sm font-medium text-[#1C1E21] placeholder:text-[#8E929E] focus:border-[#7A162E] focus:bg-white focus:outline-none"
           />
           <input
             type="text"
             value={unit}
             onChange={(e) => setUnit(e.target.value)}
             placeholder="Unit (g, L, tbsp)"
-            className="sm:col-span-2 rounded-xl border border-[#E4E6EB] bg-[#F8F9FA] px-3.5 py-2.5 text-sm font-medium text-[#1C1E21] placeholder:text-[#8E929E] focus:border-[#0B7A5C] focus:bg-white focus:outline-none"
+            className="sm:col-span-2 rounded-xl border border-[#E4E6EB] bg-[#F8F9FA] px-3.5 py-2.5 text-sm font-medium text-[#1C1E21] placeholder:text-[#8E929E] focus:border-[#7A162E] focus:bg-white focus:outline-none"
           />
           <input
             type="text"
             value={healthySwap}
             onChange={(e) => setHealthySwap(e.target.value)}
             placeholder="Healthy swap"
-            className="sm:col-span-2 rounded-xl border border-[#E4E6EB] bg-[#F8F9FA] px-3.5 py-2.5 text-sm font-medium text-[#1C1E21] placeholder:text-[#8E929E] focus:border-[#0B7A5C] focus:bg-white focus:outline-none"
+            className="sm:col-span-2 rounded-xl border border-[#E4E6EB] bg-[#F8F9FA] px-3.5 py-2.5 text-sm font-medium text-[#1C1E21] placeholder:text-[#8E929E] focus:border-[#7A162E] focus:bg-white focus:outline-none"
           />
           <button
             type="submit"
@@ -130,7 +130,7 @@ export function IdealInventoryView({
               key={preset.name}
               type="button"
               onClick={() => void onAddItem(preset)}
-              className="rounded-full bg-[#EBF7F3] px-3 py-1 font-bold capitalize text-[#0B7A5C] hover:bg-[#D5EFE6] transition cursor-pointer"
+              className="rounded-full bg-[#FFF1F2] px-3 py-1 font-bold capitalize text-[#7A162E] hover:bg-[#FFE4E6] transition cursor-pointer"
             >
               + {preset.name}
             </button>
@@ -162,7 +162,7 @@ export function IdealInventoryView({
                       </span>
                     )}
                     {item.healthy_swap && (
-                      <span className="ml-2 rounded-full bg-[#EBF7F3] px-2 py-0.5 text-[11px] font-bold text-[#0B7A5C]">
+                      <span className="ml-2 rounded-full bg-[#FFF1F2] px-2 py-0.5 text-[11px] font-bold text-[#7A162E]">
                         Swap: {item.healthy_swap}
                       </span>
                     )}
@@ -199,9 +199,9 @@ export function IdealInventoryView({
                     {comparison.risk_score}/100
                   </p>
                 </div>
-                <div className="rounded-2xl bg-[#EBF7F3] p-4">
-                  <span className="font-bold uppercase text-[#0B7A5C]">Missing Items</span>
-                  <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#0B7A5C]">
+                <div className="rounded-2xl bg-[#FFF1F2] p-4">
+                  <span className="font-bold uppercase text-[#7A162E]">Missing Items</span>
+                  <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#7A162E]">
                     {comparison.missing_items.length}
                   </p>
                 </div>
@@ -216,7 +216,7 @@ export function IdealInventoryView({
                     {comparison.missing_items.map((item) => (
                       <span
                         key={item.name}
-                        className="rounded-full bg-[#EBF7F3] px-3 py-1 text-xs font-bold capitalize text-[#0B7A5C]"
+                        className="rounded-full bg-[#FFF1F2] px-3 py-1 text-xs font-bold capitalize text-[#7A162E]"
                       >
                         {item.name}
                         {item.quantity ? ` (${item.quantity} ${item.unit ?? ""})` : ""}
@@ -225,7 +225,7 @@ export function IdealInventoryView({
                   </div>
                 </div>
               ) : (
-                <p className="rounded-2xl bg-[#EBF7F3] px-4 py-3 text-xs font-bold text-[#0B7A5C]">
+                <p className="rounded-2xl bg-[#FFF1F2] px-4 py-3 text-xs font-bold text-[#7A162E]">
                   Your fridge currently covers every configured weekly staple.
                 </p>
               )}

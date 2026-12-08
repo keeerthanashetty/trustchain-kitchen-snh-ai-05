@@ -12,13 +12,13 @@ const TOUR_STEPS: TourStep[] = [
     target: "fridge",
     title: "1. Fridge & Scanner",
     description:
-      "Upload or drop a photo of your fridge. Fresh items sync here, and any rotten produce is flagged and auto-added to your shopping list.",
+      "Upload or drop a photo of your fridge to automatically scan, detect, and add your available ingredients.",
   },
   {
     target: "recipes",
     title: "2. Recipes",
     description:
-      "Get meal ideas built from your fresh stock with exact ingredient amounts, macros, and step-by-step cooking instructions.",
+      "Get meal ideas built from your fridge stock with exact ingredient amounts, macros, and step-by-step cooking instructions.",
   },
   {
     target: "ideal",
@@ -30,19 +30,7 @@ const TOUR_STEPS: TourStep[] = [
     target: "compare",
     title: "4. Compare & App Search",
     description:
-      "Compare unified shopping list totals across Blinkit, Zepto, and Swiggy Instamart—or search any item directly inside those apps.",
-  },
-  {
-    target: "cart",
-    title: "5. My Cart",
-    description:
-      "Review your staged basket and approve or reject the order before it gets logged.",
-  },
-  {
-    target: "orders",
-    title: "6. Orders",
-    description:
-      "View all your approved grocery orders and their itemized history in one place.",
+      "Compare unified shopping list totals across Blinkit, Zepto, and Swiggy Instamart—or open any item directly inside those apps.",
   },
 ];
 
@@ -117,12 +105,12 @@ export function TutorialOverlay({ isOpen, onClose }: Props) {
           className="absolute -top-3.5 -translate-x-1/2 text-white drop-shadow-sm"
         >
           <svg width="26" height="16" viewBox="0 0 26 16" fill="none">
-            <path d="M13 0L26 16H0L13 0Z" fill="#0B7A5C" />
+            <path d="M13 0L26 16H0L13 0Z" fill="#7A162E" />
           </svg>
         </div>
 
         <div className="flex items-start justify-between gap-2">
-          <span className="rounded-full bg-[#EBF7F3] px-2.5 py-0.5 text-[11px] font-bold text-[#0B7A5C] tabular-nums">
+          <span className="rounded-full bg-[#FFF1F2] px-2.5 py-0.5 text-[11px] font-bold text-[#7A162E] tabular-nums">
             Quick Tour &middot; {stepIndex + 1}/{TOUR_STEPS.length}
           </span>
           <button
@@ -160,7 +148,7 @@ export function TutorialOverlay({ isOpen, onClose }: Props) {
             <button
               type="button"
               onClick={() => (isLast ? onClose() : setStepIndex((i) => i + 1))}
-              className="inline-flex items-center gap-1 rounded-lg bg-[#0B7A5C] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#09634A] cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg bg-[#7A162E] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#5E1023] cursor-pointer"
             >
               {isLast ? "Got it" : "Next"}
               {!isLast && <ArrowRight className="h-3.5 w-3.5" />}

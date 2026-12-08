@@ -112,10 +112,10 @@ export function CardFridgeArt({ className = "" }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      <rect x="18" y="8" width="60" height="80" rx="14" fill="#D1FAE5" stroke="#0A6847" strokeWidth="3" />
-      <line x1="18" y1="36" x2="78" y2="36" stroke="#0A6847" strokeWidth="3" />
-      <rect x="64" y="18" width="4" height="11" rx="2" fill="#0A6847" />
-      <rect x="64" y="45" width="4" height="18" rx="2" fill="#0A6847" />
+      <rect x="18" y="8" width="60" height="80" rx="14" fill="#FFE4E6" stroke="#7A162E" strokeWidth="3" />
+      <line x1="18" y1="36" x2="78" y2="36" stroke="#7A162E" strokeWidth="3" />
+      <rect x="64" y="18" width="4" height="11" rx="2" fill="#7A162E" />
+      <rect x="64" y="45" width="4" height="18" rx="2" fill="#7A162E" />
       {/* Cute produce inside peek */}
       <circle cx="36" cy="58" r="7" fill="#22C55E" />
       <circle cx="48" cy="60" r="6" fill="#EF4444" />

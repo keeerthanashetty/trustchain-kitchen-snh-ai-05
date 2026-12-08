@@ -6,22 +6,17 @@ import {
   MapPin,
   Search,
   ShieldCheck,
-  ShoppingBag,
 } from "lucide-react";
-import {
-  CardFridgeArt,
-} from "./SwiggyArtwork";
+import { CardFridgeArt } from "./SwiggyArtwork";
 
-export type NavTabId = "fridge" | "recipes" | "ideal" | "compare" | "cart" | "orders";
+export type NavTabId = "fridge" | "recipes" | "ideal" | "compare";
 
 interface SwiggyHeroProps {
   activeTab: NavTabId;
   householdId: string;
   freshCount: number;
-  spoiledCount: number;
   recipeCount: number;
   compareItemCount: number;
-  cartBadgeCount: number;
   onSelectTab: (tab: NavTabId) => void;
   onChangeHousehold: (id: string) => void;
   onOpenGuide: () => void;
@@ -32,10 +27,8 @@ export function SwiggyHero({
   activeTab,
   householdId,
   freshCount,
-  spoiledCount,
   recipeCount,
   compareItemCount,
-  cartBadgeCount,
   onSelectTab,
   onChangeHousehold,
   onOpenGuide,
@@ -44,11 +37,10 @@ export function SwiggyHero({
   const [searchValue, setSearchValue] = useState("");
 
   const navItems: Array<{ id: NavTabId; label: string; badge?: number }> = [
-    { id: "fridge", label: "Fridge", badge: spoiledCount > 0 ? spoiledCount : undefined },
+    { id: "fridge", label: "Fridge", badge: freshCount > 0 ? freshCount : undefined },
     { id: "recipes", label: "Recipes" },
     { id: "ideal", label: "Weekly Plan" },
     { id: "compare", label: "Compare", badge: compareItemCount > 0 ? compareItemCount : undefined },
-    { id: "orders", label: "Orders" },
   ];
 
   const handleSearchSubmit = (e: FormEvent) => {
@@ -57,11 +49,10 @@ export function SwiggyHero({
   };
 
   return (
-    <header className="relative overflow-hidden bg-gradient-to-b from-[#064E3B] via-[#0A6847] to-[#0D7A54] text-white">
-      {/* Subtle decorative radial glow */}
+    <header className="relative overflow-hidden bg-gradient-to-b from-[#4A0B1B] via-[#6B1228] to-[#831834] text-white">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-16 h-72 w-72 rounded-full bg-[#34D399]/10 blur-3xl"
+        className="pointer-events-none absolute -left-24 top-16 h-72 w-72 rounded-full bg-[#FDA4AF]/15 blur-3xl"
       />
       <div
         aria-hidden="true"
@@ -90,14 +81,14 @@ export function SwiggyHero({
             onClick={() => onSelectTab("fridge")}
             className="flex items-center gap-2.5 text-left cursor-pointer"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#0A6847] shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#7A162E] shadow-sm">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
               <span className="font-display block text-xl font-extrabold leading-none tracking-tight text-white">
                 TrustChain
               </span>
-              <span className="text-[11px] font-medium text-emerald-100/85">
+              <span className="text-[11px] font-medium text-rose-100/85">
                 Kitchen &amp; Groceries
               </span>
             </div>
@@ -114,8 +105,8 @@ export function SwiggyHero({
                   onClick={() => onSelectTab(tab.id)}
                   className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                     isActive
-                      ? "bg-white text-[#064E3B] shadow-sm"
-                      : "text-emerald-50/90 hover:bg-white/10 hover:text-white"
+                      ? "bg-white text-[#6B1228] shadow-sm"
+                      : "text-rose-50/90 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <span>{tab.label}</span>
@@ -123,9 +114,7 @@ export function SwiggyHero({
                     <span
                       className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums ${
                         isActive
-                          ? "bg-[#0A6847] text-white"
-                          : tab.id === "fridge"
-                          ? "bg-[#FEE2E2] text-[#DC2626]"
+                          ? "bg-[#7A162E] text-white"
                           : "bg-white/20 text-white"
                       }`}
                     >
@@ -141,30 +130,11 @@ export function SwiggyHero({
             <button
               type="button"
               onClick={onOpenGuide}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-xs font-bold text-white backdrop-blur-xs hover:bg-white/20 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-bold text-white backdrop-blur-xs hover:bg-white/20 transition cursor-pointer"
               title="Open walkthrough guide"
             >
               <HelpCircle className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Guide</span>
-            </button>
-
-            <button
-              data-tour-tab="cart"
-              type="button"
-              onClick={() => onSelectTab("cart")}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-extrabold transition cursor-pointer ${
-                activeTab === "cart"
-                  ? "bg-white text-[#064E3B] shadow-md"
-                  : "bg-[#111418] text-white hover:bg-[#1E232A] shadow-sm"
-              }`}
-            >
-              <ShoppingBag className="h-3.5 w-3.5" />
-              <span>My Cart</span>
-              {cartBadgeCount > 0 && (
-                <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#10B981] px-1 text-[10px] font-extrabold tabular-nums text-white">
-                  {cartBadgeCount}
-                </span>
-              )}
+              <span>Guide</span>
             </button>
           </div>
         </div>
@@ -177,18 +147,18 @@ export function SwiggyHero({
             Cook smarter. Restock in minutes.
           </h1>
 
-          {/* Dual Pill Bar (Swiggy-style Location + Search) */}
+          {/* Dual Pill Bar */}
           <form
             onSubmit={handleSearchSubmit}
             className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
-            <div className="relative flex items-center rounded-2xl bg-white px-4 py-3 text-[#14171A] shadow-lg sm:w-60">
-              <MapPin className="mr-2.5 h-4 w-4 shrink-0 text-[#0A6847]" />
+            <div className="relative flex items-center rounded-2xl bg-white px-4 py-3 text-[#1A1416] shadow-lg sm:w-60">
+              <MapPin className="mr-2.5 h-4 w-4 shrink-0 text-[#7A162E]" />
               <select
                 aria-label="Select household"
                 value={householdId}
                 onChange={(e) => onChangeHousehold(e.target.value)}
-                className="w-full appearance-none bg-transparent pr-6 text-xs font-bold text-[#14171A] focus:outline-none cursor-pointer"
+                className="w-full appearance-none bg-transparent pr-6 text-xs font-bold text-[#1A1416] focus:outline-none cursor-pointer"
               >
                 <option value="default">Home Pantry (default)</option>
                 <option value="family-demo">Family Demo</option>
@@ -196,18 +166,18 @@ export function SwiggyHero({
               <ChevronDown className="pointer-events-none absolute right-3.5 h-4 w-4 text-[#686B78]" />
             </div>
 
-            <div className="relative flex flex-1 items-center rounded-2xl bg-white px-4 py-3 text-[#14171A] shadow-lg">
+            <div className="relative flex flex-1 items-center rounded-2xl bg-white px-4 py-3 text-[#1A1416] shadow-lg">
               <input
                 type="text"
                 value={searchValue}
                 onChange={(e) => setSearchValue(e.target.value)}
                 placeholder="Search for groceries, fridge items, or recipes..."
-                className="w-full bg-transparent pr-8 text-xs font-semibold text-[#14171A] placeholder:text-[#7E828E] focus:outline-none"
+                className="w-full bg-transparent pr-8 text-xs font-semibold text-[#1A1416] placeholder:text-[#7E828E] focus:outline-none"
               />
               <button
                 type="submit"
                 aria-label="Search groceries"
-                className="absolute right-3.5 rounded-lg p-1 text-[#686B78] hover:text-[#0A6847] cursor-pointer"
+                className="absolute right-3.5 rounded-lg p-1 text-[#686B78] hover:text-[#7A162E] cursor-pointer"
               >
                 <Search className="h-4 w-4" />
               </button>
@@ -215,13 +185,13 @@ export function SwiggyHero({
           </form>
         </div>
 
-        {/* 3 Crisp White Elevated Feature Cards (Swiggy 3-card row) */}
+        {/* 3 Crisp White Elevated Feature Cards */}
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
           {/* Card 1: Fridge Scanner */}
           <button
             type="button"
             onClick={() => onSelectTab("fridge")}
-            className={`group relative flex min-h-[172px] flex-col justify-between overflow-hidden rounded-[26px] bg-white p-5 text-left text-[#14171A] shadow-xl transition-all duration-200 hover:-translate-y-1 cursor-pointer ${
+            className={`group relative flex min-h-[172px] flex-col justify-between overflow-hidden rounded-[26px] bg-white p-5 text-left text-[#1A1416] shadow-xl transition-all duration-200 hover:-translate-y-1 cursor-pointer ${
               activeTab === "fridge" ? "ring-3 ring-[#FBBF24]" : ""
             }`}
           >
@@ -230,15 +200,15 @@ export function SwiggyHero({
                 FRIDGE SCANNER
               </h2>
               <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-[#686B78]">
-                AI SHELF &amp; SPOILAGE CHECK
+                UPLOAD PHOTO &amp; DETECT ITEMS
               </p>
-              <span className="mt-2.5 inline-block rounded-full bg-[#ECFDF5] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-[#065F46]">
-                {freshCount} FRESH {spoiledCount > 0 ? `· ${spoiledCount} SPOILED` : "· SYNCED"}
+              <span className="mt-2.5 inline-block rounded-full bg-[#FFF1F2] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-[#7A162E]">
+                {freshCount > 0 ? `${freshCount} ITEMS IN FRIDGE` : "READY TO SCAN"}
               </span>
             </div>
 
             <div className="mt-4 flex items-end justify-between">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0A6847] text-white transition-transform group-hover:translate-x-1">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#7A162E] text-white transition-transform group-hover:translate-x-1">
                 <ArrowRight className="h-4 w-4" />
               </span>
               <CardFridgeArt className="h-20 w-20 -mb-1 -mr-1 transition-transform duration-300 group-hover:scale-105" />
@@ -249,7 +219,7 @@ export function SwiggyHero({
           <button
             type="button"
             onClick={() => onSelectTab("recipes")}
-            className={`group relative flex min-h-[172px] flex-col justify-between overflow-hidden rounded-[26px] bg-white p-5 text-left text-[#14171A] shadow-xl transition-all duration-200 hover:-translate-y-1 cursor-pointer ${
+            className={`group relative flex min-h-[172px] flex-col justify-between overflow-hidden rounded-[26px] bg-white p-5 text-left text-[#1A1416] shadow-xl transition-all duration-200 hover:-translate-y-1 cursor-pointer ${
               activeTab === "recipes" ? "ring-3 ring-[#FBBF24]" : ""
             }`}
           >
@@ -266,13 +236,13 @@ export function SwiggyHero({
             </div>
 
             <div className="mt-4 flex items-end justify-between">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0A6847] text-white transition-transform group-hover:translate-x-1">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#7A162E] text-white transition-transform group-hover:translate-x-1">
                 <ArrowRight className="h-4 w-4" />
               </span>
               <img
                 src="/images/meal_bowl.jpg"
                 alt="Fresh meal bowl"
-                className="h-20 w-20 -mb-1 -mr-1 rounded-full object-cover ring-4 ring-[#FEF3C7] shadow-md transition-transform duration-300 group-hover:scale-105"
+                className="h-20 w-20 -mb-1 -mr-1 rounded-full object-cover ring-4 ring-[#FFE4E6] shadow-md transition-transform duration-300 group-hover:scale-105"
               />
             </div>
           </button>
@@ -281,7 +251,7 @@ export function SwiggyHero({
           <button
             type="button"
             onClick={() => onSelectTab("compare")}
-            className={`group relative flex min-h-[172px] flex-col justify-between overflow-hidden rounded-[26px] bg-white p-5 text-left text-[#14171A] shadow-xl transition-all duration-200 hover:-translate-y-1 cursor-pointer ${
+            className={`group relative flex min-h-[172px] flex-col justify-between overflow-hidden rounded-[26px] bg-white p-5 text-left text-[#1A1416] shadow-xl transition-all duration-200 hover:-translate-y-1 cursor-pointer ${
               activeTab === "compare" ? "ring-3 ring-[#FBBF24]" : ""
             }`}
           >
@@ -292,13 +262,13 @@ export function SwiggyHero({
               <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-[#686B78]">
                 BLINKIT · ZEPTO · INSTAMART
               </p>
-              <span className="mt-2.5 inline-block rounded-full bg-[#ECFDF5] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-[#065F46]">
+              <span className="mt-2.5 inline-block rounded-full bg-[#FFF1F2] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-[#7A162E]">
                 {compareItemCount > 0 ? `${compareItemCount} ITEMS TO RESTOCK` : "BEST BASKET PRICE"}
               </span>
             </div>
 
             <div className="mt-4 flex items-end justify-between">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0A6847] text-white transition-transform group-hover:translate-x-1">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#7A162E] text-white transition-transform group-hover:translate-x-1">
                 <ArrowRight className="h-4 w-4" />
               </span>
               <img
