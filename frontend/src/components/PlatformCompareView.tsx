@@ -79,7 +79,7 @@ export function PlatformCompareView({
             Compare &amp; Open in Grocery Apps
           </h2>
           <p className="mt-1 text-sm font-medium text-[#686B78]">
-            Estimated basket comparison plus direct search deep-links into Blinkit, Zepto, Swiggy Instamart, and Zomato.
+            Estimated basket comparison plus direct search deep-links into Blinkit, Zepto, and Swiggy Instamart.
           </p>
         </div>
 
@@ -99,7 +99,7 @@ export function PlatformCompareView({
               Direct App Search
             </h3>
             <p className="text-xs font-medium text-[#686B78]">
-              Search missing items one by one below, or type any grocery item to open it directly in Blinkit, Zepto, Instamart, or Zomato.
+              Search missing items one by one below, or type any grocery item to open it directly in Blinkit, Zepto, or Swiggy Instamart.
             </p>
           </div>
         </div>
@@ -173,7 +173,6 @@ export function PlatformCompareView({
                 { id: "instamart", label: "Swiggy Instamart" },
                 { id: "blinkit", label: "Blinkit" },
                 { id: "zepto", label: "Zepto" },
-                { id: "zomato", label: "Zomato" },
               ] as const
             ).map((store) => (
               <a
