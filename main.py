@@ -41,8 +41,17 @@ APP_DIR = Path(__file__).resolve().parent
 load_dotenv(APP_DIR / ".env")
 STATIC_DIR = APP_DIR / "static"
 SAMPLE_PATH = APP_DIR / "sample_input.json"
-DATA_PATH = Path(os.environ.get("TRUSTCHAIN_GROCERY_DATA", APP_DIR / "grocery_data.json"))
-HISTORY_PATH = APP_DIR / "audit_history.json"
+_IS_VERCEL = bool(os.environ.get("VERCEL"))
+_RUNTIME_DIR = Path(tempfile.gettempdir()) if _IS_VERCEL else APP_DIR
+DATA_PATH = Path(os.environ.get("TRUSTCHAIN_GROCERY_DATA", _RUNTIME_DIR / "grocery_data.json"))
+HISTORY_PATH = Path(os.environ.get("TRUSTCHAIN_AUDIT_HISTORY", _RUNTIME_DIR / "audit_history.json"))
+if _IS_VERCEL and not HISTORY_PATH.exists():
+    _bundled_history = APP_DIR / "audit_history.json"
+    if _bundled_history.exists():
+        try:
+            HISTORY_PATH.write_text(_bundled_history.read_text(encoding="utf-8"), encoding="utf-8")
+        except OSError:
+            pass
 _DATA_LOCK = threading.RLock()
 
 app = FastAPI(title="TrustChain Smart Grocery API", version="1.0.0")
