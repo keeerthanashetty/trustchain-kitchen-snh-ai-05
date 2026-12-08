@@ -1,4 +1,7 @@
 import type {
+  AuditCalibration,
+  AuditHistoryResponse,
+  AuditTrace,
   Cart,
   GroceryItem,
   IdealComparisonResponse,
@@ -168,5 +171,23 @@ export const api = {
   getOrders: (householdId: string) =>
     requestJson<{ household_id: string; orders: Order[] }>(
       `/api/grocery/orders/${encodeURIComponent(householdId)}`
+    ),
+
+  getAuditHistory: () =>
+    requestJson<AuditHistoryResponse>("/api/audit/history"),
+
+  runAudit: (input: KitchenInput) =>
+    requestJson<AuditTrace>("/api/audit", {
+      method: "POST",
+      body: JSON.stringify({ input, use_ollama: false }),
+    }),
+
+  submitAuditFeedback: (traceId: string, approved: boolean, notes = "") =>
+    requestJson<{ trace_id: string; calibration: AuditCalibration }>(
+      `/api/audit/${encodeURIComponent(traceId)}/feedback`,
+      {
+        method: "POST",
+        body: JSON.stringify({ approved, notes }),
+      }
     ),
 };

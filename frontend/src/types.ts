@@ -77,8 +77,22 @@ export interface MacroViolation {
   limit: number;
 }
 
+export interface AuditFeedback {
+  approved: boolean;
+  notes: string;
+  updated_at: string;
+}
+
+export interface AuditCalibration {
+  feedback_count: number;
+  approval_rate: number | null;
+  calibrated_confidence: number | null;
+  last_updated: string | null;
+}
+
 export interface AuditTrace {
   trace_id: string;
+  trace_hash?: string;
   created_at: string;
   recipe_name: string;
   decision: "approve" | "review" | "reject";
@@ -92,7 +106,13 @@ export interface AuditTrace {
   evidence: AuditEvidence[];
   input_snapshot: KitchenInput | null;
   llm_review: unknown;
-  feedback: unknown;
+  feedback: AuditFeedback | null;
+}
+
+export interface AuditHistoryResponse {
+  version: number;
+  traces: AuditTrace[];
+  calibration: AuditCalibration;
 }
 
 export interface RecipeIngredientDetail extends GroceryItem {

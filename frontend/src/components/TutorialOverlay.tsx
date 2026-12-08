@@ -32,6 +32,12 @@ const TOUR_STEPS: TourStep[] = [
     description:
       "Compare unified shopping list totals across Blinkit, Zepto, and Swiggy Instamart—or open any item directly inside those apps.",
   },
+  {
+    target: "audit",
+    title: "5. TrustChain Audit Log",
+    description:
+      "Inspect SHA-256 provenance digests, evidence checks, risk scores, and submit human feedback to calibrate AI confidence.",
+  },
 ];
 
 interface Props {

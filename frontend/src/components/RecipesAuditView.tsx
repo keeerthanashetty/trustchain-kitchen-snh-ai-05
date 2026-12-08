@@ -1,16 +1,18 @@
 import { useState } from "react";
-import { Check, ChevronDown, ChevronUp, Clock, Flame, ListPlus, Users } from "lucide-react";
-import type { GroceryItem, RecipeRecommendation } from "../types";
+import { Check, ChevronDown, ChevronUp, Clock, Flame, ListPlus, ShieldCheck, Users } from "lucide-react";
+import type { GroceryItem, KitchenInput, RecipeRecommendation } from "../types";
 import { DecisionBadge } from "./DecisionBadge";
 
 interface Props {
   recommendations: RecipeRecommendation[];
   onSendMissingToWeeklyList: (items: GroceryItem[], sourceLabel: string) => Promise<void>;
+  onRecordAuditTrace?: (input: KitchenInput) => Promise<void>;
 }
 
 export function RecipesAuditView({
   recommendations,
   onSendMissingToWeeklyList,
+  onRecordAuditTrace,
 }: Props) {
   const [sentRecipeId, setSentRecipeId] = useState<string | null>(null);
   const [openStepsId, setOpenStepsId] = useState<string | null>(
@@ -59,6 +61,9 @@ export function RecipesAuditView({
                           {rec.match_percent}% in fridge
                         </span>
                         <DecisionBadge decision={rec.audit_summary.decision} />
+                        <span className="rounded-full bg-[#F7F8FA] border border-[#E6E8EC] px-2.5 py-0.5 text-[10px] font-bold text-[#4A4E5A] tabular-nums">
+                          Risk {rec.audit_summary.risk_score}/100 · Conf {Math.round(rec.audit_summary.calibrated_confidence * 100)}%
+                        </span>
                       </div>
                       <h3 className="text-xl font-extrabold tracking-tight text-[#1C1E21]">
                         {rec.name}
@@ -219,6 +224,17 @@ export function RecipesAuditView({
                     <span className="text-xs font-bold text-[#7A162E]">
                       All ingredients ready in your fridge
                     </span>
+                  )}
+
+                  {onRecordAuditTrace && (
+                    <button
+                      type="button"
+                      onClick={() => void onRecordAuditTrace(rec.kitchen_input)}
+                      className="ml-auto inline-flex items-center gap-1.5 rounded-xl border border-[#E6E8EC] bg-[#F8F9FA] px-3 py-2 text-xs font-bold text-[#1A1416] hover:border-[#7A162E] hover:bg-[#FFF1F2] hover:text-[#7A162E] transition cursor-pointer"
+                    >
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                      Save Audit Trace
+                    </button>
                   )}
                 </div>
               </article>

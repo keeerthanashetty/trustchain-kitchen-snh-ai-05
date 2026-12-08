@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "./api";
+import { AuditLogView } from "./components/AuditLogView";
 import { FridgeSpoilageView } from "./components/FridgeSpoilageView";
 import { IdealInventoryView } from "./components/IdealInventoryView";
 import { PlatformCompareView } from "./components/PlatformCompareView";
@@ -7,8 +8,10 @@ import { RecipesAuditView } from "./components/RecipesAuditView";
 import { SwiggyHero, type NavTabId } from "./components/SwiggyHero";
 import { TutorialOverlay } from "./components/TutorialOverlay";
 import type {
+  AuditHistoryResponse,
   GroceryItem,
   IdealComparisonResponse,
+  KitchenInput,
   PlatformComparisonResponse,
   RecipeRecommendation,
   SpoilageItem,
@@ -42,6 +45,7 @@ export default function App() {
   const [platformComparison, setPlatformComparison] = useState<PlatformComparisonResponse | null>(
     null
   );
+  const [auditHistory, setAuditHistory] = useState<AuditHistoryResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [heroSearchQuery, setHeroSearchQuery] = useState("");
   const refreshSeqRef = useRef(0);
@@ -67,12 +71,13 @@ export default function App() {
       const seq = ++refreshSeqRef.current;
       setLoading(true);
       try {
-        const [spoilage, recs, ideal, comp, platforms] = await Promise.all([
+        const [spoilage, recs, ideal, comp, platforms, audits] = await Promise.all([
           api.getSpoilage(hid),
           api.getRecipeRecommendations(hid),
           api.getIdealInventory(hid),
           api.compareIdealInventory(hid),
           api.comparePlatforms(hid),
+          api.getAuditHistory(),
         ]);
         if (seq !== refreshSeqRef.current) return;
         setSpoilageItems(spoilage.items);
@@ -80,6 +85,7 @@ export default function App() {
         setIdealItems(ideal.items);
         setIdealComparison(comp);
         setPlatformComparison(platforms);
+        setAuditHistory(audits);
       } catch (err) {
         if (seq !== refreshSeqRef.current) return;
         showToast("error", err instanceof Error ? err.message : "Failed to load dashboard data");
@@ -177,6 +183,40 @@ export default function App() {
     }
   };
 
+  const handleRecordAuditTrace = async (input: KitchenInput) => {
+    try {
+      const trace = await api.runAudit(input);
+      const audits = await api.getAuditHistory();
+      setAuditHistory(audits);
+      showToast(
+        "success",
+        `Saved audit trace (${trace.decision.toUpperCase()} · Risk ${trace.risk_score}/100).`
+      );
+      setActiveTab("audit");
+    } catch (err) {
+      showToast("error", err instanceof Error ? err.message : "Could not record audit trace");
+    }
+  };
+
+  const handleSubmitAuditFeedback = async (
+    traceId: string,
+    approved: boolean,
+    notes: string
+  ) => {
+    try {
+      await api.submitAuditFeedback(traceId, approved, notes);
+      await refreshHouseholdData(householdId);
+      showToast(
+        "success",
+        approved
+          ? "Feedback recorded — calibrated confidence updated."
+          : "Issue flagged — calibrated confidence updated."
+      );
+    } catch (err) {
+      showToast("error", err instanceof Error ? err.message : "Could not submit feedback");
+    }
+  };
+
   const handleHeroSearch = (query: string) => {
     const q = query.trim().toLowerCase();
     setHeroSearchQuery(query.trim());
@@ -211,6 +251,7 @@ export default function App() {
         freshCount={spoilageItems.length}
         recipeCount={recommendations.length}
         compareItemCount={platformComparison?.item_count ?? 0}
+        auditCount={auditHistory?.traces.length ?? 0}
         onSelectTab={handleSelectTab}
         onChangeHousehold={setHouseholdId}
         onOpenGuide={() => setShowTutorial(true)}
@@ -248,6 +289,7 @@ export default function App() {
           <RecipesAuditView
             recommendations={recommendations}
             onSendMissingToWeeklyList={handleSendMissingToWeeklyList}
+            onRecordAuditTrace={handleRecordAuditTrace}
           />
         )}
         {activeTab === "ideal" && (
@@ -266,6 +308,13 @@ export default function App() {
             loading={loading}
             onRemoveListItem={handleRemoveWeeklyListItem}
             onGoToIdeal={() => setActiveTab("ideal")}
+          />
+        )}
+        {activeTab === "audit" && (
+          <AuditLogView
+            history={auditHistory}
+            loading={loading}
+            onSubmitFeedback={handleSubmitAuditFeedback}
           />
         )}
       </main>

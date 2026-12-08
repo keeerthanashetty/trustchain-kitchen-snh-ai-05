@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -256,9 +257,26 @@ def create_audit(
             }
         )
 
+    trace_id = str(uuid.uuid4())
+    created_at = _now_iso()
+    digest_payload = json.dumps(
+        {
+            "trace_id": trace_id,
+            "created_at": created_at,
+            "recipe_name": payload.proposed_recipe.name,
+            "decision": decision,
+            "risk_score": risk_score,
+            "evidence": evidence,
+        },
+        sort_keys=True,
+        ensure_ascii=False,
+    )
+    trace_hash = hashlib.sha256(digest_payload.encode("utf-8")).hexdigest()
+
     return {
-        "trace_id": str(uuid.uuid4()),
-        "created_at": _now_iso(),
+        "trace_id": trace_id,
+        "trace_hash": trace_hash,
+        "created_at": created_at,
         "recipe_name": payload.proposed_recipe.name,
         "decision": decision,
         "risk_score": risk_score,
