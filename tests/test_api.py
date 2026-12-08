@@ -434,3 +434,38 @@ def test_meal_health_tracker_and_date_filtering(client: _SyncASGIClient) -> None
     assert unhealthy_res.status_code == 200
     assert unhealthy_res.json()["health_evaluation"]["classification"] == "Unhealthy"
     assert unhealthy_res.json()["health_evaluation"]["score"] < 50
+
+
+def test_fridge_scan_auto_audit_and_per_item_feedback(client: _SyncASGIClient) -> None:
+    scan_res = client.post(
+        "/api/grocery/inventory/audit_house/scan-image",
+        files={"file": ("fridge.jpg", b"\xff\xd8\xff\xe0jpeg", "image/jpeg")},
+        data={"provider": "demo", "auto_reconcile_spoiled": "false"},
+    )
+    assert scan_res.status_code == 200
+    assert len(scan_res.json()["detected_items"]) >= 1
+
+    history_res = client.get("/api/audit/history")
+    assert history_res.status_code == 200
+    traces = history_res.json()["traces"]
+    fridge_trace = next(
+        (t for t in traces if str(t.get("recipe_name", "")).startswith("Fridge Photo Scan")),
+        None,
+    )
+    assert fridge_trace is not None
+    assert len(fridge_trace["evidence"]) >= 1
+
+    item_res = client.post(
+        f"/api/audit/{fridge_trace['trace_id']}/item-feedback",
+        json={"item_index": 0, "accurate": True},
+    )
+    assert item_res.status_code == 200
+    assert item_res.json()["trace"]["evidence"][0]["feedback"]["accurate"] is True
+    assert item_res.json()["calibration"]["feedback_count"] >= 1
+
+    item_res_2 = client.post(
+        f"/api/audit/{fridge_trace['trace_id']}/item-feedback",
+        json={"item_index": 0, "accurate": False},
+    )
+    assert item_res_2.status_code == 200
+    assert item_res_2.json()["trace"]["evidence"][0]["feedback"]["accurate"] is False
