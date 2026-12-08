@@ -1,15 +1,19 @@
 import { useState, type FormEvent } from "react";
 import {
   ArrowRight,
-  Camera,
   ChevronDown,
   HelpCircle,
   MapPin,
   Search,
   ShieldCheck,
   ShoppingBag,
-  ShoppingBasket,
 } from "lucide-react";
+import {
+  CardFridgeArt,
+  CardGroceryBasketArt,
+  FreshMealPlateArt,
+  KraftGroceryBagArt,
+} from "./SwiggyArtwork";
 
 export type NavTabId = "fridge" | "recipes" | "ideal" | "compare" | "cart" | "orders";
 
@@ -66,6 +70,10 @@ export function SwiggyHero({
         aria-hidden="true"
         className="pointer-events-none absolute -right-20 bottom-10 h-80 w-80 rounded-full bg-[#FBBF24]/10 blur-3xl"
       />
+
+      {/* Swiggy-style Left Kraft Grocery Bag & Right Fresh Meal Plate */}
+      <KraftGroceryBagArt className="pointer-events-none hidden lg:block absolute -left-8 top-24 h-60 w-56 xl:h-68 xl:w-64 drop-shadow-2xl transition-transform duration-500 hover:rotate-2" />
+      <FreshMealPlateArt className="pointer-events-none hidden lg:block absolute -right-6 top-24 h-56 w-52 xl:h-64 xl:w-60 drop-shadow-2xl" />
 
       <div className="relative mx-auto max-w-6xl px-5 pt-4 pb-8 sm:px-8">
         {/* Top Navbar */}
@@ -226,9 +234,7 @@ export function SwiggyHero({
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0A6847] text-white transition-transform group-hover:translate-x-1">
                 <ArrowRight className="h-4 w-4" />
               </span>
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#ECFDF5] text-[#0A6847]">
-                <Camera className="h-7 w-7" />
-              </div>
+              <CardFridgeArt className="h-20 w-20 -mb-1 -mr-1 transition-transform duration-300 group-hover:scale-105" />
             </div>
           </button>
 
@@ -259,7 +265,7 @@ export function SwiggyHero({
               <img
                 src="/images/meal_bowl.jpg"
                 alt="Fresh meal bowl"
-                className="h-14 w-14 rounded-2xl object-cover shadow-sm"
+                className="h-20 w-20 -mb-1 -mr-1 rounded-full object-cover ring-4 ring-[#FEF3C7] shadow-md transition-transform duration-300 group-hover:scale-105"
               />
             </div>
           </button>
@@ -288,9 +294,7 @@ export function SwiggyHero({
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0A6847] text-white transition-transform group-hover:translate-x-1">
                 <ArrowRight className="h-4 w-4" />
               </span>
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FEF3C7] text-[#B45309]">
-                <ShoppingBasket className="h-7 w-7" />
-              </div>
+              <CardGroceryBasketArt className="h-20 w-24 -mb-1 -mr-1 transition-transform duration-300 group-hover:scale-105" />
             </div>
           </button>
         </div>
